@@ -1,6 +1,14 @@
 # GPT Pro review: requirements and acceptance
 
-On 2026-11-21 the user withdrew the previous review packages pending a new convolved-density edition. The previous readiness reports below refer to historical releases. NERSC retains the frozen source evidence and backup. See the current task ledger in PLAN.md.
+## 2026-11-22 — GPT Pro 9ecab5b4 tasks verified
+
+- [x] Confirmed real-data six-panel diagnostic style. Rebuilt 765 views and retained the original evidence and 163 units. New anonymous page count 2,296. Verified full-page, privacy, ZIP and archival gates.
+- [x] Actual WCS footprint and census overlap, shared-scale image depths across all three comparator surveys, and separate realized faint-source selection map. Specific candidate positions remain private until sealing.
+- [x] Uniform published-object audit and four diagnostic controls. Gemini I recovered with the deeper A arm at matched budget. Frozen production A retained.
+- [x] Native 10/15 pc pair evidence and physical-scope report. Source-level PS1 response and physical transport limits recorded alongside the observed depths. Five scientific figure classes linked.
+- [x] Verified local package, private NERSC metadata and public results synchronized. One completed user response table remains the next input.
+
+**v14-final-2 is the current verified one-time review.** Older release notes below are historical. The [execution ledger](../PLAN.md) gives the evidence and acceptance criteria for each adopted recommendation.
 
 ## 2026-11-20T10:09Z — final one-time review release accepted
 

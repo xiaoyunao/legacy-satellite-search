@@ -1,6 +1,14 @@
 # Work log
 
+## 2026-11-22 — final v14-final-2 verified
+
+- The PDF builds and structural checks finished on 61736204.2/.3/.4. All source images round-tripped. Local PDFium verified 2,296 anonymous, 4,023 held and 171 appendix pages. Inspected 58 anonymous overview sheets, six full-size science pages and the cover. Some colorbar endpoint labels are close and dense scatter overlays saturate.
+- Finalizer and held archive finished on 61736204.5/.6. The standalone anonymous ZIP has five entries, with byte and CRC checks completed. The matching held PDFs/metadata remain private. All 16 key, proof and metadata files copied into the private NERSC personal project were hash-verified (7,204,800 bytes).
+- Updated the public readiness receipt, protocol and science report. The seal validates the current package hash. User assessments and context reveal remain later review steps.
+
 ## 2026-11-22
+
+- Step 61736204.0 completed packs 2–11 in 59:40. At 765 received views, 61736204.1 verified all output hashes and created the new source-bound plan for the same 163 units. Cancelled held alternative render array 61735557 and held 61734170 while the exact anonymous and held stages run in 61736204.2 and .4. The 171-page appendix from 61736204.3 passed an independent local all-page render and bounds check. User review remains gated by the remaining page, privacy and durable-copy verification.
 
 - DELVE depth step 61736243.3 completed in 44:59. 325 of 338 indexed positions have valid paired g/r apertures. Seven positions lack a valid public DELVE aperture and six lack a valid DR11 aperture. Median LS minus DELVE is +0.056 mag in g and +0.032 mag in r. The shared-scale 61736243.7 atlas binds the accepted DES, DELVE and PS1 manifests and passed local image QA. Cancelled held duplicate 61736181 and closed the science allocation.
 

@@ -1,6 +1,6 @@
 # Status
 
-On 2026-11-21 the user withdrew the previous review packages pending a new convolved-density edition. The previous readiness reports below refer to historical releases. NERSC retains the frozen source evidence and backup. See the current task ledger in PLAN.md.
+v14-final-2 is ready for the single anonymous review. Older entries refer to historical runs and archived packages.
 
 ## 2026-11-22 — completed paired 10/15 pc native CCD experiment
 
@@ -16,7 +16,7 @@ The DELVE tile-indexed g/r aperture pilot 61736109 measured all 12 positions. Th
 
 Jobs 61733121, 61733122 and 61733147 completed. Their verified outputs cover 101 literature systems, the qualified Galactic footprint and LS-only observed 10σ depth, and four fixed-position catalogue diagnostics. The formal comparison sample has 67 covered, in-range objects and 49 ordinary A spatial matches. See the [science report](../fourteenth_science_report.md) for denominators and the fixed-centre measurements.
 
-The user confirmed the six-panel layout. Hercules preview 61733738, real candidate/control pilot 61733737, native blank 61733838 and the anonymous/held PDF pilot 61734147 completed. Of the 765 registered views, 126 were present when the first rendering jobs stopped. One task completed and the other reached its limit. Job 61736167 finished the last two views of the timed-out pack. The first 128 views are complete. The remaining ten packs are in interactive Slurm step 61736204.0, with the alternate batch queue held. Assembly 61734170 is pending the full render and exact receipt verification. The final package awaits complete render, page and identity QA, and archival.
+All 765 confirmed-style diagnostics are bound to the frozen 163 units. The resulting anonymous, held and environment PDFs passed every-page rendering and source checks. The standalone anonymous ZIP and local durable files are verified.
 
 Job 61735544 verified the DES Y6 comparison at 447 common positions. For a 2″ aperture and observed 10σ flux, median LS minus DES is +0.147 mag in g and +0.110 mag in r. The PS1 variance cutout pilot 61735643 matches exact native pixels in both bands. The 417-position PS1 comparison 61735663 is submitted. These formal image noise measurements address a different endpoint from point-source or stellar-system recovery.
 

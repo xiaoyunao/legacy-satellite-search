@@ -1,5 +1,10 @@
 # DR11 search and selection response
 
+## 2026-11-22 — final anonymous review materials
+
+The confirmed six-panel layout is present in all 765 saved views. The frozen review includes 163 anonymous units and 2,296 pages. The private phase holds 4,023 context pages and the 171-page exact-source appendix. All 6,490 pages passed independent render and bounds checks. The protected identity and context material accompanies the frozen release for later sealing. [Release metadata](results/v14/human_review/final_review_release.json) · [Review guide](docs/FINAL_REVIEW_GUIDE.md)
+
+
 On 2026-11-21 the user withdrew the previous review packages pending a new convolved-density edition. The previous readiness reports below refer to historical releases. NERSC retains the frozen source evidence and backup. See the current task ledger in PLAN.md.
 
 ## 2026-11-21 — known-system recovery and qualified footprint

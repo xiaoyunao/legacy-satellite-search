@@ -26,6 +26,9 @@ def seal(responses, package, delivery_status, reviewer):
     if (manifest.get('pilot') or not manifest.get('final_ready_for_human_review')
             or not status.get('final_ready_for_human_review')):
         raise ValueError('Draft/pilot materials cannot be sealed or revealed')
+    released_manifest = status.get('final_anonymous_package_manifest_sha256')
+    if released_manifest is not None and released_manifest != before[manifest_path]:
+        raise ValueError('Responses must use the current frozen review package')
     if not reviewer.strip():
         raise ValueError('Identify the actual human reviewer')
     for name, checksum in manifest['artifacts'].items():

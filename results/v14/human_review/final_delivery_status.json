@@ -1,8 +1,8 @@
 {
-  "updated_utc": "2026-11-20T10:09Z",
+  "updated_utc": "2026-11-21T17:49Z",
   "policy_source": "GPT Pro437262c6 and latest evening68fa1336; user next-round prompt",
   "one_formal_review_only": true,
-  "final_ready_for_human_review": false,
+  "final_ready_for_human_review": true,
   "frozen_first_batch": {
     "positions": 75,
     "release": "results/v14/human_review/release_v2",
@@ -10,17 +10,17 @@
   },
   "gates": {
     "full_search_terminal_accounting": "PASSED: ab 02:23:54Z, 6861 complete + 30 zero-valid-gr = 6891; all174 retries accepted, zero uncovered. Terminal acceptance binds all field manifests; summed owned24481.307990deg2 is not final union.",
-    "historical_production_and_exact_mask_union": "PASSED under represented working-mask/projection definition:61626692COMPLETED1:21,720tiles;qualified26886.647579deg\u00b2/allordinary28812.390012deg\u00b2. Historical10356records/10169positions; actual native continuum/physical-gain area not claimed.",
+    "historical_production_and_exact_mask_union": "PASSED under represented working-mask/projection definition:61626692COMPLETED1:21,720tiles;qualified26886.647579deg²/allordinary28812.390012deg². Historical10356records/10169positions; actual native continuum/physical-gain area not claimed.",
     "same_eligible_record_C_complete": "PASSED for final selected226source records:202existing+24new/32new modes;pilot61633906,full61633996andpost61634100all complete. Private exact-source addendum, no borrowed or zero-filled C. Frozen global all-production Cclock remains distinct.",
     "all_final_objects_images_and_evidence": "PASSED:226selected exact-source records/752modes plus13control modes; all centre/contributor/member/source checks; every final PNG verified; original75bytes preserved.",
     "final_sampling_inclusion_probabilities": "PASSED frozen8981units/103certainty/29strata/58SRSWORaudit;161production+2weakcontrols=163anonymousunits. Single private OS permutation registered after all source gates; all75originalcases retained. No human grade or identity reveal.",
-    "final_anonymity_and_page_QA": "PASSED:1531anonymous pages/2493held pages/171environment pages. Every image/source pixel, all4195page renders/bounds, every environment annotation, passive PDF/text/ZIP/blank forms verified; all39anonymous overviews and6full-size pages inspected. Held identity images not emitted before seal.",
+    "final_anonymity_and_page_QA": "PASSED for v14-final-2. 2,296 anonymous, 4,023 held and 171 environment pages. All 6,490 pages rendered and checked. All anonymous and held evidence images match registered pixels. Blank form, neutral text and standalone ZIP verified.",
     "required_source_bound_C_modes": "PASSED:all752selected original-source modes and13control modes numerically covered/rendered; source-bound masks/config/members verified. Global unattempted lower-priority C remains explicit and is not filled.",
-    "durable_copies": "PASSED:61639687COMPLETED19s,21files/1332130160bytes copied into actual HOME project with identical SHA256 and256MiBreserve. Local final PDF/ZIP/forms/held PDFs+metadata verified. Scratch is not the only copy.",
-    "convolved_density_review": "Pending real-data pilot, all-mode rendering and final QA."
+    "durable_copies": "PASSED for v14-final-2. The full local PDFs and anonymous ZIP are hash-verified. NERSC personal project has 16 verified private metadata, key and QA files. Full NERSC archives remain in private scratch.",
+    "convolved_density_review": "PASSED. 765 confirmed-style Gaussian-density views, 163 anonymous units and all frozen original evidence. All 58 anonymous overview sheets and seven full-size pages inspected."
   },
-  "human_responses": "unfilled; no seal, identity reveal or automatic new-system promotion",
-  "scope": "Historical batch technical readiness is distinct from final project-wide delivery. Preserve release_v2 bytes. Final package must retain and crosswalk the original 75 positions.",
+  "human_responses": "unfilled, awaiting one complete user response table",
+  "scope": "Ready for one frozen anonymous project-wide review. Historical first-batch records are retained.",
   "scientific_experiments": {
     "native_CCD_trials_accepted": 144,
     "legacy_matched_LS_arm_measurements_accepted": 288,
@@ -177,11 +177,35 @@
           230
         ]
       }
+    },
+    "common_aperture_atlas": {
+      "DES_valid_positions": 447,
+      "DELVE_valid_positions": 325,
+      "PS1_valid_positions": 412,
+      "scope": "Formal 10-sigma image-weight depths on sampled shared sky."
+    },
+    "paired_native_10_15pc": {
+      "native_cases": 12,
+      "backgrounds": 3,
+      "latent_populations": 2,
+      "baseline_spatial_10pc_15pc": [
+        5,
+        6
+      ],
+      "deeper_spatial_10pc_15pc": [
+        6,
+        6
+      ],
+      "matched_psf_10pc_15pc": [
+        393,
+        482
+      ]
     }
   },
   "post_integration_job": "61627306",
-  "final_release_version": null,
+  "final_release_version": "v14-final-2",
   "final_release_metadata": "results/v14/human_review/final_review_release.json",
   "withdrawn_release": "v14-final-1",
-  "pending_release": "v14-final-2"
+  "pending_release": null,
+  "final_anonymous_package_manifest_sha256": "fca944ffec55e4ea50315c627fb9f090eacb19354347d1773d7458b582549225"
 }

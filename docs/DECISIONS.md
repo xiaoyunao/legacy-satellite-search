@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-11-22 — release the confirmed six-panel version
+
+Use v14-final-2 as the current release and bind the eventual response seal to its package-manifest SHA. Keep the original 75 units, two control units and all saved evidence. Publish code, science and aggregate QA proofs. Hold the identity key and scientific context until the user's response table is sealed.
+
 ## 2026-11-22 — continue the frozen detector on the targeted misses
 
 Gemini I succeeds in the ordinary deeper scan at matched local review cost. The three other controls remain missed. Their fixed-centre scores are below their deeper trial's calibrated cuts. DELVE 7 also lies below the minimum search scale, while the Sextans II aperture contains substantial CMD-matched non-PSF contamination. Keep A baseline for production and the alternative limit for targeted diagnostics. The current tests do not isolate a search-statistic limitation that justifies a standalone likelihood scan.

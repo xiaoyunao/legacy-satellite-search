@@ -1,5 +1,9 @@
 # 当前科学主线
 
+## 2026-11-22 — one review version ready
+
+v14-final-2 contains all 163 frozen units and the 765 new diagnostic views. Continue discovery evaluation through the single user response table and the later sealed identity reveal. The real depth comparisons and 10/15 pc experiment set the scientific sensitivity limits. Candidate classification depends on candidate-specific evidence.
+
 On 2026-11-21 the user withdrew the previous review packages pending a new convolved-density edition. The previous readiness reports below refer to historical releases. NERSC retains the frozen source evidence and backup. See the current task ledger in PLAN.md.
 
 ## 2026-11-22 — the 10–15 pc source-level response
