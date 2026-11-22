@@ -1,5 +1,12 @@
 # Work log
 
+## 2026-11-22 — real-data Tan-format pilot
+
+- Native thread tool retrieved the full newest redesign request. Rendered page 12 of arXiv:2509.12313v2 and compared Figure 4 with the exact six-panel implementation and real plots.
+- Six-panel red and blue overcrowding follows the saved radius-dependent aperture and scatter code. One wide saved mode has production support of 0.00 and 0.88 across its strongest boundary, with native support 0.98 on both sides and 3321/3024 raw PSF sources in equal strips. This is measurable catalogue-support truncation. The model alone does not explain the local sky.
+- Interactive step 61773263.0 stopped at an old relative image-manifest path. Resolved it relative to its own verified manifest. Step .1 completes ten exact-source views plus Hercules. P001's top three contributors are galaxy-marked, with strong extended-source contrast. DELVE 4 and 5 pass the local spatial CMD and C stability criteria. P007 retains its stellar-environment evidence.
+- Added a fixed Tan layout and a WCS-based area/candidate screen on the unchanged baseline archive. Checked the equal-area map round trip across RA wrap and high declination, and an exact mask-normalization fixture. Final plotting/triage repeat and batch acceptance follow the pilot.
+
 ## 2026-11-22 — final v14-final-2 verified
 
 - The PDF builds and structural checks finished on 61736204.2/.3/.4. All source images round-tripped. Local PDFium verified 2,296 anonymous, 4,023 held and 171 appendix pages. Inspected 58 anonymous overview sheets, six full-size science pages and the cover. Some colorbar endpoint labels are close and dense scatter overlays saturate.

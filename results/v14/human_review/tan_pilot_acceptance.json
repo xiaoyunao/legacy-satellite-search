@@ -1,0 +1,53 @@
+{
+  "visual_checked": true,
+  "rules_sha256": "b952b50453c30d5f2376c9cb17f356cd4c85af04abd3d229c013fdb8a29bb97f",
+  "screen_code_sha256": "2be374af2acd75da22af7afb9be4e277b66608b7781fe2156c625c1ac9e301e6",
+  "implementation_sha256": {
+    "scripts/v14_tan_review.py": "3ac3efdb021d37de6f5d26adaca6624da4aed88614df6e84e4f86d3930774ae1",
+    "scripts/v14_tan_native.py": "ac4162fe37dd10eaf9293493e2d99c9df7da96ba13c22510d486cc4f3465e598",
+    "src/ls_satsearch/tan_diagnostic.py": "9c6ad216a997e299d97ac38768e2f81507976460836922b3c069f6754dc3f393"
+  },
+  "sample_proofs": {
+    "Hercules": {
+      "measurement_sha256": "3daff691699632a8410165628ca9e9b664937cb78d6bd74a4d2e2887dc708f69",
+      "figure_sha256": "fba2dfd1e23daf2c228424e67cfebd5cf848cbea457eb41c3a69867ec0023bb6",
+      "screen": "Plausible / requires human review"
+    },
+    "DELVE_4": {
+      "measurement_sha256": "471e9ff629d20e9532507e8cdd36721e19ef126f227f67dc4485b24f373ae458",
+      "figure_sha256": "1145ec752fb483649a677112c17edbfc8fcf481ed0b4ac43c6db408bd21b3a50",
+      "screen": "Plausible / requires human review"
+    },
+    "DELVE_5": {
+      "measurement_sha256": "445507b088a6d77f3f4a4ed1296d6d217288fd2596f9dedfe1ce3ff194e031bb",
+      "figure_sha256": "bcaf2e9334f629f1005760d2cab30b3b9628dfd3b5a087a320dc996563867872",
+      "screen": "Plausible / requires human review"
+    },
+    "galaxy_fragment": {
+      "measurement_sha256": "d5d9a6c5df8da36c4067726fa753c1cd9b644c32f4b94127f6642bf933438b35",
+      "figure_sha256": "0a01c09c9b37c6766b77a5569fd8d5dfbfa77d7e3af0f2d6fccf4d9ce2e3c82a",
+      "screen": "Clear image/catalogue artefact"
+    },
+    "known_environment": {
+      "measurement_sha256": "7fff6534515557cb78d4e4c504c24632838daf56d8fc2d61191ee79e929a250f",
+      "figure_sha256": "0388429b9ba78391737fe3112eb7805eb4d6eb365a9515203548d09fd205454e",
+      "screen": "Plausible / requires human review"
+    },
+    "ordinary_L0": {
+      "measurement_sha256": "740c934a85ee7386ec862d9cc050503dd1e391d314f2a7cc79b47e7e47bd53bb",
+      "figure_sha256": "368fbb5990dd5177b513cc15a0bd503f77b81f4166cb2d5a0386da292277fa12",
+      "screen": "Plausible / requires human review"
+    },
+    "wide_1": {
+      "measurement_sha256": "853ef1962943467d3c0c4717f086f49aacb35115424427a3a9413e2357e90d36",
+      "figure_sha256": "367a6a284098076d63fba0f3f5dfcf561a79adbdd714554c34e73d5d5999c14e",
+      "screen": "Uncertain / insufficient evidence"
+    }
+  },
+  "pilot_page_QA_sha256": "7b674ec86142678727250d91cffc77579642a3f60a4c4bd9d4694d679b1bd4f2",
+  "page_pixel_QA_sha256": "0a26525f2da08a0219ef2b94836c8dd807c3c24d8e1b3a29139fc8ae87fade6a",
+  "reference_pdf_sha256": "e983d08cf749b50cead9be5c70d52fa75783256dcd6c83b06aaea7030b59ad12",
+  "reference": "arXiv:2509.12313v2 Figure 4, PDF page 12",
+  "visual_comparison_sha256": "4f1b8d27197c96ce5c4081598f6ec19efa5464caace769a6655260d64f820d86",
+  "job": "61773263.2"
+}

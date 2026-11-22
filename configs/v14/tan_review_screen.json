@@ -1,0 +1,15 @@
+{
+  "version": "v14-final-3",
+  "seed": 82752026,
+  "audit_fraction": 0.25,
+  "adequate_core_area": 0.75,
+  "bright_core_fraction": 0.15,
+  "extended_contrast": 3.0,
+  "spatial_cmd_contrast": 2.75,
+  "spatial_cmd_on": 5,
+  "stable_C_without_top3": 4.0,
+  "stable_effective_members": 4.0,
+  "fragile_top3_fraction": 0.6,
+  "depth_variation_mag": 0.35,
+  "fragment_separation_arcmin": 3.0
+}

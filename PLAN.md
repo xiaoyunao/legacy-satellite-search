@@ -1,5 +1,18 @@
 # Plan
 
+## 2026-11-22 — Tan Figure 4 review redesign
+
+| Task | Acceptance |
+| --- | --- |
+| Diagnose superseded six-panel rendering | Compare native coadd g/r exposure and flags, production support, raw PSF sources, CMD and non-PSF densities, and Gaussian area gradients on real controls |
+| Freeze the screen and figure | Test Hercules, DELVE 4/5, the P001 fragments, the P007 stellar environment, an L0 and a hard-boundary field. Visually check the exact final renderer against Tan Figure 4 and save the rules hash before bulk processing |
+| Audit all frozen candidates | Verify 163 unit identities and all 765 saved views. Record every measured flag, reason, priority and conditional blind-audit probability. Preserve the full production and inherited sampling records |
+| Release once | Produce the unified four-panel PDF, neutral page index, bookmarks and blank response form. Verify saved membership and source hashes, all-page layout, pixel round trip, privacy, archive and durable held context |
+| Withdraw the superseded local/public files | Make an exact file manifest before cleanup. After validation, retain source identifiers, evidence hashes and scientific data. Update the only current review pointer and confirm GitHub main |
+| Follow up after review | Seal the user response before revealing context or making the candidate Aitoff layer. Preserve the measured footprint, depth comparisons and selection-function boundaries |
+
+Production A, C fits, templates, thresholds and all source records are read-only for this task.
+
 ## 2026-11-21 — GPT Pro review 9ecab5b4 execution ledger
 
 | Goal | Concrete acceptance | State |

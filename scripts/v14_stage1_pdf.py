@@ -38,6 +38,7 @@ def build(source,output):
             with Image.open(p) as im:im.verify()
     output.mkdir(parents=True,exist_ok=False)
     pdf=output/'anonymous_review.pdf';width,height=landscape(A4);margin=28
+    tan=plan.get('tan_four_panel',False)
     doc=canvas.Canvas(str(pdf),pagesize=(width,height),pageCompression=1)
     doc.setTitle('Anonymous photometric review');doc.setAuthor('');doc.setSubject('Unweighted observed evidence; identities and model scores withheld')
     doc.setCreator('Legacy Satellite Search review assembly')
@@ -66,9 +67,27 @@ def build(source,output):
             'Each hypothesis starts with paired grayscale density maps, a radial profile and colour-magnitude plots.',
             'Density divides smoothed counts by smoothed usable area. Native image evidence follows.',
         ]
+    if tan:
+        doc.setSubject('Four-panel DR11 photometric review; identities and discovery scores withheld')
+        lines=[
+            'Review version: '+plan['review_version'],
+            'Read the density map, local colour-magnitude diagram, stellar positions and membership CMD.',
+            'Gray-blue regions in the density map mark inadequate g/r or usable-area support.',
+            'The blue scale is angular separation. The viridis scale uses archived C membership probabilities.',
+            'Each membership panel uses one saved fit. The points and probabilities use the same DR11 imaging.',
+            'Sparse foreground samples may overlap the fixed PARSEC locus by chance.',
+            'Background scatter is reproducibly thinned in crowded fields. High membership points are retained.',
+            'Record one assessment per unit. Refer to evidence numbers for disagreements between hypotheses.',
+            'Allowed assessments: follow_up / uncertain / artefact_or_background / unassessable.',
+            'Production priorities, audit strata, coordinates, identities and known environments are held.',
+            'Some cases appeared in earlier materials. Prior exposure can affect recognition.',
+        ]
     doc.setFont('Helvetica',11)
     for i,line in enumerate(lines):doc.drawString(margin,height-90-23*i,line)
     doc.showPage();index=[]
+    if tan:
+        width,height=1050,320
+        doc.setPageSize((width,height))
     for u in units:
         first=doc.getPageNumber();label=u['anonymous_id']
         doc.bookmarkPage(label);doc.addOutlineEntry(label,label,0)
