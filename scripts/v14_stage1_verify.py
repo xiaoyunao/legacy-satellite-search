@@ -51,29 +51,43 @@ def verify(plan_path,package):
     if any(k in root for k in ('/OpenAction','/AA','/AcroForm')):
         raise ValueError('Unexpected active PDF content')
     if reader.pages[0].images:raise ValueError('Unexpected identity-bearing cover image')
+    primary_first=plan.get('primary_first',False)
     page_number=1;checked=[]
+    layouts=[]
     for unit,entry in zip(plan['units'],index,strict=True):
         if (entry['anonymous_id']!=unit['anonymous_id'] or int(entry['first_page'])!=page_number+1 or
                 int(entry['panels'])!=len(unit['panels'])):raise ValueError('Page navigation differs')
-        for ordinal,panel in enumerate(unit['panels'],1):
-            page=reader.pages[page_number];images=list(page.images)
-            if len(images)!=1 or page.get('/Annots') or page.get('/AA'):
-                raise ValueError('Expected exactly one passive raster per evidence page')
-            p=Path(panel['path'])
-            if sha(p)!=panel['sha256']:raise ValueError('Registered anonymous raster changed')
-            with Image.open(p) as image:expected_pixels=pixel_hash(image)
-            if pixel_hash(images[0].image)!=expected_pixels:
-                raise ValueError('PDF pixels differ from the registered neutral panel')
-            text=page.extract_text()
-            heading=' / '.join(x for x in (unit['anonymous_id'],panel.get('alternative_label'),f'evidence {ordinal:02d}') if x)
-            if heading not in text:raise ValueError('Missing neutral page heading')
-            stripped=text.replace(heading,'').replace(
-                'Assessment remains blank. Record the unit ID and any alternative-specific notes in the review table.','')
-            if stripped.strip()!=str(page_number+1):raise ValueError('Unexpected evidence-page text')
-            checked.append(dict(page=page_number+1,anonymous_id=unit['anonymous_id'],
-                registered_raster_sha256=panel['sha256'],pixel_roundtrip_verified=True))
-            page_number+=1
+        group=unit['panels'][:1] if primary_first else unit['panels']
+        layouts.extend((unit,i,panel) for i,panel in enumerate(group,1))
+        page_number+=len(group)
         if int(entry['last_page'])!=page_number:raise ValueError('Page end differs')
+    if primary_first:
+        for unit,entry in zip(plan['units'],index,strict=True):
+            group=unit['panels'][1:]
+            if entry['appendix_first_page']!=(str(page_number+1) if group else ''):
+                raise ValueError('Appendix navigation differs')
+            layouts.extend((unit,i,panel) for i,panel in enumerate(group,2))
+            page_number+=len(group)
+            if entry['appendix_last_page']!=(str(page_number) if group else ''):
+                raise ValueError('Appendix end differs')
+    for page_number,(unit,ordinal,panel) in enumerate(layouts,1):
+        page=reader.pages[page_number];images=list(page.images)
+        if len(images)!=1 or page.get('/Annots') or page.get('/AA'):
+            raise ValueError('Expected exactly one passive raster per evidence page')
+        p=Path(panel['path'])
+        if sha(p)!=panel['sha256']:raise ValueError('Registered anonymous raster changed')
+        with Image.open(p) as image:expected_pixels=pixel_hash(image)
+        if pixel_hash(images[0].image)!=expected_pixels:
+            raise ValueError('PDF pixels differ from the registered neutral panel')
+        text=page.extract_text()
+        heading=' / '.join(x for x in (unit['anonymous_id'],panel.get('alternative_label'),f'evidence {ordinal:02d}') if x)
+        if heading not in text:raise ValueError('Missing neutral page heading')
+        stripped=text.replace(heading,'').replace(
+            'Assessment remains blank. Record the unit ID and any alternative-specific notes in the review table.','')
+        if stripped.strip()!=str(page_number+1):raise ValueError('Unexpected evidence-page text')
+        checked.append(dict(page=page_number+1,anonymous_id=unit['anonymous_id'],
+            registered_raster_sha256=panel['sha256'],pixel_roundtrip_verified=True))
+    page_number=len(layouts)+1
     if page_number!=len(reader.pages) or page_number!=manifest['pages']:
         raise ValueError('Missing or unexpected PDF pages')
     receipt=dict(package_manifest_sha256=sha(manifest_path),plan_sha256=sha(plan_path),

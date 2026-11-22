@@ -39,6 +39,7 @@ def build(source,output):
     output.mkdir(parents=True,exist_ok=False)
     pdf=output/'anonymous_review.pdf';width,height=landscape(A4);margin=28
     tan=plan.get('tan_four_panel',False)
+    primary_first=plan.get('primary_first',False)
     doc=canvas.Canvas(str(pdf),pagesize=(width,height),pageCompression=1)
     doc.setTitle('Anonymous photometric review');doc.setAuthor('');doc.setSubject('Unweighted observed evidence; identities and model scores withheld')
     doc.setCreator('Legacy Satellite Search review assembly')
@@ -82,33 +83,49 @@ def build(source,output):
             'Production priorities, audit strata, coordinates, identities and known environments are held.',
             'Some cases appeared in earlier materials. Prior exposure can affect recognition.',
         ]
+        if primary_first:
+            lines.insert(1, f'Pages 2-{len(units)+1} give one representative view per unit.')
+            lines.insert(2, 'The following pages hold alternative views. Refer to them only when relevant.')
     doc.setFont('Helvetica',11)
     for i,line in enumerate(lines):doc.drawString(margin,height-90-23*i,line)
     doc.showPage();index=[]
     if tan:
         width,height=1050,320
         doc.setPageSize((width,height))
+    def paint(label, ordinal, panel):
+        heading=' / '.join(x for x in (label,panel.get('alternative_label'),f'evidence {ordinal:02d}') if x)
+        doc.setFont('Helvetica-Bold',13);doc.drawString(margin,height-27,heading)
+        with Image.open(panel['path']) as im:
+            # Embed pixels only. Source filenames and PNG metadata stay private.
+            rgb=im.convert('RGB');iw,ih=rgb.size
+            scale=min((width-2*margin)/iw,(height-90)/ih)
+            dw,dh=iw*scale,ih*scale
+            doc.drawImage(ImageReader(rgb),(width-dw)/2,height-45-dh,width=dw,height=dh)
+        doc.setFont('Helvetica',8)
+        doc.drawString(margin,20,'Assessment remains blank. Record the unit ID and any alternative-specific notes in the review table.')
+        doc.drawRightString(width-margin,20,str(doc.getPageNumber()))
+        doc.showPage()
+
     for u in units:
         first=doc.getPageNumber();label=u['anonymous_id']
         doc.bookmarkPage(label);doc.addOutlineEntry(label,label,0)
-        for ordinal,panel in enumerate(u['panels'],1):
-            heading=' / '.join(x for x in (label,panel.get('alternative_label'),f'evidence {ordinal:02d}') if x)
-            doc.setFont('Helvetica-Bold',13);doc.drawString(margin,height-27,heading)
-            with Image.open(panel['path']) as im:
-                # Embed pixels only; neither source filename nor PNG metadata enter PDF.
-                rgb=im.convert('RGB');iw,ih=rgb.size
-                scale=min((width-2*margin)/iw,(height-90)/ih)
-                dw,dh=iw*scale,ih*scale
-                doc.drawImage(ImageReader(rgb),(width-dw)/2,height-45-dh,width=dw,height=dh)
-            doc.setFont('Helvetica',8)
-            doc.drawString(margin,20,'Assessment remains blank. Record the unit ID and any alternative-specific notes in the review table.')
-            doc.drawRightString(width-margin,20,str(doc.getPageNumber()))
-            doc.showPage()
+        panel_set=u['panels'][:1] if primary_first else u['panels']
+        for ordinal,panel in enumerate(panel_set,1):
+            paint(label,ordinal,panel)
         index.append(dict(anonymous_id=label,first_page=first,last_page=doc.getPageNumber()-1,panels=len(u['panels'])))
+    index_keys=['anonymous_id','first_page','last_page','panels']
+    if primary_first:
+        index_keys+=['appendix_first_page','appendix_last_page']
+        for u,row in zip(units,index,strict=True):
+            others=u['panels'][1:]
+            row['appendix_first_page']=doc.getPageNumber() if others else ''
+            for ordinal,panel in enumerate(others,2):
+                paint(u['anonymous_id'],ordinal,panel)
+            row['appendix_last_page']=doc.getPageNumber()-1 if others else ''
     doc.save()
     for name,keys,rows in [
         ('blank_review.csv',['anonymous_id','assessment','confidence','notes'],[dict(anonymous_id=x) for x in ids]),
-        ('page_index.csv',['anonymous_id','first_page','last_page','panels'],index)]:
+        ('page_index.csv',index_keys,index)]:
         with (output/name).open('w',newline='') as f:
             writer=csv.DictWriter(f,fieldnames=keys,lineterminator='\n');writer.writeheader();writer.writerows(rows)
     readme=output/'README.txt'

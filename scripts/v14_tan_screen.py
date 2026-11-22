@@ -53,12 +53,15 @@ def mode_screen(run, rules, image_fragment=False, has_galaxy_context=False):
     if len(d)==2 and d[1]-d[0]>=rules['depth_variation_mag']:
         flags.append('brick_depth_variation')
     observed = bool(run['native_image_hashes'])
+    # A zero-probability row can appear in a nominal top-three list for a
+    # near-empty fit. Require three actual contributors for mask coincidence.
+    has_contributors = len(run['strong_member_keys'])>=3
     if observed and image_fragment:
         return ARTEFACT, 'native_image_confirmed_deblend_fragments', flags
-    if (observed and has_galaxy_context and ext_contrast >= rules['extended_contrast'] and
+    if (observed and has_contributors and has_galaxy_context and ext_contrast >= rules['extended_contrast'] and
             run['strongest_sources_galaxy_mask_count']>=2 and ext_contrast>=contrast):
         return ARTEFACT,'galaxy_mask_and_extended_density_coincidence',flags
-    if (observed and run['strongest_sources_bright_mask_count']>=2 and
+    if (observed and has_contributors and run['strongest_sources_bright_mask_count']>=2 and
             f['core_bright_fraction']>=rules['bright_core_fraction'] and
             stable<rules['stable_C_without_top3'] and ext_contrast>=rules['extended_contrast']):
         return ARTEFACT,'bright_mask_and_non_psf_excess',flags

@@ -1,0 +1,30 @@
+{
+  "audit": "Census DES assignment/mask audit across the real coverage step",
+  "source_mode_sha256": "853ef1962943467d3c0c4717f086f49aacb35115424427a3a9413e2357e90d36",
+  "adopted_survey": 1,
+  "sides_low_high": [
+    {
+      "production": 0.0,
+      "census_des_good": 0.0,
+      "census_assignment_fractions": [
+        0.011024643320363165,
+        0.9889753566796369,
+        0.0,
+        0.0
+      ],
+      "flags_fraction": 1.0
+    },
+    {
+      "production": 0.877431906614786,
+      "census_des_good": 0.8813229571984436,
+      "census_assignment_fractions": [
+        0.11867704280155641,
+        0.8813229571984436,
+        0.0,
+        0.0
+      ],
+      "flags_fraction": 0.11867704280155641
+    }
+  ],
+  "job": "5"
+}

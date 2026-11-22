@@ -8,7 +8,7 @@
 - [x] Native 10/15 pc pair evidence and physical-scope report. Source-level PS1 response and physical transport limits recorded alongside the observed depths. Five scientific figure classes linked.
 - [x] Verified local package, private NERSC metadata and public results synchronized. One completed user response table remains the next input.
 
-**v14-final-2 is the current verified one-time review.** Older release notes below are historical. The [execution ledger](../PLAN.md) gives the evidence and acceptance criteria for each adopted recommendation.
+**v14-final-3 is the current verified one-time review.** Older release notes below are historical. The [execution ledger](../PLAN.md) gives the evidence and acceptance criteria for each adopted recommendation.
 
 ## 2026-11-20T10:09Z — final one-time review release accepted
 

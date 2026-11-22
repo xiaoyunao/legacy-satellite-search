@@ -1,7 +1,7 @@
 {
   "visual_checked": true,
   "rules_sha256": "b952b50453c30d5f2376c9cb17f356cd4c85af04abd3d229c013fdb8a29bb97f",
-  "screen_code_sha256": "2be374af2acd75da22af7afb9be4e277b66608b7781fe2156c625c1ac9e301e6",
+  "screen_code_sha256": "12e6b18ac00e3703a1d3c07ca6879bdfb0b54f2d87f7194088e3c08cede6f11f",
   "implementation_sha256": {
     "scripts/v14_tan_review.py": "3ac3efdb021d37de6f5d26adaca6624da4aed88614df6e84e4f86d3930774ae1",
     "scripts/v14_tan_native.py": "ac4162fe37dd10eaf9293493e2d99c9df7da96ba13c22510d486cc4f3465e598",
@@ -49,5 +49,6 @@
   "reference_pdf_sha256": "e983d08cf749b50cead9be5c70d52fa75783256dcd6c83b06aaea7030b59ad12",
   "reference": "arXiv:2509.12313v2 Figure 4, PDF page 12",
   "visual_comparison_sha256": "4f1b8d27197c96ce5c4081598f6ec19efa5464caace769a6655260d64f820d86",
-  "job": "61773263.2"
+  "job": "61773263.2",
+  "before_first_full_screen_review": "Require at least three positive p>=0.10 contributors for automatic mask coincidence; all pilot outcomes reproduced."
 }

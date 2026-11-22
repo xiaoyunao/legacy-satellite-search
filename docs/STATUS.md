@@ -1,6 +1,6 @@
 # Status
 
-v14-final-2 is ready for the single anonymous review. Older entries refer to historical runs and archived packages.
+v14-final-3 is ready for one anonymous review. The same 163 units and 765 saved views were measured. The release contains 120 units and 572 pages after triage and audit. [Aggregate screening evidence](../results/v14/human_review/tan_review_screen_summary.json).
 
 ## 2026-11-22 — completed paired 10/15 pc native CCD experiment
 

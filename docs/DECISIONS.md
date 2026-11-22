@@ -1,6 +1,12 @@
 # Decisions
 
-## 2026-11-22 — release the confirmed six-panel version
+## 2026-11-22 — adopt the Tan four-panel release after real-data QA
+
+Use v14-final-3. Published Figure 4 guided the fixed visual language. The plotting-only support and audit screen handle catalogue boundaries and galaxy fragments. The 2′ smoothing, fixed frames, and C memberships are used for inspection. Candidate ranking for the manual workflow is conditional on the registered triage draw. Production A and all saved C results retain their scientific role.
+
+Only the released response table can be sealed. Store exact original identities, omitted modes and all inclusion probabilities in the private archive. Release identities before a candidate-marked Aitoff only after the actual responses are sealed.
+
+## 2026-11-22 — archived six-panel release decision
 
 Use v14-final-2 as the current release and bind the eventual response seal to its package-manifest SHA. Keep the original 75 units, two control units and all saved evidence. Publish code, science and aggregate QA proofs. Hold the identity key and scientific context until the user's response table is sealed.
 

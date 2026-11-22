@@ -2,6 +2,8 @@
 
 ## 2026-11-22 — Tan Figure 4 review redesign
 
+All pre-review acceptance steps passed for v14-final-3. The release has 120 units and 572 pages. Human sealing and the candidate-marked map follow actual responses.
+
 | Task | Acceptance |
 | --- | --- |
 | Diagnose superseded six-panel rendering | Compare native coadd g/r exposure and flags, production support, raw PSF sources, CMD and non-PSF densities, and Gaussian area gradients on real controls |

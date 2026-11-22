@@ -1,5 +1,11 @@
 # DR11 search and selection response
 
+## 2026-11-22 — Tan-format candidate quality review
+
+The screen measures 163 frozen units and 765 saved C modes. Its results, with the number selected for review in parentheses, are Plausible / requires human review 88 (88 shown), Known-system environment 3 (3 shown), Clear image/catalogue artefact 2 (2 shown), Uncertain / insufficient evidence 70 (27 shown). The final one-time PDF presents 120 main views and 451 alternative views, plus a cover. All other modes, evidence and audit probabilities remain in private source records. P001's native-image fragments and the DES census quality-mask boundary demonstrate distinct ways a strong apparent fit can survive the search. DELVE 4 and DELVE 5 pass the weak-control screen. [Measured controls and method](docs/TAN_REVIEW_REDESIGN.md).
+
+A follow-up judgement will prioritize independent evidence. The qualified footprint, physical-injection scope and LS−PS1 gain limits remain as measured. The candidate-marked Aitoff map awaits actual user grades.
+
 ## 2026-11-22 — final anonymous review materials
 
 The confirmed six-panel layout is present in all 765 saved views. The frozen review includes 163 anonymous units and 2,296 pages. The private phase holds 4,023 context pages and the 171-page exact-source appendix. All 6,490 pages passed independent render and bounds checks. The protected identity and context material accompanies the frozen release for later sealing. [Release metadata](results/v14/human_review/final_review_release.json) · [Review guide](docs/FINAL_REVIEW_GUIDE.md)

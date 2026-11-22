@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-11-21T17:49Z",
-  "policy_source": "GPT Pro437262c6 and latest evening68fa1336; user next-round prompt",
+  "updated_utc": "2026-11-22T08:26:14+00:00",
+  "policy_source": "GPT Pro and user Final Candidate Review Redesign, 2026-11-22",
   "one_formal_review_only": true,
   "final_ready_for_human_review": true,
   "frozen_first_batch": {
@@ -13,14 +13,15 @@
     "historical_production_and_exact_mask_union": "PASSED under represented working-mask/projection definition:61626692COMPLETED1:21,720tiles;qualified26886.647579deg²/allordinary28812.390012deg². Historical10356records/10169positions; actual native continuum/physical-gain area not claimed.",
     "same_eligible_record_C_complete": "PASSED for final selected226source records:202existing+24new/32new modes;pilot61633906,full61633996andpost61634100all complete. Private exact-source addendum, no borrowed or zero-filled C. Frozen global all-production Cclock remains distinct.",
     "all_final_objects_images_and_evidence": "PASSED:226selected exact-source records/752modes plus13control modes; all centre/contributor/member/source checks; every final PNG verified; original75bytes preserved.",
-    "final_sampling_inclusion_probabilities": "PASSED frozen8981units/103certainty/29strata/58SRSWORaudit;161production+2weakcontrols=163anonymousunits. Single private OS permutation registered after all source gates; all75originalcases retained. No human grade or identity reveal.",
-    "final_anonymity_and_page_QA": "PASSED for v14-final-2. 2,296 anonymous, 4,023 held and 171 environment pages. All 6,490 pages rendered and checked. All anonymous and held evidence images match registered pixels. Blank form, neutral text and standalone ZIP verified.",
+    "final_sampling_inclusion_probabilities": "PASSED. Original frozen cohort and all prior probabilities retained. Stage-two positive audit probabilities stored by region, score, outcome and pollution. Two controls kept.",
+    "final_anonymity_and_page_QA": "PASSED for v14-final-3. 572 pages independently rendered. Every data page matched the registered anonymous pixels. Bookmark/index/form/ZIP checks passed.",
     "required_source_bound_C_modes": "PASSED:all752selected original-source modes and13control modes numerically covered/rendered; source-bound masks/config/members verified. Global unattempted lower-priority C remains explicit and is not filled.",
-    "durable_copies": "PASSED for v14-final-2. The full local PDFs and anonymous ZIP are hash-verified. NERSC personal project has 16 verified private metadata, key and QA files. Full NERSC archives remain in private scratch.",
-    "convolved_density_review": "PASSED. 765 confirmed-style Gaussian-density views, 163 anonymous units and all frozen original evidence. All 58 anonymous overview sheets and seven full-size pages inspected."
+    "durable_copies": "PASSED. Full local anonymous release. Archive of 773 private source and audit items verified in NERSC HOME.",
+    "convolved_density_review": "PASSED. Frozen cohort 163 units, 765 measurements. 120 anonymous units and 571 four-panel diagrams after triage and audit.",
+    "retired_review_files": "PASSED. Removed 1704 exact local display files after new QA, verified no previous release assets on current GitHub main."
   },
-  "human_responses": "unfilled, awaiting one complete user response table",
-  "scope": "Ready for one frozen anonymous project-wide review. Historical first-batch records are retained.",
+  "human_responses": "blank; awaiting one complete user CSV",
+  "scope": "Frozen discovery and source data, full machine triage and one current anonymous review.",
   "scientific_experiments": {
     "native_CCD_trials_accepted": 144,
     "legacy_matched_LS_arm_measurements_accepted": 288,
@@ -203,9 +204,55 @@
     }
   },
   "post_integration_job": "61627306",
-  "final_release_version": "v14-final-2",
+  "final_release_version": "v14-final-3",
   "final_release_metadata": "results/v14/human_review/final_review_release.json",
-  "withdrawn_release": "v14-final-1",
+  "withdrawn_release": "v14-final-2",
   "pending_release": null,
-  "final_anonymous_package_manifest_sha256": "fca944ffec55e4ea50315c627fb9f090eacb19354347d1773d7458b582549225"
+  "final_anonymous_package_manifest_sha256": "a507cf68e6effcfb832caa2334b8c76b0a85480fec549afad03138e98103e23d",
+  "previous_withdrawn_releases": [
+    "release_v2",
+    "v14-final-1"
+  ],
+  "final_release": {
+    "review_version": "v14-final-3",
+    "final_ready_for_human_review": true,
+    "registered_units": 163,
+    "original_ids_retained": 75,
+    "full_saved_modes": 765,
+    "anonymous_units": 120,
+    "anonymous_pages": 572,
+    "presented_hypotheses": 571,
+    "primary_pages": 120,
+    "appendix_pages": 451,
+    "all_pdf_pages_rendered": true,
+    "all_page_images_pixel_verified": true,
+    "anonymous_manifest_sha256": "a507cf68e6effcfb832caa2334b8c76b0a85480fec549afad03138e98103e23d",
+    "anonymous_pdf_sha256": "f54ae0cd7ad7e92782866da244c2a647a3386d936d93abc57dfb1a86e0ae8213",
+    "anonymous_zip_sha256": "9973d055005e21976082c60e48475f40a7e5c1349a4e4b2f4aa45c17c7536a6f",
+    "anonymous_zip_bytes": 276559604,
+    "class_counts": {
+      "Plausible / requires human review": 88,
+      "Known-system environment": 3,
+      "Clear image/catalogue artefact": 2,
+      "Uncertain / insufficient evidence": 70
+    },
+    "present_by_class": {
+      "Plausible / requires human review": 88,
+      "Known-system environment": 3,
+      "Clear image/catalogue artefact": 2,
+      "Uncertain / insufficient evidence": 27
+    },
+    "screen_summary_sha256": "9d20dbeb1cdeb093ddd4cf686cb3950d38a75ae8937ebc4166b3569fa235a5e2",
+    "private_metadata_archive_sha256": "47258c76725ee17e79f4aae6c100df2d3fd61dfa88ee4dd7af09532691230177",
+    "held_presentation_key_sha256": "9f555d0a61cde686f28dcade1abe4d073533d4f1901d3ba463e9399c91247ac9",
+    "held_archive_verified": true,
+    "frozen_held_screen_sha256": "0cc6ddb0d6e8717587ec81322d32c0ffb2bb9944a64afe3f5b019c99ad872912",
+    "retired_local_files": 1704,
+    "retired_local_bytes": 5350482101,
+    "local_retirement_inventory_sha256": "746ee2c3c7a1a43bd212f7306145a0e011a84d0702364a945f85ec465f84739f",
+    "github_previous_release_artifacts_at_head": 0,
+    "user_responses_sealed": false,
+    "identities_revealed": false,
+    "published_scope": "One private anonymous Tan-format review. Public aggregate methods and QA only."
+  }
 }

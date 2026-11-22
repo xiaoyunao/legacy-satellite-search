@@ -1,5 +1,5 @@
-# 人工审查状态
+# Final candidate review
 
-旧包已撤下。v14-final-2 已通过验收，保留冻结样本和原诊断，并补充基于真实有效面积的双尺度 Gaussian 密度图。请按最终审查指南使用该版进行一次集中判读。
+**v14-final-3** is the current one-time review. It contains 120 blind units and 572 pages after the full 163-unit screen. All original positions, images and fitted alternatives remain in the private scientific source archive. The old presentation packages were withdrawn.
 
-[当前状态](final_delivery_status.json) · [任务账本](../../../PLAN.md)
+[Current release metadata](final_review_release.json) · [Machine-screen aggregate](tan_review_screen_summary.json) · [Review guide](../../../docs/FINAL_REVIEW_GUIDE.md)

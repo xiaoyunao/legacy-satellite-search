@@ -1,0 +1,46 @@
+{
+  "review_version": "v14-final-3",
+  "registered_units": 163,
+  "original_ids_retained": 75,
+  "all_modes_preserved": 765,
+  "presented_units": 120,
+  "presented_modes": 571,
+  "counts": {
+    "Plausible / requires human review": 88,
+    "Known-system environment": 3,
+    "Clear image/catalogue artefact": 2,
+    "Uncertain / insufficient evidence": 70
+  },
+  "present_by_class": {
+    "Plausible / requires human review": 88,
+    "Known-system environment": 3,
+    "Clear image/catalogue artefact": 2,
+    "Uncertain / insufficient evidence": 27
+  },
+  "reasons": {
+    "at_least_one_supported_saved_mode": 86,
+    "no_supported_mode_or_decisive_artifact": 70,
+    "native_image_confirmed_deblend_fragments": 1,
+    "known_weak_control": 2,
+    "exact_record_stellar_environment": 3,
+    "galaxy_mask_and_extended_density_coincidence": 1
+  },
+  "observation_flags_by_unit": {
+    "bright_or_saturated_environment": 33,
+    "coverage_or_filter_boundary": 25,
+    "coincident_non_psf_excess": 32,
+    "analysis_boundary_inside_broad_fit": 7,
+    "brick_depth_variation": 55,
+    "few_source_dependency": 22,
+    "catalogued_galaxy_environment": 26,
+    "native_single_band_or_gap": 1
+  },
+  "held_automated_screen_sha256": "0cc6ddb0d6e8717587ec81322d32c0ffb2bb9944a64afe3f5b019c99ad872912",
+  "screen_rules_sha256": "b952b50453c30d5f2376c9cb17f356cd4c85af04abd3d229c013fdb8a29bb97f",
+  "anonymous_plan_sha256": "cfb91a6989922c7bd9b397bf4cff564b4b00c1b7a2fa9aab77c786ebceeb2e7e",
+  "scope": "Triage conditional on the frozen review draw. No human grades or physical classification.",
+  "previous_draft_plan_sha256": "82931cfc606562334f6741fcf2258b50414eb5ab563d5d0f01e9073220c19660",
+  "primary_pages": 120,
+  "appendix_pages": 451,
+  "held_presentation_key_sha256": "9f555d0a61cde686f28dcade1abe4d073533d4f1901d3ba463e9399c91247ac9"
+}

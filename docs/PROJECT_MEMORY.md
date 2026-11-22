@@ -1,6 +1,12 @@
 # 当前科学主线
 
-## 2026-11-22 — one review version ready
+## 2026-11-22 — compact-system review handoff
+
+The 163 frozen units and all 765 original interpretations remain archived. The one-time Tan-format release contains 120 units, including audit controls. Its evidence quality rests on measured native/production coverage, the matched CMD and non-PSF responses, and source-matched C probabilities. P001 demonstrates that a large C response can originate in galaxy fragments. A broad response at a census quality-mask boundary motivates requiring spatial CMD support before giving it review priority.
+
+Seal the completed user table before showing identities or creating the candidate Aitoff layer. Further physical claims still depend on independent systems evidence and the separately calibrated sensitivity limits.
+
+## 2026-11-22 — archived six-panel handoff
 
 v14-final-2 contains all 163 frozen units and the 765 new diagnostic views. Continue discovery evaluation through the single user response table and the later sealed identity reveal. The real depth comparisons and 10/15 pc experiment set the scientific sensitivity limits. Candidate classification depends on candidate-specific evidence.
 

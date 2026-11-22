@@ -42,9 +42,24 @@ def finalize(package, structural, render, visual, public_screen, held_archive):
             s['plan_sha256']!=screen['anonymous_plan_sha256'] or
             held['held_automated_screen_sha256']!=screen['held_automated_screen_sha256']):
         raise ValueError('Source population, held context or anonymous plan mismatch')
+    if (held['held_presentation_key_sha256']!=screen['held_presentation_key_sha256'] or
+            held['final_anonymous_plan_sha256']!=s['plan_sha256'] or
+            held['final_structural_QA_sha256']!=sha(structural)):
+        raise ValueError('Archive the private crosswalk for this exact page ordering first')
 
     with (package/'page_index.csv').open() as stream:
         index=list(csv.DictReader(stream))
+    start=screen['primary_pages']+2
+    for page,row in enumerate(index,2):
+        if int(row['first_page'])!=page or int(row['last_page'])!=page:
+            raise ValueError('Each unit must have one page in the primary sequence')
+        extra=int(row['panels'])-1
+        expected=(str(start),str(start+extra-1)) if extra else ('','')
+        if expected!=(row['appendix_first_page'],row['appendix_last_page']):
+            raise ValueError('Appendix range does not match the held alternatives')
+        start+=extra
+    if len(index)!=screen['primary_pages'] or start!=meta['pages']+1:
+        raise ValueError('Incomplete primary/appendix navigation')
     document=PdfReader(pdf)
     outline=[(dest.title,document.get_destination_page_number(dest)+1) for dest in document.outline]
     if outline!=[(r['anonymous_id'],int(r['first_page'])) for r in index]:

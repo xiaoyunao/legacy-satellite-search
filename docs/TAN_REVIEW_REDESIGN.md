@@ -23,6 +23,8 @@ The geometry, sans-serif annotations, grayscale, distance-to-centre blue bar, ma
 
 The CMD uses dereddened DR11 g/r and the exact saved template shifted to the fit distance, with 16 to 24.5 mag display limits. For each probability panel the plotted values come from one saved C model and are joined by (RELEASE, BRICKID, OBJID). Reconstructed local count, summed probability and likelihood must satisfy the existing membership integrity check. The positions use the saved fit's local source domain within ±0.15°. The probability CMD uses the same central angular aperture as the blue CMD. In crowded scenes the display takes a reproducible subset of low-weight points and keeps every in-frame source with probability at least 0.05. Low plotted probability means a measured C value. Sources outside that fit's domain have no plotted membership probability. The formal photometric selection is the original scan's selection.
 
+Subarcminute systems are broadened in the left panel by the common 2′ display kernel. Their unsmoothed C position panel keeps the actual angular separations.
+
 Each measurement records the preserved scan and C context hashes, membership archive hash, catalogue array and selected-ID hashes, native and production mask hashes, and the resulting PNG hash. Density peak contrast after display normalization is descriptive. Aperture contrasts diagnose catalogue structure conditional on the selected, already-detected mode and do not calibrate a search significance.
 
 ## Real-data controls
@@ -47,4 +49,22 @@ The phase-one sample contains all plausible units and both weak controls, plus a
 
 Similar views share a page when fitted centre, distance, size and high-probability source overlap agree. All underlying modes and the omitted alternative links stay in the held ledger. The delivered order and aliases are randomized independently of the audit draw. Phase one omits source identities, absolute position, discovery scores, cutouts with identifiable environments and the machine indicators. The later response seal binds the exact release hash.
 
+Full-book layout inspection identified long runs of similar fits within individual units. The first 120 evidence pages now present one representative per unit. The exact archived fragment mode leads its control case. Elsewhere the representative favors a supported mode with stable C and local CMD contrast. Remaining retained views follow in an indexed appendix. This presentation step preserves the draw, probabilities and earlier triage, and keeps one response row per unit.
+
 The qualified DR11 footprint and the previously measured LS–PS1/DES/DELVE comparisons remain applicable at their published scope. A candidate-marked Aitoff map follows the user's completed assessments and uses the `follow_up` subset.
+
+## Reproduce from the frozen NERSC inputs
+
+Use an allocated Slurm CPU node and the project's Python environment with the review dependencies. The private comparison needs the archived original assembly, source fits and field cache. Set the approved `LS_DR11_ROOT` and `LS_SAT_DATA` paths and run from the matching project revision.
+
+```bash
+export PYTHONPATH=src:. MPLBACKEND=Agg OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+review_root="$LS_SAT_DATA/runs/v14/human_review/final_private/tan_v3"
+.venv/bin/python -m scripts.v14_tan_review all "$review_root" --workers 15
+.venv/bin/python -m scripts.v14_tan_screen "$review_root"
+.venv/bin/python -m scripts.v14_tan_presentation "$review_root"
+.venv/bin/python -m scripts.v14_stage1_pdf --input "$review_root/presentation/anonymous_plan.json" --output "$review_root/phase1_primary"
+.venv/bin/python -m scripts.v14_stage1_verify --plan "$review_root/presentation/anonymous_plan.json" --package "$review_root/phase1_primary"
+```
+
+The registered pilot guard binds the bulk render implementation and screen code. Review passes are source-bound. The assembly creates one held presentation crosswalk in a fresh directory. Reuse it to rebuild the same PDF if required. Archive the held crosswalk separately and independently render every anonymous page before finalizing the package.
