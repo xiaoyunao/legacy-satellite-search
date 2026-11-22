@@ -1,8 +1,12 @@
 # Decisions
 
+## 2026-11-22 — restore the survey63 plotting lineage
+
+Use both v11 map scales on every numbered main page. Reuse the saved representative C mode, exact source membership and prior audit draw. Limit only overlapping markers in dense plots. Show preserved fit parameters in the anonymous header. Keep discovery scores and identities held. Leave older scientific records and search thresholds in place.
+
 ## 2026-11-22 — adopt the Tan four-panel release after real-data QA
 
-Use v14-final-3. Published Figure 4 guided the fixed visual language. The plotting-only support and audit screen handle catalogue boundaries and galaxy fragments. The 2′ smoothing, fixed frames, and C memberships are used for inspection. Candidate ranking for the manual workflow is conditional on the registered triage draw. Production A and all saved C results retain their scientific role.
+v14-final-3 used Figure 4 as a reference. The published figure guided the fixed visual language. The plotting-only support and audit screen handle catalogue boundaries and galaxy fragments. The 2′ smoothing, fixed frames, and C memberships are used for inspection. Candidate ranking for the manual workflow is conditional on the registered triage draw. Production A and all saved C results retain their scientific role.
 
 Only the released response table can be sealed. Store exact original identities, omitted modes and all inclusion probabilities in the private archive. Release identities before a candidate-marked Aitoff only after the actual responses are sealed.
 

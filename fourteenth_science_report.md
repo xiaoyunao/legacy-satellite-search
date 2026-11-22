@@ -1,5 +1,9 @@
 # DR11 search and selection response
 
+## 2026-11-22 — survey63 dual-scale review delivery
+
+The one-time review has 120 candidate pages with wide and core six-panel diagnostics from identical saved C modes. All earlier machine triage, qualifications, source memberships and audit probabilities remain associated to their archived units. Separate documents carry 451 reserved interpretations and the 43 units omitted by the frozen audit allocation. Measured science and inference limits retain the same scope. [Review rendering and scientific definitions](docs/SURVEY63_REVIEW.md).
+
 ## 2026-11-22 — Tan-format candidate quality review
 
 The screen measures 163 frozen units and 765 saved C modes. Its results, with the number selected for review in parentheses, are Plausible / requires human review 88 (88 shown), Known-system environment 3 (3 shown), Clear image/catalogue artefact 2 (2 shown), Uncertain / insufficient evidence 70 (27 shown). The final one-time PDF presents 120 main views and 451 alternative views, plus a cover. All other modes, evidence and audit probabilities remain in private source records. P001's native-image fragments and the DES census quality-mask boundary demonstrate distinct ways a strong apparent fit can survive the search. DELVE 4 and DELVE 5 pass the weak-control screen. [Measured controls and method](docs/TAN_REVIEW_REDESIGN.md).

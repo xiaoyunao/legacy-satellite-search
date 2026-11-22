@@ -2,7 +2,7 @@
 import argparse
 import csv
 from datetime import datetime, timezone
-from hashlib import sha256
+from hashlib import file_digest
 import json
 from pathlib import Path
 
@@ -10,7 +10,8 @@ ASSESSMENTS = {'unassessable', 'artefact_or_background', 'uncertain', 'follow_up
 
 
 def digest(path):
-    return sha256(path.read_bytes()).hexdigest()
+    with path.open('rb') as stream:
+        return file_digest(stream,'sha256').hexdigest()
 
 
 def read(path):
@@ -34,16 +35,22 @@ def seal(responses, package, delivery_status, reviewer):
     for name, checksum in manifest['artifacts'].items():
         if Path(name).name != name or digest(package/name) != checksum:
             raise ValueError('Released artifact changed: '+name)
-    if digest(package/'anonymous_review.zip') != manifest['zip_sha256']:
+    archive = manifest.get('archive', 'anonymous_review.zip')
+    response = manifest.get('response_form', 'blank_review.csv')
+    key = manifest.get('response_id_column', 'anonymous_id')
+    main = manifest.get('primary_pdf', 'anonymous_review.pdf')
+    if any(Path(name).name != name for name in (archive, response, main)):
+        raise ValueError('Invalid review file name')
+    if digest(package/archive) != manifest['zip_sha256']:
         raise ValueError('Released standalone ZIP changed')
-    expected = read(package/'blank_review.csv')
+    expected = read(package/response)
     if any(row.get(k, '').strip() for row in expected
            for k in ('assessment', 'confidence', 'notes')):
         raise ValueError('Released response form was not blank')
     rows = read(responses)
-    ids = [row['anonymous_id'] for row in expected]
-    if (len(rows) != len(ids) or len({r['anonymous_id'] for r in rows}) != len(ids)
-            or {r['anonymous_id'] for r in rows} != set(ids)):
+    ids = [row[key] for row in expected]
+    if (len(rows) != len(ids) or len({r.get(key) for r in rows}) != len(ids)
+            or {r.get(key) for r in rows} != set(ids)):
         raise ValueError('Responses must cover exactly the released anonymous units')
     if any(r.get('assessment', '') not in ASSESSMENTS for r in rows):
         raise ValueError('Every unit needs an actual user assessment')
@@ -52,7 +59,7 @@ def seal(responses, package, delivery_status, reviewer):
     path = responses.with_suffix('.sealed.json')
     receipt = dict(utc=datetime.now(timezone.utc).isoformat(), reviewer=reviewer,
         responses_sha256=digest(responses), package_manifest_sha256=digest(manifest_path),
-        phase1_pdf_sha256=manifest['artifacts']['anonymous_review.pdf'],
+        phase1_pdf_sha256=manifest['artifacts'][main],
         zip_sha256=manifest['zip_sha256'], delivery_status_sha256=digest(delivery_status),
         units=len(rows), identity_revealed=False,
         scope='User-supplied assessments sealed without alteration. No grades inferred; identity/context reveal is a subsequent separate step.')

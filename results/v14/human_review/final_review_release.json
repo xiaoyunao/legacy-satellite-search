@@ -1,42 +1,52 @@
 {
-  "review_version": "v14-final-3",
+  "review_version": "v14-final-4",
   "final_ready_for_human_review": true,
-  "registered_units": 163,
-  "original_ids_retained": 75,
-  "full_saved_modes": 765,
+  "frozen_review_units": 163,
+  "frozen_saved_modes": 765,
   "anonymous_units": 120,
-  "anonymous_pages": 572,
-  "presented_hypotheses": 571,
-  "primary_pages": 120,
-  "appendix_pages": 451,
-  "all_pdf_pages_rendered": true,
-  "all_page_images_pixel_verified": true,
-  "anonymous_manifest_sha256": "a507cf68e6effcfb832caa2334b8c76b0a85480fec549afad03138e98103e23d",
-  "anonymous_pdf_sha256": "f54ae0cd7ad7e92782866da244c2a647a3386d936d93abc57dfb1a86e0ae8213",
-  "anonymous_zip_sha256": "9973d055005e21976082c60e48475f40a7e5c1349a4e4b2f4aa45c17c7536a6f",
-  "anonymous_zip_bytes": 276559604,
-  "class_counts": {
-    "Plausible / requires human review": 88,
-    "Known-system environment": 3,
-    "Clear image/catalogue artefact": 2,
-    "Uncertain / insufficient evidence": 70
+  "main_pages": 120,
+  "main_pages_per_candidate": 1,
+  "panels_per_main_page": 12,
+  "supplement_pages": 451,
+  "machine_screened_pages": 43,
+  "verified_source_figures": 777,
+  "main_style": {
+    "wide_side_deg": 1.5,
+    "wide_sigma_arcmin": 1.62,
+    "core_side_deg": 0.5,
+    "core_sigma_arcmin": 0.5
   },
-  "present_by_class": {
-    "Plausible / requires human review": 88,
-    "Known-system environment": 3,
-    "Clear image/catalogue artefact": 2,
-    "Uncertain / insufficient evidence": 27
+  "fit_source": "Representative modes, aliases and draw from delivered v14-final-3",
+  "unsigned_review_csv_sha256": "2ccaa1d1738fc0bed95d37468236f51b3638ec80fbfde28dbfe5653b2a685728",
+  "anonymous_manifest_sha256": "39edef199f678c436b3995fe4b38d6e759434be91794364f4a7d0440a40066d7",
+  "archive_sha256": "b834d907c1afd73917b39eb114c9a544f0a3a4b5e82eb5fb1e9c9c6678ae9b62",
+  "archive_bytes": 567583161,
+  "verified_pdfs": {
+    "review_main": {
+      "structural_sha256": "feb4c466dcc498add8579bda2f6ddc4323c7bc2ad67db287b1f35a68bc110a5c",
+      "render_sha256": "92aa82ded50600aa137ddb42a0877a6517d752881245826a60b57ae1dd484839",
+      "pages": 120,
+      "images": 240
+    },
+    "review_supplement": {
+      "structural_sha256": "29e06fdbd684b50d0be0bad23b9f7e3865b450b2740f7146af978f86298f9aa2",
+      "render_sha256": "9171790dd8fa26da34e67632bb641fcf825ba83ef236d0c75f39c706bfdb3214",
+      "pages": 451,
+      "images": 451
+    },
+    "machine_screened": {
+      "structural_sha256": "f7e82dc621c4074f35ff39771d04035c59321c40b13cac738854cce5b4116bb6",
+      "render_sha256": "a4d3de9b4b43a066e3ed93852daec834f4b2b5d04d7e57308a33432bcd9a0baf",
+      "pages": 43,
+      "images": 86
+    }
   },
-  "screen_summary_sha256": "9d20dbeb1cdeb093ddd4cf686cb3950d38a75ae8937ebc4166b3569fa235a5e2",
-  "private_metadata_archive_sha256": "47258c76725ee17e79f4aae6c100df2d3fd61dfa88ee4dd7af09532691230177",
-  "held_presentation_key_sha256": "9f555d0a61cde686f28dcade1abe4d073533d4f1901d3ba463e9399c91247ac9",
-  "held_archive_verified": true,
-  "frozen_held_screen_sha256": "0cc6ddb0d6e8717587ec81322d32c0ffb2bb9944a64afe3f5b019c99ad872912",
-  "retired_local_files": 1704,
-  "retired_local_bytes": 5350482101,
-  "local_retirement_inventory_sha256": "746ee2c3c7a1a43bd212f7306145a0e011a84d0702364a945f85ec465f84739f",
-  "github_previous_release_artifacts_at_head": 0,
-  "user_responses_sealed": false,
-  "identities_revealed": false,
-  "published_scope": "One private anonymous Tan-format review. Public aggregate methods and QA only."
+  "candidate_pages_with_limited_geometric_view": 15,
+  "pilot_receipt_sha256": "27ca061e3ddc571250144839038e97171345df22adb53a8d814b9ffe4f510f4b",
+  "private_archive_sha256": "4117a854076128758f7899d48ecfa66b7a6ee7a6fd3f1a7aa12a6e05e308d26f",
+  "retired_v14_final_3_sha256": "a507cf68e6effcfb832caa2334b8c76b0a85480fec549afad03138e98103e23d",
+  "old_local_media_removed": 58,
+  "old_local_media_inventory_sha256": "21884b7a6e04403b0bc3714576f3f6b4e87b366a8869e2bb79a312ec60536c1a",
+  "human_responses_sealed": false,
+  "scope": "Public QA receipts and code. The numbered review bundle and crosswalk remain private."
 }

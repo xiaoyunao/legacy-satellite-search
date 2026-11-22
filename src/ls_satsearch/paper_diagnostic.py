@@ -72,8 +72,19 @@ def extended_locus(sources, field, valid, mags, locus, origin):
     return np.column_stack(field.xy(sources['RA'][selected],sources['DEC'][selected]))-origin
 
 
+def display_members(indices, prob, limit):
+    """Retain the strongest sources and represent the rest across probability."""
+    if len(indices)<=limit:
+        return indices
+    order=indices[np.argsort(-prob[indices],kind='stable')]
+    first=limit//3
+    remaining=np.linspace(first,len(order)-1,limit-first,dtype=int)
+    return np.r_[order[:first],order[remaining]]
+
+
 def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
-         peak, fit, members, prob, width=1.5, sigma=1.62):
+         peak, fit, members, prob, width=1.5, sigma=1.62, *,
+         selection=None, formats=('png','pdf','svg'), dpi=210, review_display=False):
     x,y,dm,rh = (peak[k] for k in ('x','y','dm','rh_arcmin'))
     half,step = width*30,.25
     pad = np.ceil((half+max(6*rh,4*sigma))/step)*step
@@ -81,8 +92,11 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
     sky,cell = usable_centers(field,area,x,y,pad)
     geom = histogram(sky,edges)*cell
     delta = sample[:,:2]-(x,y)
-    star,_ = CMD(sample,model,cfg).weights(dm)
-    gxy = extended_locus(sources,field,valid,mags,model[2]+dm,(x,y))
+    if selection is None:
+        star = CMD.top_hat(sample[:,2:4],sample[:,4:6],dm,model[2])
+        gxy = extended_locus(sources,field,valid,mags,model[2]+dm,(x,y))
+    else:
+        star,gxy = selection
     star_image = histogram(delta[star],edges)
     maps = [smooth_density(img,geom,sigma/step,step**2)
             for img in (star_image,histogram(gxy,edges))]
@@ -91,6 +105,7 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
     where = np.ix_(i,i)
     fig,ax = plt.subplots(2,3,figsize=(13.7,9),layout='constrained')
     blue = '#26658f'
+    map_shown=map_total=0
     for j,(a,arr,title) in enumerate(zip(ax[0],maps,
                 ('CMD-selected stars','CMD-selected extended sources','Local on–off excess'))):
         a.set_facecolor('#d9d5cf')
@@ -104,8 +119,17 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
         a.plot(0,0,marker='+',color=blue,ms=8)
         if j==2 and len(prob):
             use=prob>=.15
+            if review_display:
+                use &= np.max(abs(delta[members]),axis=1)<=half
+            use=np.flatnonzero(use)
+            map_total=len(use)
+            if review_display:
+                use=display_members(use,prob,140)
+            map_shown=len(use)
+            dense=map_shown!=map_total
             a.scatter(*delta[members[use]].T,facecolors='none',edgecolors='#645009',
-                      s=20+32*prob[use],lw=.8,zorder=4)
+                      s=(7+12*prob[use]) if dense else (20+32*prob[use]),
+                      lw=.5 if dense else .8,alpha=.65 if dense else 1,zorder=4)
         a.set(xlabel='East (arcmin)',ylabel='North (arcmin)',title=title,
               xlim=(half,-half),ylim=(-half,half))
         fig.colorbar(picture,ax=a,shrink=.76,label='Local nominal Z' if j==2 else 'arcmin⁻²')
@@ -130,9 +154,10 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
         ax[1,0].axhline(bg,color='#666666',ls='--',lw=1,label='Annulus density')
         if fit:
             r=np.linspace(0,6*rh,200)
-            amplitude=prob[star[members]].sum()/fit['profile_integral']
-            profile=bg+amplitude/(np.pi*rh**2)/(1+(r/rh)**2)**2
-            ax[1,0].plot(r,profile,color=blue,lw=1.4,label='Plummer + background')
+            if fit['profile_integral']>0:
+                amplitude=prob[star[members]].sum()/fit['profile_integral']
+                profile=bg+amplitude/(np.pi*rh**2)/(1+(r/rh)**2)**2
+                ax[1,0].plot(r,profile,color=blue,lw=1.4,label='Plummer + background')
     ax[1,0].set(xlabel='Radius (arcmin)',ylabel='Stars arcmin⁻²',title='Radial profile')
     ax[1,0].legend(frameon=False,fontsize=8)
 
@@ -144,11 +169,20 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
     extent=[c_edges[0],c_edges[-1],g_edges[0],g_edges[-1]]
     h1,h2 = (np.histogram2d(g[u],c[u],bins=(g_edges,c_edges))[0] for u in (on,off))
     ax[1,1].imshow(np.log1p(h2),origin='lower',extent=extent,aspect='auto',cmap='Greys',rasterized=True)
-    ax[1,1].scatter(c[on],g[on],c='#444444',s=9,alpha=.55,linewidths=0)
+    gray=np.flatnonzero(on)
+    if review_display and len(gray)>1800:
+        gray=np.random.default_rng(6301).choice(gray,1800,replace=False)
+    ax[1,1].scatter(c[gray],g[gray],c='#444444',s=9,alpha=.55,linewidths=0)
+    cmd_shown=cmd_total=0
     if len(prob):
-        use=(prob>=.05)&on[members]
+        use=np.flatnonzero((prob>=.05)&on[members])
+        cmd_total=len(use)
+        if review_display:
+            use=display_members(use,prob,600)
+            use=use[np.argsort(prob[use],kind='stable')]
+        cmd_shown=len(use)
         m=members[use]
-        picture=ax[1,1].scatter(c[m],g[m],c=prob[use],s=23,cmap='viridis',vmin=0,vmax=1,
+        picture=ax[1,1].scatter(c[m],g[m],c=prob[use],s=13 if cmd_total>cmd_shown else 23,cmap='viridis',vmin=0,vmax=1,
                                 zorder=4,linewidths=.25,edgecolors='k')
         fig.colorbar(picture,ax=ax[1,1],shrink=.76,label='C membership')
     hz = conditional_z(h1,h2,np.full_like(h1,a_on),np.full_like(h2,a_off)) if a_on and a_off else np.full_like(h1,np.nan)
@@ -165,9 +199,9 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
                  fontsize=16,fontweight='medium')
     fit_text = f"Fixed C TS {fit['ts']:.2f}" if fit else 'Fixed C unavailable'
     fig.supxlabel(f"LS DR11 {cfg['region']}   ·   g₀ ≤ {cfg['g_max']}   ·   r₀ ≤ {cfg['r_max']}   ·   {fit_text}")
-    for suffix in ('png','pdf','svg'):
+    for suffix in formats:
         output = stem.with_name(stem.name+'.'+suffix)
-        fig.savefig(output,dpi=210)
+        fig.savefig(output,dpi=dpi)
         if suffix=='svg':
             # Generated path attributes contain nonsemantic trailing spaces.
             svg = output.read_text()
@@ -175,7 +209,9 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
     plt.close(fig)
     return dict(area_on_arcmin2=a_on,area_off_arcmin2=a_off,core_cmd_star_count=int((on&star).sum()),
                 fixed_C_TS=float(fit['ts']) if fit else None,width_deg=width,sigma_arcmin=sigma,
-                map_pixel_arcmin=step)
+                map_pixel_arcmin=step,map_valid_fraction=float(np.isfinite(maps[0][where]).mean()),
+                map_members_shown=map_shown,map_members_eligible=map_total,
+                cmd_members_shown=cmd_shown,cmd_members_eligible=cmd_total)
 
 
 def render_case(case, output):

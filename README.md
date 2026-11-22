@@ -1,13 +1,13 @@
 # Legacy Satellite Search
 
-The current anonymous review is **v14-final-3**. It uses four-panel diagnostics based on Tan et al. (2026) Figure 4 and a verified evidence-based screening pass.
+The current anonymous review is **v14-final-4**. Each numbered candidate has one page containing the wide and core six-panel survey63 diagnostics.
 
 **Delivery policy: one frozen whole-project human review.** Follow [the final review guide](docs/FINAL_REVIEW_GUIDE.md) and the actual `final_delivery_status.json` readiness flag. The original 75-position release remains an immutable archived first batch; its earlier instructions do not request another review. The frozen audit frame contains 161 production units and two weak controls.
 
 This project searches the North BASS and South DECam photometric catalogs of DESI Legacy Imaging Surveys DR11 for faint Milky Way stellar systems. It compares real catalogue recoveries with PS1 at a matched review cost and tests the physical response through native-image injections. The main science sample spans 20–150 kpc and circularized half-light radii of 3–30 pc. South PS1 is the discovery priority. South DELVE and DES overlap fields provide deeper comparison samples. Nearby and distant search branches have their own calibration. The formal production main branch ends at distance modulus 20.75; the modulus 21.0 /150 kpc boundary experiment remains separate.
 
 
-The one-time review presents one page for each of 120 anonymous units, followed by 451 indexed alternative views. The complete source frame keeps 163 units and 765 saved hypotheses. [Review guide](docs/FINAL_REVIEW_GUIDE.md), [scientific diagnostics](docs/TAN_REVIEW_REDESIGN.md) and [release metadata](results/v14/human_review/final_review_release.json).
+The one-time review has 120 numbered pages, plus a separate 451-page supplement and a 43-page machine-screened record. The frozen source frame keeps 163 units and 765 saved hypotheses. [Review guide](docs/FINAL_REVIEW_GUIDE.md), [survey63 diagnostics](docs/SURVEY63_REVIEW.md) and [release metadata](results/v14/human_review/final_review_release.json).
 
 The frozen three-background CCD grid is complete: [144 native trials /288 matched-policy arm measurements](results/v14/repeat_full/full_acceptance.json), with shared-population statistics in `results/v14/repeat_full/statistics/`. The [initial nine-trial tranche](results/v14/repeat/initial_nine_summary.csv) remains an archived subset. Formal baseline-policy replay is stored separately under `production_replay/`. These finite-rendered-light experiments do not validate physical PS1 transfer or a full spatial/true-V selection function.
 

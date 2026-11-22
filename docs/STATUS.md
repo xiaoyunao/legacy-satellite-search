@@ -1,6 +1,6 @@
 # Status
 
-v14-final-3 is ready for one anonymous review. The same 163 units and 765 saved views were measured. The release contains 120 units and 572 pages after triage and audit. [Aggregate screening evidence](../results/v14/human_review/tan_review_screen_summary.json).
+v14-final-4 is ready for one anonymous review. The 120 numbered main pages each carry both survey63 scales. The 451 alternate modes and 43 machine-screened units have separate PDFs. The [frozen screening evidence](../results/v14/human_review/tan_review_screen_summary.json) remains binding.
 
 ## 2026-11-22 — completed paired 10/15 pc native CCD experiment
 

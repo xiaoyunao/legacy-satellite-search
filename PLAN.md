@@ -1,6 +1,10 @@
 # Plan
 
-## 2026-11-22 — Tan Figure 4 review redesign
+## 2026-11-22 — current review delivery
+
+The survey63 dual-scale pilot, all saved source derivatives, three PDFs and numbered form passed QA. v14-final-4 is the sole active review. Its main document has 120 pages for 120 candidates. The archived alternate modes and machine-screened records have their own PDFs. Seal the filled response table before producing the candidate follow-up layer.
+
+## 2026-11-22 — archived Tan Figure 4 review redesign
 
 All pre-review acceptance steps passed for v14-final-3. The release has 120 units and 572 pages. Human sealing and the candidate-marked map follow actual responses.
 

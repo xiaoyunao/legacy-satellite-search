@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "pilot_cases": {
+    "DELVE_5": {
+      "fixed_C_TS": 47.865533119954215,
+      "receipt_sha256": "b9081db40cdc57a9d7c17017a43ad62426a23177aded549ec1dcefc625f325f5",
+      "wide_shown": 32,
+      "wide_eligible": 32
+    },
+    "Hercules": {
+      "fixed_C_TS": 91.01973725969688,
+      "receipt_sha256": "bf8548993f3b0fae8a8ec41254c889c0b74763919a21cf4b9cf39579ac9b40ed",
+      "wide_shown": 116,
+      "wide_eligible": 116
+    },
+    "galaxy_fragment": {
+      "fixed_C_TS": 95.58008808748507,
+      "receipt_sha256": "816c8b65d277a427a5c272a68d759f185a541f9d26c74daa8041a385d1e5a7eb",
+      "wide_shown": 72,
+      "wide_eligible": 72
+    },
+    "known_environment": {
+      "fixed_C_TS": 106.85318833709567,
+      "receipt_sha256": "3461b2e7af5e570f3ae19ee57a6c893b66c7e6b2bd8999b3352250460ca98fd1",
+      "wide_shown": 42,
+      "wide_eligible": 42
+    },
+    "ordinary_L0": {
+      "fixed_C_TS": 15.120748645353974,
+      "receipt_sha256": "f6f337703b0065cebd8b9cd445e6fcf8c6d393c9e760a638fe36c89dc4a5a0ba",
+      "wide_shown": 18,
+      "wide_eligible": 18
+    },
+    "wide_1": {
+      "fixed_C_TS": 2791.9701032235243,
+      "receipt_sha256": "c60aefdb2b538cd9afa8f1861e9f72843ff7382692efcd5a3758c8f61a6be9b1",
+      "wide_shown": 140,
+      "wide_eligible": 8453
+    }
+  },
+  "sha256_pilot_pdf": "b68aa8ce198e3ca1c8d97d532df96a6692bbc836f98abbc69d709d8ece047686",
+  "layout_QA_sha256": "9cb6f10d3f5b43802dd45d630dee0be4fe37c23f1a686325e4d3d0b968f6c5db",
+  "reference_git_rev": "b70e5ae7f664214792bda94ea55514589a72b000",
+  "draw_sha256": "af7c8779bb666560f21c7d2cd5dbdc403a85247b1eeff2390e3ff75d44dfbae6",
+  "driver_sha256": "5759b9ce1d2d3eb16a24a0460c1460ce668fcf3cbee842cda7bc10f38ef5f02f",
+  "visual_checks": "Six complete two-scale pages. Verified original panel order, axes, display scales, two mask regimes, and readability after thinning overlapping marker layers."
+}

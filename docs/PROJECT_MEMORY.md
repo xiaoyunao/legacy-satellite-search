@@ -1,5 +1,9 @@
 # 当前科学主线
 
+## 2026-11-22 — one-page dual-scale review
+
+Use v14-final-4 for the single anonymous review. It presents the same frozen sample and representative modes as v14-final-3, with the original survey63 wide and core diagnostics combined on each main page. Optional alternatives and excluded machine records stay indexed separately. The delivered numbering crosswalk, prior sampling probabilities and C memberships remain private and verify against the archived inputs. A candidate-marked Aitoff map follows the actual user response seal.
+
 ## 2026-11-22 — compact-system review handoff
 
 The 163 frozen units and all 765 original interpretations remain archived. The one-time Tan-format release contains 120 units, including audit controls. Its evidence quality rests on measured native/production coverage, the matched CMD and non-PSF responses, and source-matched C probabilities. P001 demonstrates that a large C response can originate in galaxy fragments. A broad response at a census quality-mask boundary motivates requiring spatial CMD support before giving it review priority.

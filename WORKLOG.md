@@ -1,5 +1,11 @@
 # Work log
 
+## 2026-11-22 — dual-scale survey63 review release
+
+- 61784291 ran the six real pilot cases and redrew the frozen current review sample. Compared actual pages to both v11 survey63 references. Decluttered the plotted member layer in dense cases while preserving the measured counts and likelihood.
+- Verified 120 numbered main pages, 451 indexed alternate pages and 43 machine-screened pages. Job 61784819 corrected the supplement paper size before release. Every image and all rendered pages passed. Archived the numbered private source mapping with unchanged representative modes and audit probabilities.
+- Removed 58 prior local display files after verifying v14-final-4. Needs one completed numbered table before the candidate map.
+
 ## 2026-11-22 — Tan-format single review verified
 
 - 61773263.2 accepted the Figure 4 pilot and its pixel/coverage/count checks. Step .5 verified the census attribution of the boundary. The source image and mask reprojection preserved original fit membership.

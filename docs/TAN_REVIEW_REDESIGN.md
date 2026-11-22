@@ -1,5 +1,7 @@
 # Tan Figure 4 candidate-review redesign
 
+This document records the archived v14-final-3 presentation and its measured screening evidence. For the active numbered review and plotting instructions, see [the current review guide](FINAL_REVIEW_GUIDE.md).
+
 The scientific question is whether each saved DR11 response warrants independent follow-up once the compiled photometry, spatial signal, exposures and processing context are inspected together. The formal A search and its thresholds, distance and scale grid, production associations, and C fits are frozen. The screen operates on 163 already-drawn review units containing 765 saved views.
 
 ## What went wrong with the six-panel diagnostic
