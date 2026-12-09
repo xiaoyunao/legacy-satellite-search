@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-09",
+  "rationale": "Outside-census primary baseline budget is occupied by 8–16 arcmin development responses. Test one narrower physical-scale eligibility rule on raw saved A peaks without rescanning.",
+  "dm_range": [16.5, 20.75],
+  "rh_range_pc": [3, 30],
+  "budget_groups_deg2": 0.3,
+  "strata": {
+    "south_outside_census": {
+      "development": [
+        "v14_south_outside_census_0086",
+        "v14_south_outside_census_0066",
+        "v14_south_outside_census_1316",
+        "v14_south_outside_census_0076"
+      ],
+      "evaluation": {
+        "Balbinot 1": "v14_south_outside_census_1228",
+        "Koposov 1": "v14_south_outside_census_1138"
+      }
+    },
+    "south_delve_extension": {
+      "development": ["v14_south_delve_extension_0037", "v14_south_delve_extension_0077"],
+      "evaluation": {"DELVE 1": "v14_south_delve_extension_0595"}
+    }
+  },
+  "development_selection": "Outside primary: two largest owned areas plus median and upper-quartile area tiles, to include large and sparse ownership cases. DELVE extension: lower and upper quartiles by owned effective area. Fixed without evaluation score or positional matching for the altered scale arm.",
+  "evaluation_limits": "Two misses and an already recovered same-camera weak control in a separately calibrated stratum. Koposov 2 held out of the replay. A passing mode and its anchored group must meet the position association and mode DM tolerance.",
+  "success": "At least one new position-and-distance recovery and retained DELVE 1 positive control, with compatible fixed-position CMD evidence. Otherwise freeze baseline and stop this experiment.",
+  "scope": "Experimental replay of pre-existing true data. Does not alter the production catalog or add candidates to the blind census."
+}
