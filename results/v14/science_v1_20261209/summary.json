@@ -1,0 +1,155 @@
+{
+  "version": "review-science-v1",
+  "baseline": "dr11-a-discovery-v1",
+  "labels": 195,
+  "retained": 115,
+  "units": 195,
+  "duplicates": 0,
+  "close_pairs": 1,
+  "known_positive_controls": 2,
+  "measured_joint": 81,
+  "joint_groups": [
+    {
+      "batch": "main",
+      "positions": 13,
+      "N_ge16": 11,
+      "zero_exceedance": 11,
+      "science": {
+        "limited_control_or_sector": 2,
+        "locally_supported": 11
+      }
+    },
+    {
+      "batch": "addition",
+      "positions": 36,
+      "N_ge16": 29,
+      "zero_exceedance": 29,
+      "science": {
+        "limited_control_or_sector": 7,
+        "locally_supported": 29
+      }
+    },
+    {
+      "batch": "N",
+      "positions": 32,
+      "N_ge16": 29,
+      "zero_exceedance": 27,
+      "science": {
+        "locally_supported": 27,
+        "limited_control_or_sector": 3,
+        "competing_control": 2
+      }
+    }
+  ],
+  "shortlisted": 10,
+  "shortlist_summary": {
+    "deep_imaging_priority": 9,
+    "alternative_explanation_priority": 1
+  },
+  "major_members": 143,
+  "bound": 143,
+  "combined_gr_residual_flags": 0,
+  "measured_z": 98,
+  "z_abs_gt3": 5,
+  "V_models": 10,
+  "max_best_integral_change": 1.168787355579218e-05,
+  "limited": 29,
+  "failed_tests": {
+    "drop3": 23,
+    "neff": 0,
+    "coverage": 0,
+    "matched_TS": 8,
+    "brighter_TS": 15,
+    "core_cmd": 3,
+    "positive_full": 0,
+    "positive_matched": 0,
+    "positive_bright": 0,
+    "extended_contrast": 0,
+    "top3_quality": 0
+  },
+  "all_states": {
+    "human_rejected": 80,
+    "limited_local_evidence": 29,
+    "limited_control_or_sector": 12,
+    "deep_imaging_priority": 9,
+    "known_positive_control": 2,
+    "locally_supported": 57,
+    "alternative_explanation_priority": 1,
+    "host_environment_unresolved": 3,
+    "competing_control": 2
+  },
+  "pilot_matched_changes": 0,
+  "n_pilot": 11,
+  "pilot_negative": [
+    {
+      "gN": 32,
+      "gk": 0,
+      "grN": 32,
+      "grk": 0
+    }
+  ],
+  "known_test_values": [
+    {
+      "role": "DELVE_5",
+      "drop3": true,
+      "neff": true,
+      "coverage": true,
+      "matched_TS": true,
+      "brighter_TS": true,
+      "core_cmd": true,
+      "positive_full": true,
+      "positive_matched": true,
+      "positive_bright": true,
+      "extended_contrast": true,
+      "top3_quality": true,
+      "expected_bright_fraction": 0.6202115156438642,
+      "value_drop3": "23.52857711718115",
+      "value_neff": "28.083015066800964",
+      "value_coverage": "0.9984777231010822",
+      "value_brighter_TS": "34.08516585675747",
+      "value_matched_TS": "40.10734714118416",
+      "value_matched_cmd_excess": "18.545411226531975",
+      "value_matched_extended_excess": "3.5854379109882757"
+    },
+    {
+      "role": "DELVE_4",
+      "drop3": true,
+      "neff": true,
+      "coverage": true,
+      "matched_TS": true,
+      "brighter_TS": true,
+      "core_cmd": true,
+      "positive_full": true,
+      "positive_matched": true,
+      "positive_bright": true,
+      "extended_contrast": true,
+      "top3_quality": true,
+      "expected_bright_fraction": 0.5322806809483909,
+      "value_drop3": "7.2896124694550615",
+      "value_neff": "15.141513900840126",
+      "value_coverage": "1.0024876737962674",
+      "value_brighter_TS": "13.471208847656182",
+      "value_matched_TS": "21.53329028943993",
+      "value_matched_cmd_excess": "11.471532288880397",
+      "value_matched_extended_excess": "9.987772258311043"
+    }
+  ],
+  "host_UMi": {
+    "elliptical_radius": "2.9619191606626316",
+    "host": "Ursa Minor",
+    "stars": "308",
+    "valid_area": "451.68749999999994",
+    "cmd_dm": "18.5",
+    "alternative_minus_null_TS": "103.27358981962448",
+    "clump_counts": "38.711724047662884",
+    "converged": "True",
+    "null_field_gradient": "[0.1808607298790014, 0.05686125108024597]",
+    "null_host_counts": "0.0004802218942218438"
+  },
+  "host_UMi_control": {
+    "N": 4,
+    "k": 0,
+    "tail": 0.2
+  },
+  "candidate_confirmations": 0
+}

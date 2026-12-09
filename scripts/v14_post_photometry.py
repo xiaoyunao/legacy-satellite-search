@@ -81,9 +81,9 @@ def local_data(row, half):
     )
 
 
-def measure(row):
+def measure(row, directory=None):
     num = row["number"]
-    dest = OUT / "measurements" / f"{num}.json"
+    dest = (directory or OUT) / "measurements" / f"{num}.json"
     if dest.exists() and "local_baseline_ts" in read(dest):
         return num
     f, area, raw, sample, valid, mags, model, cfg, ids = local_data(

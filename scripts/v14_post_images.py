@@ -79,16 +79,22 @@ def model_z(template, dm, row):
     )
 
 
-def measure(row, with_z=False):
+def measure(row, with_z=False, *, directory=None, cumulative=False):
     num = row["number"]
-    dst = OUT / ("z" if with_z else "images") / (num + ".json")
+    dst = (directory or OUT) / ("z" if with_z else "images") / (num + ".json")
     if dst.exists():
         return
     scan = read(row["scan"])
     reg = scan["config"].get("region", "south")
     template = DATA / "resources" / scan["config"]["isochrone"]
     with np.load(row["member"]) as ar:
-        idx = np.argsort(ar["probability"])[::-1][: 12 if with_z else 3]
+        order = np.argsort(ar["probability"])[::-1]
+        contribution = -np.log1p(-np.clip(ar["probability"][order], 0, 1-1e-14))
+        count = (max(3, int(np.sum(ar["probability"] > .5)),
+                     1 + int(np.searchsorted(np.cumsum(contribution), .9 * contribution.sum())))
+                 if cumulative else (12 if with_z else 3))
+        idx = order[:count]
+        fraction = contribution[:count].sum() / max(contribution.sum(), 1e-15)
         ids = ar["source_ids"][idx]
         prob = ar["probability"][idx]
     q = []
@@ -99,6 +105,8 @@ def measure(row, with_z=False):
         if not t.exists():
             continue
         columns = ["release", "brickid", "objid", "ra", "dec"]
+        if cumulative:
+            columns += ["fracflux_g", "fracflux_r", "fracmasked_g", "fracmasked_r", "maskbits"]
         if with_z:
             columns += [
                 p + "_" + k for p in ("flux", "flux_ivar", "mw_transmission", "nobs") for k in "grz"
@@ -119,6 +127,8 @@ def measure(row, with_z=False):
             if int(star["release"]) != rel or int(star["brickid"]) != brickid:
                 continue
             vals = dict(id=[rel, brickid, oid], p=p)
+            if cumulative:
+                vals["quality"] = {k: float(star[k]) for k in columns if k.startswith(("frac", "mask"))}
             if with_z:
                 vals["z"] = (
                     model_z(template, float(row["mode"]["fit_dm"]), star) if reg == "south" else None
@@ -131,6 +141,9 @@ def measure(row, with_z=False):
                     ]
                     if any(v is None for v in (data, mod, iv)):
                         continue
+                    if cumulative:
+                        np.savez_compressed(dst.parent / f"{num}-{brickid}-{oid}-{band}.npz",
+                                            image=data, model=mod, residual=data-mod, inverse_variance=iv)
                     y, x = np.ogrid[-7:8, -7:8]
                     on = (x * x + y * y <= 16) & (iv > 0) & np.isfinite(data + mod + iv)
                     if on.sum() < 12:
@@ -147,7 +160,7 @@ def measure(row, with_z=False):
                         rms_residual_noise=float(np.sqrt(np.mean((data - mod)[on] ** 2 * iv[on]))),
                     )
             q.append(vals)
-    write_json(dst, dict(number=num, requested=len(ids), bound=len(q), sources=q))
+    write_json(dst, dict(number=num, requested=len(ids), fraction=float(fraction), bound=len(q), sources=q))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,70 @@
+{
+  "phase": {
+    "south_outside_census": {
+      "development": [
+        "v14_south_outside_census_0036",
+        "v14_south_outside_census_0046",
+        "v14_south_outside_census_0066",
+        "v14_south_outside_census_0076",
+        "v14_south_outside_census_0086",
+        "v14_south_outside_census_0366",
+        "v14_south_outside_census_0421",
+        "v14_south_outside_census_0456",
+        "v14_south_outside_census_1266",
+        "v14_south_outside_census_1316",
+        "v14_south_outside_census_1326",
+        "v14_south_outside_census_1441"
+      ],
+      "evaluation_background": [
+        "v14_south_outside_census_0032",
+        "v14_south_outside_census_0043",
+        "v14_south_outside_census_0103",
+        "v14_south_outside_census_0313",
+        "v14_south_outside_census_0393",
+        "v14_south_outside_census_1137",
+        "v14_south_outside_census_1249",
+        "v14_south_outside_census_1382"
+      ],
+      "targets": {
+        "Balbinot 1": "v14_south_outside_census_1228",
+        "Koposov 1": "v14_south_outside_census_1138",
+        "Koposov 2": "v14_south_outside_census_1364"
+      }
+    },
+    "south_delve_extension": {
+      "development": [
+        "v14_south_delve_extension_0037",
+        "v14_south_delve_extension_0047",
+        "v14_south_delve_extension_0068",
+        "v14_south_delve_extension_0077",
+        "v14_south_delve_extension_0225",
+        "v14_south_delve_extension_0268",
+        "v14_south_delve_extension_0386",
+        "v14_south_delve_extension_0561",
+        "v14_south_delve_extension_0583",
+        "v14_south_delve_extension_0628"
+      ],
+      "evaluation_background": [
+        "v14_south_delve_extension_0060",
+        "v14_south_delve_extension_0091",
+        "v14_south_delve_extension_0259",
+        "v14_south_delve_extension_0308",
+        "v14_south_delve_extension_0432",
+        "v14_south_delve_extension_0644",
+        "v14_south_delve_extension_0662",
+        "v14_south_delve_extension_0714"
+      ],
+      "targets": {
+        "DELVE 1": "v14_south_delve_extension_0595"
+      }
+    }
+  },
+  "host_ref_ids": [
+    5053785,
+    5053799
+  ],
+  "ellipse_limit": 1.5,
+  "budget": 0.3,
+  "method": "A baseline; stratify anchor locations by fixed SGA elliptical radius, leave stellar catalogues and individual group scores intact; same mask applied to eligible centre pixels",
+  "test": "Koposov 2 held out of earlier scale replay; DELVE 1 weak control; Balbinot 1 and Koposov 1 diagnostic only; require compatible DM within .25 and comparable eval group density (overlapping exact Poisson 95% intervals)."
+}

@@ -1,5 +1,9 @@
 # Work log
 
+## 2026-12-09 — Three reviewed cohorts and compact-system validation
+
+Bound 195 grade rows to the three release receipts. Verified 81 real-sky tests, 10 two-background grids, 143 native pixel bindings, C fallback and three ranked missing-seed diagnostics. Replayed the host strategy on separate evaluation fields; DELVE 1 remained and Koposov 2 missed. Executed scripts/v15_* with Slurm CPU shared, including two corrected failures. Tagged discovery 260f222. Validation, resource ledger and output links are in the [science report](results/v14/science_v1_20261209/science_report.md). Next: prioritize independent imaging and separate the host alternative; keep 2,514 frozen unattempted seeds explicit.
+
 ## 2026-12-09 — Discovery baseline v1
 
 Bound the 7,511 production scan manifests and 56 code/configuration combinations. Verified field termination, retry acceptance, exact C seed states and qualified WCS union on Perlmutter (62919308). The release manifest and cuts are in results/v14/science_v1_20261209/baseline. Subsequent candidate measurements have a separate version.

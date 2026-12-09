@@ -1,0 +1,48 @@
+{
+  "version": "review-science-v1",
+  "discovery_tag": "dr11-a-discovery-v1",
+  "discovery_commit": "260f222f958499b790fa02d4bf365dd446806e0e",
+  "parent_evidence": "032d0ed156e8bf23a162ed0a1d51493478868904",
+  "sources": {
+    "results/v14/post_review_20261209/public_summary.json": "faaab03edfeacccaf000cc6049f10b7a72abc684ccf5cf44eac6b6997ff35316",
+    "results/v14/science_closure_20261209/six_controls_summary.csv": "53275246202a64e0de59755ba98f820bb45ab7dcec9f7e56a63d978d3dc9be2b",
+    "results/v14/paired_radius/stage_comparison.csv": "2091e4a1894e5bdce89d69146d2ee8a83c91a11f5a422679bf70ef2f3010c80f",
+    "results/v14/fifteen_pc/full_pairs.csv": "1ed4dbfdf9a5f5e45fb20c93f0c9332602670ba18479c1569b282e3166d8cd1a",
+    "results/v14/census_comparison/known_recovery_summary.csv": "e3b933d177c798447a38b1d11ea75e34ca621b08a3e9f19df52f6f86c9f16f5a",
+    "configs/v14/host_stratified_v1.json": "8ffc0fa6333ee793450aefd256763494f09b602da29b17e8e140f6893aa79491"
+  },
+  "results": {
+    "baseline/manifest.json": "47cbec6394b52ab20f48e5463e1925fa7526186d557f39cf2b1eebb063d140b8",
+    "baseline/cuts.csv": "f2f66304d25549fd9170cc25b3a1c9ed9cff0326e9fb5b3158645ea93fec06fa",
+    "baseline/scan_versions.csv": "f62dcef8263531a388e1db585c5702b0732da59ebc0b6076b53e29e1947bf621",
+    "baseline/versions.json": "fe4a37b74f1aada958e1620e67eeb775edbebaf11c5be26ef0c61ac785399523",
+    "experiment/replay.csv": "525344cfdb8e5a3cc6b2151e83f14a07b241d3ea2a9b0169db1ea2e60da21b7e",
+    "experiment/receipt.json": "0dffe7cc8b8f055def7204bed467b24a750b24ac85975af16137064d245a4473",
+    "entry.json": "63d080634b8a155b25fd02dfc149981eb6fdd2f357d1733ae82fcde23c1cd33b",
+    "population.csv": "ed1fa8824d6c5d418e35273e27456b8f049667dbe25c690d5481b946f941e1aa",
+    "shortlist_anonymous.csv": "0d09136007fb61278f884b10d5570587cbea10f3353c8694c72c1d4a6e32f348",
+    "summary.json": "ddb23c96382b23333deca8be8eb21dfdf19617dca4419953659eda6f99f249c1",
+    "passbands.json": "af6d8b1e1e9373af41d7ee602e988259cb7506e5a7465532af51aeb680c0f06a",
+    "physical_scope.png": "4d378a363aca1addda8f53e03cd8ceb0e9aa339243a4d29228a342716f28d61d",
+    "known_population_scope.csv": "eb10db2cdb069bb26344b47476483a288306ba37b2d381c51d9632da65354f6c",
+    "resource_ledger.csv": "d49f101d83356dafc9f51d1e2c949660a8856aa53dead6918171ad145c6a9e41",
+    "science_report.md": "b784ab322e1a858c9584fe645da1c0c0767483d744ba54304e580e35442fe0f4",
+    "reproduction.md": "86d32213d79be07f014e84bea2417adfb2265ec691d222caf9e24e94db672e34"
+  },
+  "phase_sources": {
+    "v15_candidate.py": "2908fb17883dc47452b66c5dbd071221af568475de94d77b90bb1656dd9b1b29",
+    "v15_colors.py": "aad00f329f5b9f14fab91a19800b242ed6af910046a752fdd50593aaf60ea6f1",
+    "v15_context.py": "2d10be1e6b97ba7324e080efcd1458ead4df745caf0a88339e60453f7dbfd21b",
+    "v15_deep_sky.py": "10392802943ba6583d45e028e982cbe79854f30303d8338a8b6de0237dd33659",
+    "v15_delivery.py": "93f1a7e994914aaa450622f39acdf69de71bc3051aaefba2a73f81bba3175ef8",
+    "v15_entry.py": "0c66a4db6bb8ef9aca058450606acd539732982448d12bc77018b249bd70c1c9",
+    "v15_freeze.py": "a42fede0840e75928f8a2c8e0c32d24a4a005d7a0d2760d530111b1c723705ce",
+    "v15_host_experiment.py": "fca9d44e116b9e30dad8a8be321c1611f4091d39a21350e67ec97d71917a9e74",
+    "v15_intake.py": "c7cb0208f32f9aa4136ac5c0e786063bc0cd19bc9d4e0b6615841c7a1fa1be56",
+    "v15_local.py": "0e19ddf9d56cd3d4977c4a87e8e788471b2a11b31aa0a91c07b63095138cb565",
+    "v15_profiles.py": "94f5b13d54b1f6386b54a8fcff8448860151bb6eafa05859c77317863ef8c64c",
+    "v15_scope.py": "7579c3cf0e41fe200b49af2d9829abcd53e09e28084f69888534fe6146d24fe9"
+  },
+  "private_archive": "NERSC HOME; private integrity manifest with 666 bound files",
+  "private_receipt": "4ee9afa2497566df806d4a4cc7f56bd0e058f23737253d6cfd09b5742dc25226"
+}

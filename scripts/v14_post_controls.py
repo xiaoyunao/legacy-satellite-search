@@ -41,7 +41,7 @@ def priority(m):
     return min(m["drop3"], m["matched_ts"] or 0, m["bright_ts"] or 0)
 
 
-def matches(row):
+def matches(row, dual=False, host=False, max_regions=32):
     mu, r = [float(row["mode"][k]) for k in ("fit_dm", "fit_rh_arcmin")]
     side = max(75.0, min(120.0, 64 * r))
     f, area, raw, s, valid, mags, model, cfg, ids = local_data(row, side)
@@ -78,6 +78,17 @@ def matches(row):
             ann / (np.pi * (8.5**2 - 3.5**2) * r * r),
             float(g[a <= 1.5 * r].mean()),
         ]
+        if dual:
+            z = raw["PSFDEPTH_R"][rg]
+            tr = raw["MW_TRANSMISSION_R"][rg]
+            ok = (z>0) & (tr>0)
+            v.extend([median(22.5-2.5*np.log10(5/np.sqrt(z[ok]))+2.5*np.log10(tr[ok])),median(raw["PSFSIZE_R"][rg])])
+        if host:
+            # UMi LVDB/Munoz 2018: semi-major half-light 18.3 arcmin, PA east of north.
+            hra,hdec=f.xy(227.242,67.2221)
+            east,north=pos-np.array([hra,hdec])
+            pa=np.deg2rad(50)
+            v.append(np.hypot(east*np.sin(pa)+north*np.cos(pa),(east*np.cos(pa)-north*np.sin(pa))/.45)/18.3)
         return None if None in v else np.array(v)
 
     # Spacing exceeds two outer footprints of the largest radius and centre displacement.
@@ -97,10 +108,16 @@ def matches(row):
         if v is None or base is None:
             rejected["missing_conditions"] += 1
             continue
-        di = abs(v - base) / np.array([0.35, 0.30, 0.03, max(0.15, 0.4 * base[3]), 0.15, 0.15])
+        limits=[0.35,0.30,0.03,max(0.15,0.4*base[3]),0.15,0.15]
+        labels=["g_depth","g_seeing","extinction","density","annulus","core_area"] if dual else ["depth","seeing","extinction","density","annulus","core_area"]
+        if dual:
+            limits.extend([.35,.30]);labels.extend(["r_depth","r_seeing"])
+        if host:
+            limits.append(.35);labels.append("host_elliptical_radius")
+        di=abs(v-base)/np.array(limits)
         if di.max() > 1:
             rejected[
-                ["depth", "seeing", "extinction", "density", "annulus", "core_area"][di.argmax()]
+                labels[di.argmax()]
             ] += 1
             continue
         usable.append((float(np.linalg.norm(di)), p))
@@ -130,7 +147,7 @@ def matches(row):
     score = max((v["ts"] for v in trial), default=None)
     scores = []
     locations = []
-    for _, p in usable[:32]:
+    for _, p in usable[:max_regions]:
         values = scan(p)
         if values:
             scores.append(max(v["ts"] for v in values))

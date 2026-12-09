@@ -1,5 +1,9 @@
 # DR11 search and selection response
 
+## 2026-12-09 — Discovery version and three-cohort characterization
+
+The new [Chinese science report](results/v14/science_v1_20261209/science_report.md) contains the final discovery footprint, exact C seed audit, joint gr controls, likelihood profiles, conditional Johnson V luminosities, supplementary colors, Cerny member tests and the negative host-stratified replay. Discovery tag: dr11-a-discovery-v1. Candidate evidence: review-science-v1.
+
 ## 2026-11-22 — survey63 dual-scale review delivery
 
 The one-time review has 120 candidate pages with wide and core six-panel diagnostics from identical saved C modes. All earlier machine triage, qualifications, source memberships and audit probabilities remain associated to their archived units. Separate documents carry 451 reserved interpretations and the 43 units omitted by the frozen audit allocation. Measured science and inference limits retain the same scope. [Review rendering and scientific definitions](docs/SURVEY63_REVIEW.md).

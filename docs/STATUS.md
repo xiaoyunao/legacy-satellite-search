@@ -1,5 +1,9 @@
 # Status
 
+## 2026-12-09 — Evidence v1 delivered
+
+The A freeze and archived C inventory are complete. All 81 registered local comparisons, ten finite profiles, additional passband tests and the compact replay are accounted for. Nine objects are imaging priorities, one has an unresolved host interpretation. No independent new-system confirmation. [Report and resource costs](../results/v14/science_v1_20261209/science_report.md).
+
 ## 2026-12-09 — post-assessment measurements complete
 
 Two grade forms checked, 249 locations measured, 33 new anonymous pages verified and six original positions prioritized for follow-up. No further project allocations pending. Slurm estimate 0.02806 CPU node-hours. [Report and results](../results/v14/post_review_20261209/science_report.md).

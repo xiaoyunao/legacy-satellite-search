@@ -1,5 +1,9 @@
 # Plan
 
+## Current objective after the three human review releases
+
+Discovery and this finite evidence round are complete. Nine positions are imaging priorities; one requires a host-specific test. First observe a common faint sequence or resolve blends, then update the evidence version. Assess physical response and review completeness before abundance inference. The host-stratified search failed its withheld target and is closed. [Evidence](results/v14/science_v1_20261209/science_report.md).
+
 ## 2026-12-09 discovery release
 
 Keep the tagged production A search fixed. Bind all 195 human assessments, compare 81 positions with matched gr skies, characterize the shortlist, and evaluate one host-stratified replay.

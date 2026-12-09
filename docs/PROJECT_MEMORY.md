@@ -1,5 +1,9 @@
 # 当前科学主线
 
+## 2026-12-09 — Stable discovery baseline and candidate evidence v1
+
+The qualified DR11 release covers 26,886.647579 deg². All three human releases are bound (195 graded, 115 retained, two known controls). The priority list contains ten locations, including a host test. Fixed member comparisons reveal population and distance effects. The 3 pc paired CCD losses precede A; expanded sky searches and abundance fits await new evidence. [Science report](../results/v14/science_v1_20261209/science_report.md).
+
 ## 2026-12-09 — post-review evidence
 
 Of 83 human retains, two are weak known controls, six have substantial matched-control support, 43 have limited or unmeasured control depth, 29 have limited local evidence and three have unresolved host associations. Combined local likelihood grids have limited radius/distance resolution. The increment is 33 previously unseen formal-production units. The complete physical-system count awaits independent evidence. [Report](../results/v14/post_review_20261209/science_report.md).

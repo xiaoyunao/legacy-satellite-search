@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-09 — Freeze A and close the host-stratified replay
+
+Keep the immutable discovery threshold and 6.189 deg² seam exclusion. Preserve human grades when another C mode passes. Use per-object evidence and matched-control denominators to prioritize follow-up. A zero exceedance also occurred in a rejected control. The one held-out compact miss remained below the new cut. [Results](../results/v14/science_v1_20261209/science_report.md).
+
 ## 2026-12-09 — parallel host annotation and discovery evidence
 
 Bind late C using the original qualified discovery and seed. Evaluate compact C even if the A scale differs; carry the projection onto catalogued hosts as a separate measurement. Keep the frozen A thresholds and the original human decisions. The N supplement has a new, targeted entry route. Local matched-sky tails and same-catalogue z consistency support follow-up only. [Audit](../results/v14/post_review_20261209/entry_audit.csv).

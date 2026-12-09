@@ -1,0 +1,14 @@
+{
+  "i": {
+    "measured": 70,
+    "over3": 3,
+    "missing_data": 73,
+    "missing_template": 0
+  },
+  "z": {
+    "measured": 98,
+    "over3": 5,
+    "missing_data": 0,
+    "missing_template": 45
+  }
+}
