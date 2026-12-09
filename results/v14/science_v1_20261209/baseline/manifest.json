@@ -1,0 +1,51 @@
+{
+  "tag": "dr11-a-discovery-v1",
+  "evidence": "review-science-v1",
+  "analysis_commit": "032d0ed156e8bf23a162ed0a1d51493478868904",
+  "survey": "DR11",
+  "dm_scanned": [
+    13.5,
+    22.5,
+    0.25
+  ],
+  "dm_formal": [
+    16.5,
+    20.75
+  ],
+  "fields": [
+    6891,
+    6861,
+    30,
+    174
+  ],
+  "qualified_union_deg2": 26886.64757928536,
+  "seam_without_cut_deg2": 6.189027,
+  "qualified_records": 10356,
+  "positions": 10169,
+  "any_C": 8728,
+  "no_C": 1628,
+  "current_modes": 20394,
+  "seed_states": {
+    "complete": 20362,
+    "not_attempted": 2514,
+    "complete_late": 32
+  },
+  "required_seeds": 22908,
+  "units": 8981,
+  "field_manifests": 7511,
+  "source_versions": 56,
+  "unrecorded_code_hash_scans": 0,
+  "inputs": {
+    "results/v14/progress_ab20261120/terminal_acceptance.json": "89d2e71a2c8b448da79fe9cc5173fd07052c7489147a23838a77ce43f9819ac3",
+    "results/v14/production_integration/masks/post_outside_C_union_acceptance.json": "a4b12f502ca606912112958ad9fe03f3685abcb12b95f332dc77d02d66f18499",
+    "results/v14/production_integration/masks/tiled/8094b69a21510971/registration.json": "0887032db6d1dc80e6b45279c234f8de0b3f67b52d28eeaf6e2021d9b60dc804",
+    "results/v14/production_integration/reconciled/manifest.json": "6665114a9230fc7aa5bc8b3637c000b3ef408cdecd5d00406336ef27ae05ec92",
+    "results/v14/production_integration/reconciled/qualified_discovery_records.csv": "a1a657e1f50917dec1bb6437caddbacca0dfb61760b5c3660d4d95982651abbc",
+    "results/v14/production_integration/C_seed_coverage/seeds.csv": "4e1e13a473c853d54646cce1b6e22e12943cc6ab87616bb94d2b804e7f28119b",
+    "results/v14/production_integration/source_inventory.csv": "add74752a6dffadd71c97aa662c0a642a1ec2f5fca603154bcc71d127a97b168",
+    "results/v14/science_closure_20261209/coverage_seam_exact.csv": "768f193350b4534a0c7a0bbbb0da38219bb330818648ade5c1a07e5300a860c4",
+    "scan_versions.csv": "f62dcef8263531a388e1db585c5702b0732da59ebc0b6076b53e29e1947bf621",
+    "cuts.csv": "f2f66304d25549fd9170cc25b3a1c9ed9cff0326e9fb5b3158645ea93fec06fa",
+    "versions.json": "fe4a37b74f1aada958e1620e67eeb775edbebaf11c5be26ef0c61ac785399523"
+  }
+}

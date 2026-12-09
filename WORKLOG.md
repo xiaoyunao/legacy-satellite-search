@@ -1,5 +1,9 @@
 # Work log
 
+## 2026-12-09 — Discovery baseline v1
+
+Bound the 7,511 production scan manifests and 56 code/configuration combinations. Verified field termination, retry acceptance, exact C seed states and qualified WCS union on Perlmutter (62919308). The release manifest and cuts are in results/v14/science_v1_20261209/baseline. Subsequent candidate measurements have a separate version.
+
 ## 2026-12-09 — after the two human grade forms
 
 - Sealed 162 grades and both template receipts. Joined 10,356 discoveries and 20,394 C modes. Ran the v14_post modules through CPU shared allocations. WCS replay reproduced both diagnostic fields exactly.
