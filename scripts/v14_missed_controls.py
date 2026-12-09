@@ -35,7 +35,7 @@ def covering(reg,rows,ra,dec):
                 break
 
 
-def diagnose(truth,record,inputs,cutoffs):
+def diagnose(truth,record,inputs,cutoffs,*,cache_only=False):
     root,data=(Path(os.environ[k]) for k in ('LS_DR11_ROOT','LS_SAT_DATA'))
     path=Path(record['manifest'])
     if sha(path)!=record['manifest_sha256']:
@@ -46,7 +46,7 @@ def diagnose(truth,record,inputs,cutoffs):
     template=data/'resources'/cfg['isochrone']
     if sha(template)!=scan['model_sha256']:
         raise ValueError('Original template changed')
-    field,raw,area,_=field_cache(root,data,scan['field'],cfg,None)
+    field,raw,area,_=field_cache(root,data,scan['field'],cfg,None,cache_only=cache_only)
     ra,dec=float(truth['ra_deg']),float(truth['dec_deg'])
     x,y=field.xy(ra,dec)
     lx,ly=field.xy(raw['RA'],raw['DEC'])
@@ -54,7 +54,7 @@ def diagnose(truth,record,inputs,cutoffs):
     true_rh=float(truth['theta_h_arcmin'])
     raw=raw[rr<=6*max(max(cfg['radii_arcmin']),true_rh)]
     rr=rr[rr<=6*max(max(cfg['radii_arcmin']),true_rh)]
-    mu=5*math.log10(float(truth['D_kpc']))+10
+    mu=float(truth['published_dm']) if truth.get('published_dm') else 5*math.log10(float(truth['D_kpc']))+10
     lo,hi,step=cfg['dm']
     distances=np.arange(lo,hi+step/2,step)
     nearest=float(distances[np.argmin(abs(distances-mu))])

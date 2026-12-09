@@ -1,0 +1,17 @@
+{
+  "charged_CPU_node_hours": 0.026108940972222223,
+  "budget_CPU_node_hours": 2.0,
+  "final_reserve_CPU_node_hours": 0.25,
+  "billing_definition": "Allocated Slurm billing TRES divided by 256 logical CPUs, times elapsed hours. Standard CPU shared and shared_interactive factor 1. Estimate using actual elapsed and allocation; Iris settlement unqueried.",
+  "history_samples": [
+    "61469845_19",
+    "61469851_17",
+    "61469835_51"
+  ],
+  "historical_quota_finding": "Exact array task logs contain OSError [Errno 122] Disk quota exceeded. No proof of network download waits.",
+  "historical_interactive_projects": 92,
+  "historical_interactive_wall_hours": 14.2789,
+  "historical_interactive_accounting_estimate_node_hours": 2.16217,
+  "historical_interactive_scope": "November 10 through 24, jobs attributable by project work directory or LS job label; does not reconcile user-wide email totals.",
+  "statuses": "Three unstarted replacements use zero resources. Initial shared-interactive request hit user concurrency policy without an allocation. Job 62907935 includes failed interpreter imports and successful WCS coverage stage."
+}

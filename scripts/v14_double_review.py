@@ -76,7 +76,7 @@ def frozen_plan(old):
                 draw_sha256=sha(RENDERER), driver_sha256=sha(Path(__file__)))
 
 
-def data_for_scan(path):
+def data_for_scan(path, *, cache_only=False):
     scan=read(path)
     cfg=dict(scan['config'])
     cfg.setdefault('region','south')
@@ -84,7 +84,7 @@ def data_for_scan(path):
     template=data/'resources'/cfg['isochrone']
     if scan['status']!='complete' or sha(template)!=scan['model_sha256']:
         raise ValueError('Original scan/template integrity failed')
-    field,raw,area,_=field_cache(root,data,scan['field'],cfg,None)
+    field,raw,area,_=field_cache(root,data,scan['field'],cfg,None,cache_only=cache_only)
     sample,_,valid,mags,chosen=select(raw,field,area,cfg)
     return field,area,raw,sample,valid,mags,load_isochrone(template),cfg,raw[['RELEASE','BRICKID','OBJID']][chosen]
 

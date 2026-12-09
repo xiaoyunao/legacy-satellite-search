@@ -1,5 +1,9 @@
 # 当前科学主线
 
+## 2026-12-09 — compact recovery audit and review additions
+
+Use the v14-final-4 main and 42 separately numbered addendum objects for the same human review. Keep the original sample weights and discovery addendum judgments separate. The 3–15 pc known subset is 5/17 for spatial recovery and 3/17 for a compatible distance. An outside-census spatial response can be lost to the region threshold. The controlled compact replay recovered neither tested miss. [Closure evidence](../results/v14/science_closure_20261209/science_closure_report.md).
+
 ## 2026-11-22 — one-page dual-scale review
 
 Use v14-final-4 for the single anonymous review. It presents the same frozen sample and representative modes as v14-final-3, with the original survey63 wide and core diagnostics combined on each main page. Optional alternatives and excluded machine records stay indexed separately. The delivered numbering crosswalk, prior sampling probabilities and C memberships remain private and verify against the archived inputs. A candidate-marked Aitoff map follows the actual user response seal.

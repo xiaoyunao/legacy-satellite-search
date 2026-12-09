@@ -1,0 +1,12 @@
+{
+  "job": "62908205",
+  "coverage_receipt_sha256": "96f4bb741456389d4dbccae717749f641e8dc79f259d1e5e312ae978622944dd",
+  "inputs": {
+    "results/v14/production_integration/masks/post_outside_C_union_acceptance.json": "a4b12f502ca606912112958ad9fe03f3685abcb12b95f332dc77d02d66f18499",
+    "results/v14/production_integration/masks/tiled/8094b69a21510971/registration.json": "0887032db6d1dc80e6b45279c234f8de0b3f67b52d28eeaf6e2021d9b60dc804",
+    "results/v14/production_integration/masks/tiled/8094b69a21510971/vector_index.json": "6c09cfad2c16f376d90330dbc8da5bc823abacd82e1adbed0f6a9af59919cbb9"
+  },
+  "native_good_centres": 28,
+  "reproducible_seed": 20261209,
+  "scope": "Same 96-parent sample per region/geometry stratum. Coexisting masks can provide several explanations; priority favors exact accepted rasters and matching original working pixels. Counts are not exact uncovered area."
+}

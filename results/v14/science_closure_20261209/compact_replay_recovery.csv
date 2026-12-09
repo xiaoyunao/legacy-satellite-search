@@ -1,0 +1,7 @@
+name,field,stratum,arm,area_deg2,cutoff,review_groups,best_spatial_score,spatial_pass,compatible_distance_pass,blind_dm,offset_arcmin,offset_over_rh,correct_dm,correct_dm_error
+Balbinot 1,v14_south_outside_census_1228,south_outside_census,baseline_replay,0.2022935956790123,4464.899168757804,0,29.472582324751755,False,False,,,,,
+Balbinot 1,v14_south_outside_census_1228,south_outside_census,compact_replay,0.2022935956790123,264.1151454254055,0,29.472582324751755,False,False,,,,,
+Koposov 1,v14_south_outside_census_1138,south_outside_census,baseline_replay,0.25827160493827156,4464.899168757804,0,23.047952633483014,False,False,,,,,
+Koposov 1,v14_south_outside_census_1138,south_outside_census,compact_replay,0.25827160493827156,264.1151454254055,0,23.047952633483014,False,False,,,,,
+DELVE 1,v14_south_delve_extension_0595,south_delve_extension,baseline_replay,2.920680941358024,25.290344024223433,0,19.252161266525135,False,False,,,,,
+DELVE 1,v14_south_delve_extension_0595,south_delve_extension,compact_replay,2.920680941358024,5.7781355689791285,3,19.252161266525135,True,True,16.5,0.22588721898735822,0.26823512316428527,16.5,-0.17999999999999972

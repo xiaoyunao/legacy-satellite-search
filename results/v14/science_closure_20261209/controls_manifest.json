@@ -1,0 +1,40 @@
+{
+  "job": "62908012",
+  "elapsed": 48.95690965199901,
+  "inputs": {
+    "results/v14/production_integration/masks/post_outside_C_union_acceptance.json": "a4b12f502ca606912112958ad9fe03f3685abcb12b95f332dc77d02d66f18499",
+    "results/v14/production_integration/masks/tiled/8094b69a21510971/registration.json": "0887032db6d1dc80e6b45279c234f8de0b3f67b52d28eeaf6e2021d9b60dc804",
+    "results/v14/production_integration/masks/tiled/8094b69a21510971/vector_index.json": "6c09cfad2c16f376d90330dbc8da5bc823abacd82e1adbed0f6a9af59919cbb9",
+    "regional_v14_south_outside_census/results/summary/v14_south_outside_census_1228-base/manifest.json": "bf77143ce70ba4981965f5245d2eec124955801b0ffc912b84ad4d3e6babd21c",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_1228-base/all_template_peaks.csv": "cb64fb3d054e156ec738fb218d31807a353dd516cb305b56196a26863d4cb993",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_1228-base/deduplicated_peaks.csv": "3eded889c7630ed1a9923d64a195b22f1f39d79c8c8d28bb07256ef62e802ac4",
+    "regional_v14_south_outside_census_extension/results/summary/v14_south_outside_census_extension_0262-base/manifest.json": "23dafa6b7f205ce12d7fccbb3b9c3d07b276cc55b90406f2d7d8006de5dda24d",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_extension_0262-base/all_template_peaks.csv": "c34c2ca6ed27916ff04071dc5899f1d8342d10d3b8d67510de5fa5c751b7da00",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_extension_0262-base/deduplicated_peaks.csv": "2b4851aa2c3b6f6e88bb9f29abf3a8cb0bc114d0bf1f3d32343a527a865cb003",
+    "regional_v14_south_des/results/summary/v14_south_des_0102-base/manifest.json": "b4336f6cf626edfe3d4317e233286fc702aef7f0ef10aed5138e31db46a64cfa",
+    "$LS_SAT_DATA/runs/v14/v14_south_des_0102-base/all_template_peaks.csv": "33cbb65b8bb824d64138d9c12fcf3c132a0533c6c5763cb64d1f20f9d664a8a6",
+    "regional_v14_south_des/results/summary/v14_south_des_0102-base/deduplicated_peaks.csv": "a6aa5da8dbbefe7b6226f950037b2612efd9eb92134cd921c2097ea8b2f6e6a7",
+    "regional_v14_south_outside_census/results/summary/v14_south_outside_census_1138-base/manifest.json": "e9ca6401a2fd52f6018a8c4d5f0d8444cde5e8420c8cdd0fbc0d066b6c1e9db1",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_1138-base/all_template_peaks.csv": "02f4511dcc2c8f64927b0802a0eb8b91a2d14b124de15e504edf9411a04863e7",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_1138-base/deduplicated_peaks.csv": "bc00d481ecb6a9197ed028c9e1cc28cc03abc35d5068b3bf54adc70911208fe5",
+    "regional_v14_south_outside_census/results/summary/v14_south_outside_census_1364-base/manifest.json": "17e5d72e16a51dd92ef0f3d574601122d700f8c406244451907c0dd98d73911d",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_1364-base/all_template_peaks.csv": "1baedf07e2b8a1bafbede379ce60e280d1c552ba517ae43d3c81e62e0a4cfb8e",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_1364-base/deduplicated_peaks.csv": "8969b77989c5383c415b5001cc8fbdd76fd3405c192d716d937b323b742cfd75",
+    "regional_v14_south_delve_extension/results/summary/v14_south_delve_extension_0714-base/manifest.json": "00b233e9b146d8eb6500a56428498babb3bf3b457582d354e47d8aa37d272757",
+    "$LS_SAT_DATA/runs/v14/v14_south_delve_extension_0714-base/all_template_peaks.csv": "d99a560c8f1f9cfaf7d4504bd00c17f80fa5a1bf85ca22db03e233d087125f42",
+    "$LS_SAT_DATA/runs/v14/v14_south_delve_extension_0714-base/deduplicated_peaks.csv": "6edae76a06e7dc7e7701ec3e3064353d03dced6cc32c55e3ee7c74adabc4f0c0",
+    "results/v14/production_integration/reconciled/qualified_discovery_records.csv": "a1a657e1f50917dec1bb6437caddbacca0dfb61760b5c3660d4d95982651abbc",
+    "results/v14/census_comparison/known_recovery_summary.csv": "e3b933d177c798447a38b1d11ea75e34ca621b08a3e9f19df52f6f86c9f16f5a"
+  },
+  "code_sha256": "2c70bcabe0c1ca4d790b9652f5512ba859fc7dbe1622e3cb4e130f2bc3490a82",
+  "targets": [
+    "Balbinot 1",
+    "BLISS 1",
+    "DES 3",
+    "Koposov 1",
+    "Koposov 2",
+    "Gemini_I_DELVE_8"
+  ],
+  "cache_only": true,
+  "note": "Fixed-position counts and existing blind scan peaks are separate. Deeper fixed counts are not blind deeper detections."
+}

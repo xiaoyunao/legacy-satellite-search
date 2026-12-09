@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-09 — retain production A after the compact replay
+
+Keep the production search and cuts. Compact eligibility lowered the sampled outside-census cut but recovered neither test miss. The sparse single-native dev area provides no local discovery cutoff. Keep its incremental eval area explicitly unqualified. Track candidate additions separately from the probability sample. Use a bounded shared CPU audit and scratch-backed intermediate storage. [Science closure](../results/v14/science_closure_20261209/science_closure_report.md).
+
 ## 2026-11-22 — restore the survey63 plotting lineage
 
 Use both v11 map scales on every numbered main page. Reuse the saved representative C mode, exact source membership and prior audit draw. Limit only overlapping markers in dense plots. Show preserved fit parameters in the anonymous header. Keep discovery scores and identities held. Leave older scientific records and search thresholds in place.

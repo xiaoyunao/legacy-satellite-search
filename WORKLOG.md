@@ -1,5 +1,11 @@
 # Work log
 
+## 2026-12-09 — compact science closure
+
+- Read the authorized closure prompt, checked NERSC and the frozen source snapshot. Shared jobs 62907935, 62908012, 62908171, 62908205 and 62908287 ran the footprint, cache-based control diagnostics, compact replay and addendum work. First imports used a venv without Shapely. Verified the existing geometry environment on retry.
+- Replayed 28 native-good residuals through the original masks. Six known systems show the scarcity or threshold limits in compact recovery. Kept production A after the negative two-miss replay.
+- Joined 5,534 compact A records and exact C origins. Verified 42 added anonymous pages and blank forms. Original 120 pages preserved and the new private crosswalk archived. Charged CPU node-hours estimated from actual Slurm billing at 0.0261. Await grades for the two files in one review session.
+
 ## 2026-11-22 — dual-scale survey63 review release
 
 - 61784291 ran the six real pilot cases and redrew the frozen current review sample. Compared actual pages to both v11 survey63 references. Decluttered the plotted member layer in dense cases while preserving the measured counts and likelihood.

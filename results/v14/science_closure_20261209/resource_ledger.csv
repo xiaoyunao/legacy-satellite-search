@@ -1,0 +1,9 @@
+job,scope,qos,state,exit,elapsed_seconds,time_limit,process_cpu,requested_ram,allocated_billing_logical_cpus,step_max_rss,charged_CPU_node_hours
+62907508,shared queue controls cancelled before running,shared,CANCELLED,0:0,0,00:15:00,00:00:00,8G,0,,0.0
+62907692,shared queue footprint cancelled before running,shared,CANCELLED,0:0,0,00:30:00,00:00:00,12G,0,,0.0
+62907873,shared queue candidate audit cancelled before running,shared,CANCELLED,0:0,0,00:05:00,00:00:00,6G,0,,0.0
+62907935,6-source and candidate interpreter bootstrap failed; footprint succeeded,shared_interactive,FAILED,1:0,401,00:40:00,01:11.558,12G,8,6019028K,0.0034809027777777776
+62908012,accepted six controls and candidate audit,shared_interactive,COMPLETED,0:0,113,00:15:00,00:38.930,8G,6,5884168K,0.0007356770833333333
+62908171,accepted compact replay; addendum rendering and packaging,shared_interactive,COMPLETED,0:0,1298,00:30:00,10:48.806,24G,14,25111776K,0.019717881944444446
+62908205,accepted in-field working-mask checks,shared_interactive,COMPLETED,0:0,144,00:12:00,00:58.880,8G,6,734736K,0.0009375
+62908287,accepted closure ownership cause tracing,shared_interactive,COMPLETED,0:0,190,00:12:00,01:10.750,8G,6,6148924K,0.0012369791666666666

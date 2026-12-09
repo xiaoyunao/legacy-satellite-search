@@ -1,0 +1,4 @@
+region,replayed_policy_reasons,sampled_centres
+north,ownership_history_previous_raster,1
+south,ownership_cell_centre_outside_partition,4
+south,ownership_history_previous_raster,7

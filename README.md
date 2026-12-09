@@ -11,6 +11,8 @@ The one-time review has 120 numbered pages, plus a separate 451-page supplement 
 
 The frozen three-background CCD grid is complete: [144 native trials /288 matched-policy arm measurements](results/v14/repeat_full/full_acceptance.json), with shared-population statistics in `results/v14/repeat_full/statistics/`. The [initial nine-trial tranche](results/v14/repeat/initial_nine_summary.csv) remains an archived subset. Formal baseline-policy replay is stored separately under `production_replay/`. These finite-rendered-light experiments do not validate physical PS1 transfer or a full spatial/true-V selection function.
 
+The December science closure measures the independent footprint difference and six compact recovery controls. It adds 42 anonymous cases to the one-time review. [Science closure](results/v14/science_closure_20261209/science_closure_report.md) · [Shared CPU execution](docs/CPU_SHARED_EXECUTION.md).
+
 ## DR11 whole-footprint runs
 
 The [current science report](fourteenth_science_report.md) links the freeze hashes, measured footprint, unified candidate index and selection trials. North BASS and South DECam have native gr models. South uses separate PS1, DELVE and DES thresholds, with independently calibrated extension and census-excluded strata.

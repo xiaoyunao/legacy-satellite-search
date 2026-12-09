@@ -1,0 +1,35 @@
+{
+  "inputs": {
+    "results/v14/census_comparison/known_recovery_summary.csv": "e3b933d177c798447a38b1d11ea75e34ca621b08a3e9f19df52f6f86c9f16f5a",
+    "results/v14/production_integration/masks/post_outside_C_union_acceptance.json": "a4b12f502ca606912112958ad9fe03f3685abcb12b95f332dc77d02d66f18499",
+    "results/v14/science_closure_20261209/controls_fixed.csv": "b917e2758f4eb4ca8ad271b70eb20d239f4c074c0ceaf5abaf38dcce4e6bd3f0",
+    "results/v14/science_closure_20261209/controls_peaks.csv": "f33dfbcb1e3a09a7fe283541016a7df34a5baca67b2c2c11dfbef9255e053c73",
+    "results/v14/discovery/south_outside_census/main/sky_group_blocks.csv": "e502127adfff5351fc1973b7f50d65bab02cac653d1e6d3e06238a8073b2f073",
+    "results/v14/discovery/south_outside_census/main/sky_group_policy.json": "b60b2e4a3e74d14ea617d8deaad9bfff1dd79fe8b4bfe5ea59130916b9811711",
+    "results/v14/discovery/south_outside_census_extension/main/sky_group_blocks.csv": "ebf54c3c5c68c7951781e09d9e78628a5e5238391e1ff00f3791f275f0333aa0",
+    "results/v14/discovery/south_outside_census_extension/main/sky_group_policy.json": "aa0278773b48321a3dd1dc69af5de6742f9288815adad97f3bdd39f334da2d81",
+    "results/v14/discovery/south_des/main/sky_group_blocks.csv": "31556dfb44749dfd1c20f3579e2b4752dc4ca955012f7a19616e6f7725d55bf7",
+    "results/v14/discovery/south_des/main/sky_group_policy.json": "59794f9ce75e30ad5af2f2bb96f50da6c6a166d6e31a21e94aa17f1adbdab76c",
+    "results/v14/discovery/south_delve_extension/main/sky_group_blocks.csv": "008a770c745e89c82d10d8f909e4fabcae458b01f9938776bf15a3b67906412c",
+    "results/v14/discovery/south_delve_extension/main/sky_group_policy.json": "2fcb1378b5c5ade876760ff67e71db2ce08c7ca72360e3787027ff1c780227a0"
+  },
+  "known_benchmarks": 101,
+  "recovered": {
+    "all": {
+      "evaluable": 67,
+      "A_spatial": 49,
+      "A_and_DM": 40
+    },
+    "3-30pc": {
+      "evaluable": 30,
+      "A_spatial": 16,
+      "A_and_DM": 12
+    },
+    "3-15pc": {
+      "evaluable": 17,
+      "A_spatial": 5,
+      "A_and_DM": 3
+    }
+  },
+  "scope": "Frozen formal recovery denominators and exact block cuts. Forced apertures use 0.5 arcmin and the closest registered distance-template grid point."
+}

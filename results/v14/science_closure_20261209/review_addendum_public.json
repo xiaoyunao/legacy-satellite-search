@@ -1,0 +1,20 @@
+{
+  "version": "v14-final-4+closure-20261209",
+  "previous_main_pages": 120,
+  "main_pages_changed": 0,
+  "first_id": "S01",
+  "last_id": "S42",
+  "addendum_pages": 42,
+  "missing_required_materials": 0,
+  "anonymous_form_sha256": "3dd9614cdf972341676d2495baf16d6d0684088ab6dd53b00661c42b69e0c363",
+  "human_grades_filled": false,
+  "representative_fit_regenerated": false,
+  "final_ready_for_human_review": true,
+  "addendum_sha256": "401ea5a67e34906692ca4c392d5508e40a30ebc974252130a08a4a3d727a7708",
+  "independently_rendered_pages": 42,
+  "image_round_trip": true,
+  "private_numbering_sha256": "15fbc10c16339a6557c90ca5ccf53f9976be3319d23763d632f581177abd3d4c",
+  "job": "62908171",
+  "original_package_sha256": "39edef199f678c436b3995fe4b38d6e759434be91794364f4a7d0440a40066d7",
+  "interpretation": "Discovery-focused review addendum. Maintain separate inference from the original probability sample."
+}

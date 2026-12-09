@@ -1,5 +1,9 @@
 # Status
 
+## 2026-12-09 — science closure and anonymous review
+
+Formal WCS union 26,886.647579 deg². The north single-native seam has 6.189027 deg² incremental evaluation area with no authorized cut. Independent brick-index and native coadd checks identify working-mask and ownership causes in the sampled residuals. Six controls and the one preregistered compact replay are complete. The current one-time review uses the original 120 pages and 42 verified independent S pages. [Results](../results/v14/science_closure_20261209/science_closure_report.md).
+
 v14-final-4 is ready for one anonymous review. The 120 numbered main pages each carry both survey63 scales. The 451 alternate modes and 43 machine-screened units have separate PDFs. The [frozen screening evidence](../results/v14/human_review/tan_review_screen_summary.json) remains binding.
 
 ## 2026-11-22 — completed paired 10/15 pc native CCD experiment

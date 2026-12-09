@@ -1,0 +1,65 @@
+{
+  "inputs": {
+    "configs/v14/science_closure_compact_replay.json": "f54e031a0179093c7059d26763001fd11960c8f998e10698bed7bc1ca7693e74",
+    "regional_v14_south_outside_census/results/summary/v14_south_outside_census_0086-base/manifest.json": "092daac3c1ce02c62cbb89bfe128e5ed73bf13ed2c848b23a84d62c278630b1b",
+    "regional_v14_south_outside_census/results/summary/v14_south_outside_census_0086-base/deduplicated_peaks.csv": "e0766d7ed6c982c4e8994d6b66f0d6f4067fb1644c444b6e53355ce6d5765c02",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_0086-base/all_template_peaks.csv": "af214a406a80362c7151875f235a5da52827ed9528848f68432cbbfcded549ba",
+    "regional_v14_south_outside_census/results/summary/v14_south_outside_census_0066-base/manifest.json": "bb7b15a4b21fdd50228726383f78df46636052a7cf434fa250650eb555533a9b",
+    "regional_v14_south_outside_census/results/summary/v14_south_outside_census_0066-base/deduplicated_peaks.csv": "7691744be0f9f963cdd8176bdd887fa229526a1133c900f1f048477c6a94fe32",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_0066-base/all_template_peaks.csv": "c30c17dd606b44f891811f90560b0f048a2b9cfcee7226a3292829ab2aeeaee3",
+    "regional_v14_south_outside_census/results/summary/v14_south_outside_census_1316-base/manifest.json": "ca4ccbcee61fdd76b0db0f049a185f3eac72c9bd02fb66716d98d6ca15a872c0",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_1316-base/deduplicated_peaks.csv": "db87f3180ca3ad46a7ee12ab6c8d9cecfcac43cc4d806b057fd76e4d1ebf33c3",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_1316-base/all_template_peaks.csv": "d06a6d20a06788010885806b07eb4e942e9e17fc275c03669f5dbb412a8ab3cf",
+    "regional_v14_south_outside_census/results/summary/v14_south_outside_census_0076-base/manifest.json": "055330b1b51f6cfacc79a5ab7aa08af4b80c41abb0130f46687ce3992e52c899",
+    "regional_v14_south_outside_census/results/summary/v14_south_outside_census_0076-base/deduplicated_peaks.csv": "be0db55a318f295f19b1bd75e26d256fe6ea4e1c0cd9991dfddbb887e6601b72",
+    "$LS_SAT_DATA/runs/v14/v14_south_outside_census_0076-base/all_template_peaks.csv": "8a91c5610b69aaa6feff44621c355502b42471390f942cfca3a9c23ad92f4639",
+    "regional_v14_south_delve_extension/results/summary/v14_south_delve_extension_0037-base/manifest.json": "7c006031a69d924345089ac51a54f687caeda4db78bfdea1be86b8bbcebcac12",
+    "regional_v14_south_delve_extension/results/summary/v14_south_delve_extension_0037-base/deduplicated_peaks.csv": "5acb687b3880d2cd93e3cba69d76545b57b885341c812c08ed926c0995a9a6e4",
+    "$LS_SAT_DATA/runs/v14/v14_south_delve_extension_0037-base/all_template_peaks.csv": "4808cda840201101c8c2b47147e2e1cb28cd0ee2efb3b7d5add9690256e9e71a",
+    "regional_v14_south_delve_extension/results/summary/v14_south_delve_extension_0077-base/manifest.json": "fbe326ab7510ba1c9b5647f3e502a5c2958bb8d3547824d153dc7656cde1f313",
+    "regional_v14_south_delve_extension/results/summary/v14_south_delve_extension_0077-base/deduplicated_peaks.csv": "6551732c9afec376f78cc927ce8461d1d424533bdd71b9020abc3ac3c24ab41e",
+    "$LS_SAT_DATA/runs/v14/v14_south_delve_extension_0077-base/all_template_peaks.csv": "e3a8e923559fb5efd19f5ab17f50b004b14a20586ce83c7d98884b9c667e6c6e"
+  },
+  "calibration": [
+    {
+      "stratum": "south_outside_census",
+      "arm": "baseline_replay",
+      "dev_fields": "v14_south_outside_census_0086|v14_south_outside_census_0066|v14_south_outside_census_1316|v14_south_outside_census_0076",
+      "area_deg2": 24.092033179012343,
+      "budget": 0.3,
+      "target": 7,
+      "cutoff": 4464.899168757804,
+      "background_groups": 7
+    },
+    {
+      "stratum": "south_outside_census",
+      "arm": "compact_replay",
+      "dev_fields": "v14_south_outside_census_0086|v14_south_outside_census_0066|v14_south_outside_census_1316|v14_south_outside_census_0076",
+      "area_deg2": 24.092033179012343,
+      "budget": 0.3,
+      "target": 7,
+      "cutoff": 264.1151454254055,
+      "background_groups": 7
+    },
+    {
+      "stratum": "south_delve_extension",
+      "arm": "baseline_replay",
+      "dev_fields": "v14_south_delve_extension_0037|v14_south_delve_extension_0077",
+      "area_deg2": 8.986020447530862,
+      "budget": 0.3,
+      "target": 2,
+      "cutoff": 25.290344024223433,
+      "background_groups": 2
+    },
+    {
+      "stratum": "south_delve_extension",
+      "arm": "compact_replay",
+      "dev_fields": "v14_south_delve_extension_0037|v14_south_delve_extension_0077",
+      "area_deg2": 8.986020447530862,
+      "budget": 0.3,
+      "target": 2,
+      "cutoff": 5.7781355689791285,
+      "background_groups": 2
+    }
+  ]
+}

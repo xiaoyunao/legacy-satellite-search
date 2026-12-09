@@ -1,0 +1,5 @@
+region,main_observed_reason,sampled_centres
+north,original_full_working_cell_rejected,9
+north,ownership_or_history_removed_valid_cell,1
+south,original_full_working_cell_rejected,7
+south,ownership_or_history_removed_valid_cell,11

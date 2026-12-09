@@ -1,0 +1,12 @@
+region,in_completed_geometric_core,coarse_population,sample,native_state,count,estimate_deg2
+north,True,6646,96,no_native_gr_exposure,44,39.94622475703617
+north,True,6646,96,rejected_native_maskbits,42,38.13048726807998
+north,True,6646,96,good_native_gr,10,9.078687444780948
+north,True,6646,10,native_apertures_pass_0p5arcmin,8,
+north,False,2,2,no_native_gr_exposure,2,0.026227926412848962
+south,True,77338,96,no_native_gr_exposure,44,464.8451896267925
+south,True,77338,96,good_native_gr,18,190.1639412109606
+south,True,77338,96,rejected_native_maskbits,34,359.19855562070336
+south,True,77338,18,native_apertures_pass_0p5arcmin,16,
+south,False,5073,96,no_native_gr_exposure,12,8.315891918273923
+south,False,5073,96,rejected_native_maskbits,84,58.211243427917466

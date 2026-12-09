@@ -153,7 +153,7 @@ def recovery(rows, truth, field, coverage, cfg, depth):
     return records
 
 
-def field_cache(root, data_root, spec, cfg, bricks):
+def field_cache(root, data_root, spec, cfg, bricks, *, cache_only=False):
     from .fields import Census
 
     field = Field(spec['ra'], spec['dec'], spec['width'], min(cfg['radii_arcmin']) / 3,
@@ -166,10 +166,15 @@ def field_cache(root, data_root, spec, cfg, bricks):
     if region != 'south' or primary:
         key.update(region=region, regional_primary=primary)
     cache = data_root / 'cache' / f"{spec['id']}-{hashlib.sha256(json.dumps(key).encode()).hexdigest()[:12]}"
-    cache.mkdir(exist_ok=True, parents=True)
     xs = cache / 'catalog.npy'
     ar = cache / 'coverage.npy'
     info_path = cache / 'inputs.json'
+    if cache_only:
+        # These frozen inputs were published before the completed scan manifest.
+        # Read them without creating a cache or waiting for a preparer.
+        return field, np.load(xs, mmap_mode='r', allow_pickle=False), np.load(
+            ar, mmap_mode='r', allow_pickle=False), json.loads(info_path.read_text())
+    cache.mkdir(exist_ok=True, parents=True)
     with (cache / 'prepare.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if info_path.exists() and xs.exists() and ar.exists():

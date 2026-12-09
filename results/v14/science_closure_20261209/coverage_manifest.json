@@ -1,0 +1,18 @@
+{
+  "job": "62907935",
+  "inputs": {
+    "results/v14/production_integration/masks/post_outside_C_union_acceptance.json": "a4b12f502ca606912112958ad9fe03f3685abcb12b95f332dc77d02d66f18499",
+    "results/v14/production_integration/masks/tiled/8094b69a21510971/registration.json": "0887032db6d1dc80e6b45279c234f8de0b3f67b52d28eeaf6e2021d9b60dc804",
+    "results/v14/production_integration/masks/tiled/8094b69a21510971/vector_index.json": "6c09cfad2c16f376d90330dbc8da5bc823abacd82e1adbed0f6a9af59919cbb9"
+  },
+  "proxy_sources": {
+    "north_brick_grid.npz": "7dbb27ba1e9ccf72f573ed871acfa84cefa36d945ed18c8a56b21661d771ed73",
+    "south_brick_grid.npz": "eb862993ec0a7ac3e77c872ff0bd9a981b29d62d3e19c8619d1868bbea003c15"
+  },
+  "cell_area_deg2": 0.013113963206424481,
+  "centre_grid": "ICRS nside=512",
+  "elapsed_overlay": 63.51098842499778,
+  "seam_unique_deg2": 7.839782854353885,
+  "seam_outside_qualified_deg2": 7.83940057200778,
+  "notes": "Independent native brick/support strata. Coarse areas use sampled centres, exact seam uses accepted production geometry. Native sampling has no census or historical ownership cut."
+}

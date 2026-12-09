@@ -1,0 +1,6 @@
+inventory_class,field_masks,sum_reported_field_area_deg2,area_scope
+complete_not_in_qualified_source_roster,4,6.189409722222221,sum before WCS overlap; do not add to formal union
+development_calibration,824,1945.72772183642,sum before WCS overlap; do not add to formal union
+development_regression,2,14.189436728395059,sum before WCS overlap; do not add to formal union
+known_recovery_control,4,14.809949845679009,sum before WCS overlap; do not add to formal union
+qualified_discovery,7511,27031.73114197508,sum before WCS overlap; do not add to formal union

@@ -1,0 +1,29 @@
+{
+  "inputs": {
+    "results/v14/human_review/final_private/final_population/frame.csv": "cc242ed8c107f8e6f167904c269f0d4ea3347ea9ec3fc88b59e85a4ebbdbb06a",
+    "results/v14/human_review/final_private/final_assembly/held_context_key.json": "87ac9f56f303aa3e63e94b482aba59af5c0499e90bea9707d8908b034e879a4a",
+    "$LS_SAT_DATA/runs/v14/human_review/final_private/double_v4/registration.json": "0a3ff3905242d3713bc08e9f4d95984056deca75a3e1ef4702d4d0a39ba33b80",
+    "results/v14/production_integration/reconciled/qualified_discovery_records.csv": "a1a657e1f50917dec1bb6437caddbacca0dfb61760b5c3660d4d95982651abbc",
+    "results/v14/catalogue/candidate_modes.csv": "5dc84160760ef0201e6a5d6f36473060e1470b798cb0face07bcefb3567b55bc",
+    "results/v14/production_integration/C_seed_coverage/seeds.csv": "4e1e13a473c853d54646cce1b6e22e12943cc6ab87616bb94d2b804e7f28119b",
+    "results/v14/human_review/final_private/selected_C/selected_records.csv": "1842163482e8e2335e6cbc49f339f1967f913775dda1888767b2cec94f96810e",
+    "configs/v14/tan_review_screen.json": "b952b50453c30d5f2376c9cb17f356cd4c85af04abd3d229c013fdb8a29bb97f"
+  },
+  "records": 5534,
+  "compact_positions": 5441,
+  "compact_units": 4686,
+  "previously_saved_exact_selected_modes": 32,
+  "unattempted_compact_seed_modes": 102,
+  "unattempted_compact_seed_records": 100,
+  "exact_seed_addendum": 7,
+  "exact_seed_addendum_records": 7,
+  "disposition": {
+    "no_joint_augmentation_evidence": 3818,
+    "context_needs_evidence": 1497,
+    "main_or_indexed_alternative": 126,
+    "C_missing_information_pending": 51,
+    "strong_existing_evidence": 42
+  },
+  "strong_addition_units": 42,
+  "rule": "Existing inspectable centre image, compact saved C and exact compact A seed; frozen C stability and effective membership thresholds; five S/N>=7 CMD sources, centre and DM agreement. This prioritizes delivery only; contextual and incomplete rows retain pending evidence."
+}

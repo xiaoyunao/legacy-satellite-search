@@ -1,5 +1,12 @@
 # Plan
 
+## 2026-12-09 — accepted science closure
+
+- Coverage check: frozen WCS union, independent brick grid, exact seam overlap and sampled native-to-production masks.
+- Compact limits: six measured controls and the registered matched-budget peak replay. Keep production baseline.
+- Human workflow: original candidates 1–120 and discovery addendum S01–S42, with separate response tables. Await one response session before unblinding and the candidate map.
+- Open scientific scope: the seam has no transferable cutoff, and historical/unqualified masks have a different search endpoint from the qualified union. Continue only with comparable calibration or independent verification after review.
+
 ## 2026-11-22 — current review delivery
 
 The survey63 dual-scale pilot, all saved source derivatives, three PDFs and numbered form passed QA. v14-final-4 is the sole active review. Its main document has 120 pages for 120 candidates. The archived alternate modes and machine-screened records have their own PDFs. Seal the filled response table before producing the candidate follow-up layer.
