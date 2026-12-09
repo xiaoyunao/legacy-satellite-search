@@ -1,5 +1,9 @@
 # Work log
 
+## 2026-12-09 — Evidence release verification
+
+Rebuilt the 195-row intake from original bytes and checked rowwise equality. Confirmed all ten private PNGs, numerical interval ordering, member retrieval, tagged production hashes and local report links. Verified the 666-file private NERSC HOME archive, including spectra-model metadata, membership products, grids and stamps. Fourteen Slurm allocations have terminal accounting. The four pre-existing untracked density scripts were excluded.
+
 ## 2026-12-09 — Three reviewed cohorts and compact-system validation
 
 Bound 195 grade rows to the three release receipts. Verified 81 real-sky tests, 10 two-background grids, 143 native pixel bindings, C fallback and three ranked missing-seed diagnostics. Replayed the host strategy on separate evaluation fields; DELVE 1 remained and Koposov 2 missed. Executed scripts/v15_* with Slurm CPU shared, including two corrected failures. Tagged discovery 260f222. Validation, resource ledger and output links are in the [science report](results/v14/science_v1_20261209/science_report.md). Next: prioritize independent imaging and separate the host alternative; keep 2,514 frozen unattempted seeds explicit.
