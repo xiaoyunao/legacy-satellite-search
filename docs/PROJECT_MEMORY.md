@@ -1,5 +1,9 @@
 # 当前科学主线
 
+## 2026-12-09 — post-review evidence
+
+Of 83 human retains, two are weak known controls, six have substantial matched-control support, 43 have limited or unmeasured control depth, 29 have limited local evidence and three have unresolved host associations. Combined local likelihood grids have limited radius/distance resolution. The increment is 33 previously unseen formal-production units. The complete physical-system count awaits independent evidence. [Report](../results/v14/post_review_20261209/science_report.md).
+
 ## 2026-12-09 — compact recovery audit and review additions
 
 Use the v14-final-4 main and 42 separately numbered addendum objects for the same human review. Keep the original sample weights and discovery addendum judgments separate. The 3–15 pc known subset is 5/17 for spatial recovery and 3/17 for a compatible distance. An outside-census spatial response can be lost to the region threshold. The controlled compact replay recovered neither tested miss. [Closure evidence](../results/v14/science_closure_20261209/science_closure_report.md).

@@ -1,6 +1,6 @@
 # Legacy Satellite Search
 
-The current anonymous review is **v14-final-4**. Each numbered candidate has one page containing the wide and core six-panel survey63 diagnostics.
+The 120-page **v14-final-4** main review and its 42-page supplement have received their human assessments. A further 33 newly eligible positions are available in the private N addendum. [Post-assessment results](results/v14/post_review_20261209/science_report.md). Each numbered candidate has one page containing the wide and core six-panel survey63 diagnostics.
 
 **Delivery policy: one frozen whole-project human review.** Follow [the final review guide](docs/FINAL_REVIEW_GUIDE.md) and the actual `final_delivery_status.json` readiness flag. The original 75-position release remains an immutable archived first batch; its earlier instructions do not request another review. The frozen audit frame contains 161 production units and two weak controls.
 

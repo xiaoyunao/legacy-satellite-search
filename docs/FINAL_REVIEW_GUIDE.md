@@ -1,5 +1,9 @@
 # 最终人工审核
 
+## 2026-12-09 新增入口
+
+主册与 S 系列共 162 条人工 assessment 已封存。本次只需查看项目私有目录 `post_review_20261209/additional_review.pdf` 中的 33 个 N 编号，在同目录 `additional_review.csv` 的 assessment 栏填 1（保留）或 0（剔除）。N 编号沿用 157 个机器核查单元的固定顺序，间断是正常的。原两份表和图册保留用于追溯。下文记录原发布方式。[本轮科学报告](../results/v14/post_review_20261209/science_report.md)。
+
 正式版本为 **v14-final-4**。核对 [发布记录](../results/v14/human_review/final_review_release.json) 的版本和就绪状态。
 
 打开 ZIP 中的 `review_main.pdf`。从第 1 页到第 120 页，每页只审核一个号码。上半页是 1.5° × 1.5°、Gaussian σ = 1.62′ 的宽场，下半页是 0.5° × 0.5°、Gaussian σ = 0.5′ 的核心场。两组图来自同一保存的代表性模式。页眉的 C TS 是已存拟合值，天空背景和机器分组在匿名阶段保留在私有档案。

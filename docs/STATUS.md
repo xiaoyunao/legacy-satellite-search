@@ -1,5 +1,9 @@
 # Status
 
+## 2026-12-09 — post-assessment measurements complete
+
+Two grade forms checked, 249 locations measured, 33 new anonymous pages verified and six original positions prioritized for follow-up. No further project allocations pending. Slurm estimate 0.02806 CPU node-hours. [Report and results](../results/v14/post_review_20261209/science_report.md).
+
 ## 2026-12-09 — science closure and anonymous review
 
 Formal WCS union 26,886.647579 deg². The north single-native seam has 6.189027 deg² incremental evaluation area with no authorized cut. Independent brick-index and native coadd checks identify working-mask and ownership causes in the sampled residuals. Six controls and the one preregistered compact replay are complete. The current one-time review uses the original 120 pages and 42 verified independent S pages. [Results](../results/v14/science_closure_20261209/science_closure_report.md).

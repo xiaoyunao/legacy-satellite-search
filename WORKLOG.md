@@ -1,5 +1,12 @@
 # Work log
 
+## 2026-12-09 — after the two human grade forms
+
+- Sealed 162 grades and both template receipts. Joined 10,356 discoveries and 20,394 C modes. Ran the v14_post modules through CPU shared allocations. WCS replay reproduced both diagnostic fields exactly.
+- All 83 retained units received native gr image checks and local likelihood profiles. Ten received real matched-sky comparisons. Six positions merit follow-up; 33 additional previously unseen units received anonymous pages. No independent discovery confirmation.
+- Compiled the changed Python, checked both controls, the retained sample counts, all 33 bookmarks, the 66 embedded images, the local PDF rasterization and returned forms. Wrote the [scientific report](results/v14/post_review_20261209/science_report.md).
+- The first launcher lacked execute access; the legacy member hash can be absent. Recorded both failed allocations. Cached bounded reads and resuming completed units reduced wasted runtime. Slurm estimated 0.02806 CPU node-hours including failed and cancelled jobs. Next: review only the N addendum and distinguish the remaining local/host alternatives.
+
 ## 2026-12-09 — compact science closure
 
 - Read the authorized closure prompt, checked NERSC and the frozen source snapshot. Shared jobs 62907935, 62908012, 62908171, 62908205 and 62908287 ran the footprint, cache-based control diagnostics, compact replay and addendum work. First imports used a venv without Shapely. Verified the existing geometry environment on retry.

@@ -1,5 +1,9 @@
 # Plan
 
+## 2026-12-09 — post-assessment follow-up
+
+Both grade forms are sealed. The current user task is the private 33-page N addendum. After its assessment, preserve its distinct selection route. Prioritize the six positions with matched-sky evidence, including the explicit host-outskirts case. Independent photometry and host-matched comparisons address different uncertainties. Keep the seam and missing exact C seeds outside any calibrated completeness claim. [Measurements](results/v14/post_review_20261209/science_report.md).
+
 ## 2026-12-09 — accepted science closure
 
 - Coverage check: frozen WCS union, independent brick grid, exact seam overlap and sampled native-to-production masks.

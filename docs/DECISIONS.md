@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-09 — parallel host annotation and discovery evidence
+
+Bind late C using the original qualified discovery and seed. Evaluate compact C even if the A scale differs; carry the projection onto catalogued hosts as a separate measurement. Keep the frozen A thresholds and the original human decisions. The N supplement has a new, targeted entry route. Local matched-sky tails and same-catalogue z consistency support follow-up only. [Audit](../results/v14/post_review_20261209/entry_audit.csv).
+
 ## 2026-12-09 — retain production A after the compact replay
 
 Keep the production search and cuts. Compact eligibility lowered the sampled outside-census cut but recovered neither test miss. The sparse single-native dev area provides no local discovery cutoff. Keep its incremental eval area explicitly unqualified. Track candidate additions separately from the probability sample. Use a bounded shared CPU audit and scratch-backed intermediate storage. [Science closure](../results/v14/science_closure_20261209/science_closure_report.md).

@@ -1,0 +1,9 @@
+route,records,units,scope
+late_records,24,23,overlapping routes; distinct within row
+late_unreviewed,6,6,overlapping routes; distinct within row
+joint_total,223,110,overlapping routes; distinct within row
+context_strong_unreviewed,174,66,overlapping routes; distinct within row
+reverse_total,421,247,overlapping routes; distinct within row
+reverse_unreviewed,413,241,overlapping routes; distinct within row
+reverse_without_original_context,35,35,overlapping routes; distinct within row
+historical_no_C_current,51,48,overlapping routes; distinct within row

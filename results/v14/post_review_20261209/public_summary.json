@@ -1,0 +1,152 @@
+{
+  "human": {
+    "main": {
+      "0": 75,
+      "1": 45
+    },
+    "addition": {
+      "1": 38,
+      "0": 4
+    }
+  },
+  "human_units": 162,
+  "detections": 10356,
+  "fit_modes": 20394,
+  "late_modes": 32,
+  "late_records": {
+    "records": 24,
+    "units": 23
+  },
+  "late_joint_modes": 0,
+  "late_reverse_modes": 0,
+  "historical_compact_missing_seeds": 95,
+  "historical_no_C_current": {
+    "records": 51,
+    "units": 48
+  },
+  "context_strong_unreviewed": {
+    "records": 174,
+    "units": 66
+  },
+  "reverse_unreviewed": {
+    "records": 413,
+    "units": 241
+  },
+  "reverse_without_original_context": {
+    "records": 35,
+    "units": 35
+  },
+  "excluded_mode_reasons": {
+    "C_size_or_DM": 12777,
+    "top3_instability": 12545,
+    "missing_members": 6362,
+    "A_size_or_DM": 11947,
+    "low_effective_members": 6296,
+    "missing_image": 9642,
+    "low_CMD_count": 6
+  },
+  "measured_human": 92,
+  "measured_retained": 83,
+  "retained_outcomes": {
+    "limited_local_evidence": 29,
+    "locally_supported_pending_controls": 43,
+    "photometric_follow_up": 6,
+    "known_positive_control": 2,
+    "host_environment_unresolved": 3
+  },
+  "reviewed_controls": {
+    "1": 2
+  },
+  "raw_human_overlaps": 0,
+  "extra_measured": 157,
+  "new_review_pages": 33,
+  "known_confirmed_new": 0,
+  "deep_controls": [
+    {
+      "N": 0,
+      "k": 0,
+      "z": 12
+    },
+    {
+      "N": 0,
+      "k": 0,
+      "z": 12
+    },
+    {
+      "N": 32,
+      "k": 0,
+      "z": 12
+    },
+    {
+      "N": 32,
+      "k": 0,
+      "z": 0
+    },
+    {
+      "N": 26,
+      "k": 0,
+      "z": 12
+    },
+    {
+      "N": 32,
+      "k": 0,
+      "z": 0
+    },
+    {
+      "N": 32,
+      "k": 0,
+      "z": 12
+    },
+    {
+      "N": 4,
+      "k": 0,
+      "z": 12
+    },
+    {
+      "N": 7,
+      "k": 0,
+      "z": 12
+    },
+    {
+      "N": 32,
+      "k": 0,
+      "z": 12
+    }
+  ],
+  "reviewed_originals": 162,
+  "retained_unit_count": 83,
+  "retained_member_duplicates": 0,
+  "review_by_batch": {
+    "main": {
+      "limited_local_evidence": 27,
+      "locally_supported_pending_controls": 9,
+      "photometric_follow_up": 4,
+      "known_positive_control": 2,
+      "host_environment_unresolved": 3
+    },
+    "addition": {
+      "locally_supported_pending_controls": 34,
+      "photometric_follow_up": 2,
+      "limited_local_evidence": 2
+    }
+  },
+  "joint_total": {
+    "records": 223,
+    "units": 110
+  },
+  "reverse_total": {
+    "records": 421,
+    "units": 247
+  },
+  "late_unreviewed": {
+    "records": 6,
+    "units": 6
+  },
+  "new_screen_outcomes": {
+    "host_environment_unresolved": 122,
+    "locally_supported_pending_controls": 33,
+    "limited_local_evidence": 2
+  },
+  "image_groups": 249,
+  "new_aliases_deduplicated": 33
+}

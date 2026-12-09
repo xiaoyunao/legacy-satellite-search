@@ -1,0 +1,11 @@
+{
+  "job_count": 16,
+  "total_estimated_cpu_node_hours": 0.02806423611111111,
+  "pilot_and_mask_checks_conservative": 0.009869791666666667,
+  "limit": 2.0,
+  "pilot_limit": 0.25,
+  "reserved_for_delivery": 0.25,
+  "settlement": "NERSC final usage statement unavailable",
+  "pending_allocations": 0,
+  "allocation_formula": "sum elapsed_s * AllocTRES.billing / (3600 * 256)"
+}
