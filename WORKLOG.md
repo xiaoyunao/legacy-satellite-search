@@ -1,5 +1,10 @@
 # Work log
 
+## 2026-12-10 — Final catalogue admission and label integrity
+
+- Implemented per-mode joint admission before representative selection in `scripts/v17_catalog.py` and a separate release/grade verifier in `scripts/v17_verify.py`. The original assessment, notes and confidence are checked against the three source files.
+- Read `mode_status.csv`, seed and record indexes, native-WCS receipts and the archived 414 associations. Shared pilot 62952900 identified legacy colour cards without a template hash. Resolve the model from the hash-bound original scan manifest for those cards. Python parse and diff checks passed. Release awaits full artifact verification.
+
 ## 2026-12-10 — Link registered seeds to reviewed physical objects
 
 - Read the 10 December handoff, fetched the frozen baseline and verified all 666 private archive checksums. Enumerated the exact nine nodes for each unattempted seed. Verified the five historical fitter hashes covering all 2,514 against Git blobs with `scripts/v16_lattice.py`.

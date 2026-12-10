@@ -105,7 +105,7 @@ def parameters(r, e):
         r[k] = e[k]
 
 
-def reader(dest, rows, pending):
+def reader(dest, rows, pending, *, release_panel=None):
     esc = lambda x: html.escape(str(x), quote=True)
 
     def fmt(x):
@@ -139,6 +139,9 @@ def reader(dest, rows, pending):
             (
                 "来源与判断",
                 (
+                    "catalog_disposition",
+                    "qualifying_branches",
+                    "omission_paths",
                     "batch",
                     "unit",
                     "discovery_route",
@@ -203,6 +206,8 @@ def reader(dest, rows, pending):
                     "split_magnitude_cmd",
                     "residual_gr_band_count",
                     "characterization_cautions",
+                    "colour_pull_dm",
+                    "colour_model_reference",
                     "passband_counts",
                     "color_outlier_count",
                     "colour_outlier_context",
@@ -253,6 +258,8 @@ def reader(dest, rows, pending):
     ]
     review_links = " ".join(f'<a href="#obj-{esc(r["number"])}">{esc(r["number"])}</a>' for r in reviews)
     review_panel = f'<section id="review"><h2>本轮需要判断的证据</h2><p>{len(reviews)} 个位置。新增且通过同规格检验的位置与原否决但证据有实质变化的位置各自保留原始判断字段。</p><p>{review_links}</p></section>'
+    if release_panel is not None:
+        review_panel = ""
     if pending:
         review_panel += (
             "<section><h2>原生证据仍不足的模式</h2><p>下列种子仍在冻结库存内。其缺项不计作候选或人工否决。</p><ul>"
@@ -262,7 +269,7 @@ def reader(dest, rows, pending):
             )
             + "</ul></section>"
         )
-    (dest / "index.html").write_text(
+    page = (
         """<!doctype html><html lang="zh"><meta charset="utf-8"><title>DR11 候选科学主表</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2em auto;padding:0 1em;color:#182329}table{border-collapse:collapse}td,th{padding:.35em .65em;border-bottom:1px solid #ddd;text-align:left}article{border-top:2px solid #245970;margin-top:3em}img{max-width:min(700px,100%)}dl{display:grid;grid-template-columns:minmax(9em,28%) 1fr;gap:.3em}dd{margin:0;overflow-wrap:anywhere}dt{overflow-wrap:anywhere;color:#344e5b}a{color:#075c81}</style><h1>DR11 候选科学主表</h1><p>用页面查找原主册、S 或 N 编号。新增分支保留独立编号，空白人工标签表示尚未经判读。<a href="science_master.csv">下载同一主表</a> · <a href="#review">本轮需要判断的证据</a></p><p>距模、半径范围为双背景条件下 ΔTS ≤ 2.3 的离散网格包络。Mᵥ 为模型条件下的 16、50、84 百分位。N、k 绑定原 45 点匹配天空检验。理想可见星数依赖星族及亮成员归一化，远期观测需实测分类完备度。</p><table id="list"><tr><th>编号</th><th>原判断</th><th>科学状态</th><th>观测优先级</th><th>D/kpc</th><th>圆化半径/pc</th></tr>"""
         + "".join(index)
         + "</table>"
@@ -270,6 +277,11 @@ def reader(dest, rows, pending):
         + "".join(cards)
         + "</html>"
     )
+    if release_panel is not None:
+        a = page.index("<p>", page.index("</h1>"))
+        b = page.index("<table", a)
+        page = page[:a] + release_panel + page[b:]
+    (dest / "index.html").write_text(page)
 
 
 def main():

@@ -1,5 +1,9 @@
 # Plan
 
+## 2026-12-10 · Final catalogue
+
+Seal per-mode eligibility and the exact blank selected IDs against the existing archive. Check the independent reader/CSV reconstruction before release. After the remaining grades arrive, ingest by stable ID and test the retained populations and competing host interpretations.
+
 ## 2026-12-10
 
 从[同一科学结果入口](CURRENT_RESULT.md)选择需要判别的新证据。优先检验弱主序是否在预测距模和同一中心重现，以及宿主和星系混叠能否解释贡献源。端到端确认为种群推断的前置证据。
