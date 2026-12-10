@@ -1,5 +1,9 @@
 # DR11 search and selection response
 
+## 2026-12-10
+
+本报告按日期保留早期结果。[当前科学结果](CURRENT_RESULT.md)统一登记冻结搜索、候选和检出边界。
+
 ## 2026-12-09 — Discovery version and three-cohort characterization
 
 The new [Chinese science report](results/v14/science_v1_20261209/science_report.md) contains the final discovery footprint, exact C seed audit, joint gr controls, likelihood profiles, conditional Johnson V luminosities, supplementary colors, Cerny member tests and the negative host-stratified replay. Discovery tag: dr11-a-discovery-v1. Candidate evidence: review-science-v1.

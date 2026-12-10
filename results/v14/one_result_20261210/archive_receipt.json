@@ -1,0 +1,9 @@
+{
+  "files_verified": 10349,
+  "bytes": 584709138,
+  "sha256_manifest": "f19b7b8fe27f3d5bb87e77535834bf5397b433059100847b6b8560380e11b39a",
+  "image_stamps_verified": 51260,
+  "membership_bindings": 2080,
+  "recovered_missing_hash_branches": 892,
+  "detailed_evidence_bindings": 218
+}

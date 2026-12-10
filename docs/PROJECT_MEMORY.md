@@ -1,5 +1,9 @@
 # 当前科学主线
 
+## 2026-12-10
+
+以[当前科学结果](../CURRENT_RESULT.md)为总入口。按同一物理位置关联原发现、不同距模与成员分支、原人工判断、两种背景下的参数和后续观测。后续证据继续写回同一对象。
+
 ## 2026-12-09 — Stable discovery baseline and candidate evidence v1
 
 The qualified DR11 release covers 26,886.647579 deg². All three human releases are bound (195 graded, 115 retained, two known controls). The priority list contains ten locations, including a host test. Fixed member comparisons reveal population and distance effects. The 3 pc paired CCD losses precede A; expanded sky searches and abundance fits await new evidence. [Science report](../results/v14/science_v1_20261209/science_report.md).

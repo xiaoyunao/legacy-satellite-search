@@ -54,7 +54,7 @@ def select_targets():
     return selected
 
 
-def profiles(row):
+def profiles(row, *, extend=None, template_pair=None):
     number = row["number"]
     dest = OUT / "cards"
     out = dest / (number + ".json")
@@ -64,6 +64,11 @@ def profiles(row):
     m = read(OLD / "measurements" / (number + ".json"))
     joint = read(OUT / "joint" / (number + ".json"))
     f, area, raw, s, valid, mags, model, cfg, ids = local_data(row, max(36, 12 * m["rh"]))
+    template = DATA / "resources" / cfg["isochrone"]
+    sdss = OUT / "sdss.dat"
+    if template_pair is not None:
+        template, sdss = template_pair
+        model = load_isochrone(template)
     x, y = f.xy(m["ra"], m["dec"])
     rh = m["rh"]
     d0 = m["dm"]
@@ -111,20 +116,33 @@ def profiles(row):
         (i * rh * 0.5, j * rh * 0.5)
         for i, j in [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)]
     ]
-    for dx, dy in offsets:
+    from itertools import product
+    from functools import lru_cache
+
+    @lru_cache(maxsize=256)
+    def spatial(dx, dy, radius):
         r2 = np.hypot(a - dx, b - dy)
         r4 = np.hypot(c - dx, e - dy)
-        rs = np.hypot(sx[use] - dx, sy[use] - dy)
-        for radius in radii:
-            integ = plummer(r4, radius).sum() * (pix / 4) ** 2
-            residual = abs(plummer(r2, radius).sum() * (pix / 2) ** 2 - integ) / integ
-            sp = plummer(rs, radius)
-            for dm in dms:
-                for h, bgden in enumerate(bg):
-                    ts, n = richness(sp * weights[dm] / bgden, integ)
-                    grid.append(
-                        dict(dm=dm, rh=radius, dx=dx, dy=dy, bg=h, ts=ts, n=n, I=integ, quadrature=residual)
-                    )
+        integ = plummer(r4, radius).sum() * (pix / 4) ** 2
+        residual = abs(plummer(r2, radius).sum() * (pix / 2) ** 2 - integ) / integ
+        sp = plummer(np.hypot(sx[use] - dx, sy[use] - dy), radius)
+        return integ, residual, sp
+
+    def evaluate(nodes):
+        for dx, dy, radius, dm in nodes:
+            integ, residual, sp = spatial(dx, dy, radius)
+            if dm not in weights:
+                weights[dm] = cmd.weights(dm)[1][use]
+            for h, bgden in enumerate(bg):
+                ts, n = richness(sp * weights[dm] / bgden, integ)
+                grid.append(dict(dm=dm, rh=radius, dx=dx, dy=dy, bg=h, ts=ts, n=n,
+                                 I=integ, quadrature=residual))
+
+    boundary_info = None
+    if extend is None:
+        evaluate((dx, dy, radius, dm) for dx, dy in offsets for radius, dm in product(radii, dms))
+    else:
+        grid, boundary_info = extend(evaluate, grid, rh, d0, pix, extent, weights, cmd, use)
     write_csv(OUT / "grids" / (number + ".csv"), grid)
     best = [max((v for v in grid if v["bg"] == h), key=lambda v: v["ts"]) for h in range(2)]
     ds = lambda dm: 10 ** ((dm - 10) / 5)
@@ -162,8 +180,6 @@ def profiles(row):
         )
         return np.loadtxt(path, usecols=[hd.index("M_ini"), hd.index("int_IMF")])
 
-    template = DATA / "resources" / cfg["isochrone"]
-    sdss = OUT / "sdss.dat"
     nat, imf, _ = model
     same = mass(template)
     other = mass(sdss)
@@ -264,6 +280,9 @@ def profiles(row):
     plt.close(fig)
     rec = dict(
         lum_version=2,
+        extension=boundary_info,
+        template_sha=sha(template),
+        sdss_sha=sha(sdss),
         number=number,
         ra=float(ra),
         dec=float(dec),

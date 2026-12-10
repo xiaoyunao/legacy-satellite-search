@@ -1,10 +1,14 @@
 # Legacy Satellite Search
 
-## Discovery release and candidate evidence
+## 2026-12-10
+
+The [current scientific result](CURRENT_RESULT.md) follows the frozen search through human assessment, physical characterization and the limits measured on the same sky. The private reader opens the same object table by original review number.
+
+## Archived discovery and review releases
 
 The qualified full-footprint A search is distributed as [dr11-a-discovery-v1](https://github.com/xiaoyunao/legacy-satellite-search/tree/dr11-a-discovery-v1). [Candidate characterization and compact-system results](results/v14/science_v1_20261209/science_report.md) are versioned separately. The numbered science master, pixel evidence and membership products are private.
 
-The 120-page **v14-final-4** main review and its 42-page supplement have received their human assessments. A further 33 newly eligible positions are available in the private N addendum. [Post-assessment results](results/v14/post_review_20261209/science_report.md). Each numbered candidate has one page containing the wide and core six-panel survey63 diagnostics.
+The 120-page **v14-final-4** main review and its 42-page supplement have received their human assessments. The 33 positions in the private N supplement also have archived assessments. [Post-assessment results](results/v14/post_review_20261209/science_report.md). Each numbered candidate has one page containing the wide and core six-panel survey63 diagnostics.
 
 **Delivery policy: one frozen whole-project human review.** Follow [the final review guide](docs/FINAL_REVIEW_GUIDE.md) and the actual `final_delivery_status.json` readiness flag. The original 75-position release remains an immutable archived first batch; its earlier instructions do not request another review. The frozen audit frame contains 161 production units and two weak controls.
 

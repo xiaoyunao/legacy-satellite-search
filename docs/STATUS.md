@@ -1,5 +1,9 @@
 # Status
 
+## 2026-12-10
+
+407 个位置已归表，195 条原人工判断验收通过，48 个新增位置待判断。NERSC 归档已验证；两处中心缺有效原生 gr。搜索范围、原人工判断、核查后的局部模式与下一项观测集中在[当前科学结果](../CURRENT_RESULT.md)。以下条目按日期保留历史验收状态。
+
 ## 2026-12-09 — Evidence v1 delivered
 
 The A freeze and archived C inventory are complete. All 81 registered local comparisons, ten finite profiles, additional passband tests and the compact replay are accounted for. Nine objects are imaging priorities, one has an unresolved host interpretation. No independent new-system confirmation. [Report and resource costs](../results/v14/science_v1_20261209/science_report.md).

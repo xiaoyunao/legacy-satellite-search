@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-10
+
+Keep scientific eligibility, original human assessment, and follow-up priority in separate columns. A new branch can warrant reinspection of an earlier rejection. Bind the original 45-point null to its own optimizer. Compare parameters under both local backgrounds. [Scientific result](../CURRENT_RESULT.md).
+
 ## 2026-12-09 — Freeze A and close the host-stratified replay
 
 Keep the immutable discovery threshold and 6.189 deg² seam exclusion. Preserve human grades when another C mode passes. Use per-object evidence and matched-control denominators to prioritize follow-up. A zero exceedance also occurred in a rejected control. The one held-out compact miss remained below the new cut. [Results](../results/v14/science_v1_20261209/science_report.md).

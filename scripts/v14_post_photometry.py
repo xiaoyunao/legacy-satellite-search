@@ -81,12 +81,12 @@ def local_data(row, half):
     )
 
 
-def measure(row, directory=None):
+def measure(row, directory=None, *, source=local_data):
     num = row["number"]
     dest = (directory or OUT) / "measurements" / f"{num}.json"
     if dest.exists() and "local_baseline_ts" in read(dest):
         return num
-    f, area, raw, sample, valid, mags, model, cfg, ids = local_data(
+    f, area, raw, sample, valid, mags, model, cfg, ids = source(
         row, max(18, 6.25 * float(row["mode"]["fit_rh_arcmin"])) + 0.5
     )
     mode = row["mode"]

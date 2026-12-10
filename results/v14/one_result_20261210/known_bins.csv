@@ -1,0 +1,11 @@
+quantity,lower,upper,eligible,spatial,spatial_DM025
+angular_radius_arcmin,0,0.5,12,3,1
+angular_radius_arcmin,0.5,1,10,5,5
+angular_radius_arcmin,1,4,26,24,19
+angular_radius_arcmin,4,inf,19,17,15
+physical_radius_pc,3,15,17,5,3
+physical_radius_pc,15,30,13,11,9
+physical_radius_pc,30,inf,36,33,28
+old_poor_reference,,,6,3,3
+population_stress,,,2,0,0
+not_assessed_here,,,59,46,37

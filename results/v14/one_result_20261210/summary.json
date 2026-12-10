@@ -1,0 +1,309 @@
+{
+  "qualified_records": 10356,
+  "seeds": 22908,
+  "current_seed_states": {
+    "complete": 20362,
+    "failed_tests": 199,
+    "grid_outside_domain": 2313,
+    "complete_late": 32,
+    "passes_pending_image": 2
+  },
+  "records_fully_disposed": 10354,
+  "records_without_final_evidence": 2,
+  "registered_missing": 2514,
+  "missing_seed_fields": 125,
+  "original_modes": 20394,
+  "original_mode_states": {
+    "historical_numeric_exclusion": 18025,
+    "branch_local_test": 1986,
+    "exact_existing_binding": 202,
+    "existing_supported_physical_branch": 40,
+    "known_central_distance_response": 137,
+    "archived_alternative": 4
+  },
+  "all_mode_states": {
+    "historical_numeric_exclusion": 18025,
+    "branch_local_test": 1988,
+    "exact_existing_binding": 202,
+    "existing_supported_physical_branch": 40,
+    "known_central_distance_response": 137,
+    "archived_alternative": 4,
+    "failed_tests": 199
+  },
+  "branch_states": {
+    "local_tests_failed": 1572,
+    "control_or_background_limited": 263,
+    "matched_sky_supported": 151,
+    "unassessable_native_center": 2
+  },
+  "grades": [
+    {
+      "batch": "main",
+      "assessment": "0",
+      "rows": 75
+    },
+    {
+      "batch": "main",
+      "assessment": "1",
+      "rows": 45
+    },
+    {
+      "batch": "addition",
+      "assessment": "1",
+      "rows": 38
+    },
+    {
+      "batch": "addition",
+      "assessment": "0",
+      "rows": 4
+    },
+    {
+      "batch": "N",
+      "assessment": "1",
+      "rows": 32
+    },
+    {
+      "batch": "N",
+      "assessment": "0",
+      "rows": 1
+    }
+  ],
+  "original_positions": 195,
+  "retained": 115,
+  "original_science_states": {
+    "human_rejected": 80,
+    "limited_local_evidence": 29,
+    "limited_control_or_sector": 12,
+    "locally_supported": 67,
+    "known_positive_control": 2,
+    "host_environment_unresolved": 3,
+    "competing_control": 2
+  },
+  "master_rows": 407,
+  "new_ungraded": 212,
+  "new_mode_associations": 414,
+  "newly_supported": 48,
+  "expanded_objects": 152,
+  "independent_new_confirmations": 0,
+  "profile_summary": {
+    "distance_kpc": [
+      14.12537544622754,
+      22.3872113856834,
+      79.43282347242814,
+      112.2018454301963,
+      223.872113856834
+    ],
+    "radius_pc": [
+      0.45871569424341413,
+      3.243371593139692,
+      8.178923037166433,
+      19.213140447559933,
+      41.18661621039022
+    ],
+    "conditional_MV": [
+      -3.250013480218715,
+      -2.62862737651062,
+      -1.6905221119320224,
+      1.33878498697208,
+      2.5499349905808035
+    ]
+  },
+  "first_set_size_below_15": 44,
+  "initial_boundaries": 49,
+  "remaining_profile_faces": {},
+  "remaining_boundary_objects": 0,
+  "in_refined_domain": 54,
+  "color_outlier_count": 1936,
+  "outliers_with_neighbor_within_seeing": 69,
+  "radius_seeing_spearman": 0.08020280768391518,
+  "radius_gr_residual_count_spearman": null,
+  "original_residual_count_range": [
+    0,
+    0
+  ],
+  "new_seed_mode_outcomes": [
+    {
+      "numeric": "branch_local_test",
+      "local_state": "control_or_background_limited"
+    },
+    {
+      "numeric": "branch_local_test",
+      "local_state": "local_tests_failed"
+    }
+  ],
+  "cohort_joint_background_groups": {
+    "main": {
+      "human_rejected": 75,
+      "limited_local_evidence": 27,
+      "limited_control_or_sector": 2,
+      "locally_supported": 11,
+      "known_positive_control": 2,
+      "host_environment_unresolved": 3
+    },
+    "addition": {
+      "limited_control_or_sector": 7,
+      "locally_supported": 29,
+      "limited_local_evidence": 2,
+      "human_rejected": 4
+    },
+    "N": {
+      "locally_supported": 27,
+      "limited_control_or_sector": 3,
+      "competing_control": 2,
+      "human_rejected": 1
+    },
+    "inventory": {
+      "locally_supported": 48,
+      "host_environment_unresolved": 161,
+      "control_or_background_limited": 3
+    }
+  },
+  "review_change_total": 48,
+  "detailed_modes_total": 218,
+  "matched_environment_65": [
+    [
+      83.31439377077393,
+      36.22954633588525
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.1736860239946585,
+      0.28493209315875445
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "all_profiled_object_quantiles": {
+    "all": {
+      "distance_kpc": [
+        7.943282347242816,
+        22.3872113856834,
+        56.23413251903491,
+        112.2018454301963,
+        223.872113856834
+      ],
+      "radius_pc": [
+        0.45871569424341413,
+        4.5073594909630454,
+        9.495075493276744,
+        20.544525801419482,
+        51.85087777307382
+      ],
+      "conditional_MV": [
+        -4.721167758318222,
+        -2.731564707257022,
+        -1.692454119958386,
+        1.2933167712242883,
+        2.5499349905808035
+      ]
+    },
+    "ungraded": {
+      "distance_kpc": [
+        7.943282347242816,
+        22.3872113856834,
+        44.6683592150963,
+        100.0,
+        141.2537544622754
+      ],
+      "radius_pc": [
+        1.79441213361475,
+        4.552475954875508,
+        10.181087303300254,
+        24.31422819660012,
+        51.85087777307382
+      ],
+      "conditional_MV": [
+        -4.721167758318222,
+        -3.120658942677442,
+        -1.714925326184288,
+        1.1604413964008953,
+        2.4078454484147427
+      ]
+    }
+  },
+  "profiled_new_in_domain": 64,
+  "new_mode_boundary_limited": 19,
+  "new_object_states": {
+    "locally_supported": 48,
+    "host_environment_unresolved": 161,
+    "control_or_background_limited": 3
+  },
+  "reconsider_prior_negative": 0,
+  "new_tested_modes_by_physical_object": 213,
+  "prior_three_comparisons": 3,
+  "records_with_any_fit_now": 8907,
+  "mode_rows_total": 20595,
+  "unique_production_units": 8981,
+  "imaging_priority_within_15pc": 7,
+  "prior_imaging_best_radius_lt15_before": 7,
+  "template_comparisons": [
+    {
+      "arm": "10Gyr-Z0.00010",
+      "delta_DM": 0.0,
+      "ratio_rh": 1.0,
+      "delta_MV": 0.011936282787894825
+    },
+    {
+      "arm": "12Gyr-Z0.00020",
+      "delta_DM": -0.25,
+      "ratio_rh": 0.6366078129526755,
+      "delta_MV": 0.20953897955803447
+    },
+    {
+      "arm": "10Gyr-Z0.00010",
+      "delta_DM": 0.75,
+      "ratio_rh": 1.4125375446227553,
+      "delta_MV": -0.46816362822935975
+    },
+    {
+      "arm": "12Gyr-Z0.00020",
+      "delta_DM": -0.25,
+      "ratio_rh": 0.8912509381337458,
+      "delta_MV": -0.009623810236004005
+    }
+  ],
+  "prior_ten_passbands": {
+    "i": {
+      "measured": 70,
+      "outliers": 3,
+      "no_validated_native_template": 0,
+      "neighbor_within_seeing": 1
+    },
+    "z": {
+      "measured": 98,
+      "outliers": 5,
+      "no_validated_native_template": 45,
+      "neighbor_within_seeing": 0
+    }
+  },
+  "old_45_grid_negative_control": {
+    "k": 0,
+    "N": 32
+  },
+  "historical_hashless_numeric_pass": 892,
+  "eligible_unclosed": {
+    "unassessable_native_center": 2
+  },
+  "old_ten_boundaries": {
+    "extended": 6,
+    "still_limited": 0
+  },
+  "graded_retains_with_observing_predictions": 115,
+  "same_sky_original_fallback": {
+    "fallback_modes": 4,
+    "fallback_units": 3,
+    "fallback_pass_units": 1,
+    "missing_diagnostics": 3,
+    "completed": 3,
+    "late_pass": 0
+  }
+}

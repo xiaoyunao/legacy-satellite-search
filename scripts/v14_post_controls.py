@@ -41,10 +41,10 @@ def priority(m):
     return min(m["drop3"], m["matched_ts"] or 0, m["bright_ts"] or 0)
 
 
-def matches(row, dual=False, host=False, max_regions=32):
+def matches(row, dual=False, host=False, max_regions=32, *, source=local_data):
     mu, r = [float(row["mode"][k]) for k in ("fit_dm", "fit_rh_arcmin")]
     side = max(75.0, min(120.0, 64 * r))
-    f, area, raw, s, valid, mags, model, cfg, ids = local_data(row, side)
+    f, area, raw, s, valid, mags, model, cfg, ids = source(row, side)
     x, y = f.xy(float(row["mode"]["fit_ra_deg"]), float(row["mode"]["fit_dec_deg"]))
     peak = np.array([x, y])
     spatial = cKDTree(s[:, :2])

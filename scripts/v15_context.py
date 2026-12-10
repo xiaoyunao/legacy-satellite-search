@@ -16,7 +16,7 @@ from scripts.v15_candidate import OUT, OLD, read, bindings
 from scripts.v15_profiles import plummer
 
 
-def host(row, target):
+def host(row, target, *, fixed_dm=None):
     m = read(OLD / "measurements" / (row["number"] + ".json"))
     f, area, raw, s, _, _, model, cfg, _ = local_data(row, max(45, 10 * m["rh"] + 1))
     x, y = f.xy(m["ra"], m["dec"])
@@ -55,7 +55,8 @@ def host(row, target):
     a = a[ok]
     b = b[ok]
     spatial = plummer(np.hypot(a, b), rh)
-    locus = CMD.top_hat(s[:, 2:4], s[:, 4:6], m["dm"], model[2])
+    dm = m["dm"] if fixed_dm is None else fixed_dm
+    locus = CMD.top_hat(s[:, 2:4], s[:, 4:6], dm, model[2])
 
     def bins(a, b, weight=None):
         return np.histogram2d(a, b, bins=[bounds, bounds], weights=weight)[0]
@@ -99,7 +100,7 @@ def host(row, target):
         host=target["sga"] if row["number"] != "65" else "Ursa Minor",
         stars=int(n[u].sum()),
         valid_area=float(A[u].sum()),
-        cmd_dm=m["dm"],
+        cmd_dm=dm,
         alternative_minus_null_TS=2 * (null.fun - alt.fun),
         clump_counts=np.exp(alt.x[-1]),
         converged=bool(null.success and alt.success),

@@ -1,6 +1,10 @@
 # Plan
 
-## Current objective after the three human review releases
+## 2026-12-10
+
+从[同一科学结果入口](CURRENT_RESULT.md)选择需要判别的新证据。优先检验弱主序是否在预测距模和同一中心重现，以及宿主和星系混叠能否解释贡献源。端到端确认为种群推断的前置证据。
+
+## 2026-12-09 · Archived objective after the three human review releases
 
 Discovery and this finite evidence round are complete. Nine positions are imaging priorities; one requires a host-specific test. First observe a common faint sequence or resolve blends, then update the evidence version. Assess physical response and review completeness before abundance inference. The host-stratified search failed its withheld target and is closed. [Evidence](results/v14/science_v1_20261209/science_report.md).
 

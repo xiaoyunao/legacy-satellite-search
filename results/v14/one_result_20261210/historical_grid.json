@@ -1,0 +1,72 @@
+{
+  "09517ca80aca69a817bf900114bd143959cf3ebd6fc63add3a3daade5bfc81b1": {
+    "dm_offsets": [
+      -0.25,
+      0,
+      0.25
+    ],
+    "git_blob": "43b83f2c6ad79f3b2c7842eab1b0548fa2fc439d",
+    "radius_factors": [
+      0.7,
+      1.0,
+      1.4
+    ],
+    "registered_missing_seeds": 5
+  },
+  "900ffdc70c5f55175f32af708497f3fb31792a0ed745c5d37b210f788ff595d4": {
+    "dm_offsets": [
+      -0.25,
+      0,
+      0.25
+    ],
+    "git_blob": "315202fefba0915b183464de14a8d77f6cd8927d",
+    "radius_factors": [
+      0.7,
+      1.0,
+      1.4
+    ],
+    "registered_missing_seeds": 2040
+  },
+  "c9cea89fae191ea71012cb7648ea3836d8dedcffce5e9cc0c0b56a0074673ba9": {
+    "dm_offsets": [
+      -0.25,
+      0,
+      0.25
+    ],
+    "git_blob": "52bf173663410c0515ba12f019fda7628f1baa9a",
+    "radius_factors": [
+      0.7,
+      1.0,
+      1.4
+    ],
+    "registered_missing_seeds": 102
+  },
+  "dbd0a6249620195aff597e007632f77111dc81f631f28b52acf30abbe6f7a664": {
+    "dm_offsets": [
+      -0.25,
+      0,
+      0.25
+    ],
+    "git_blob": "9755b0c2a51dda21b3f3c63908a72eac48ea2535",
+    "radius_factors": [
+      0.7,
+      1.0,
+      1.4
+    ],
+    "registered_missing_seeds": 3
+  },
+  "e197b45acb20859dc008988b45fc7b94b613fad3a433c116cb82b95bfc556418": {
+    "dm_offsets": [
+      -0.25,
+      0,
+      0.25
+    ],
+    "git_blob": "f184df7f43d83a972c3c0407caa9412a56855787",
+    "radius_factors": [
+      0.7,
+      1.0,
+      1.4
+    ],
+    "registered_missing_seeds": 364
+  }
+}

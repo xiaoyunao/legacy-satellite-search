@@ -1,5 +1,9 @@
 # GPT Pro review: requirements and acceptance
 
+## 2026-12-10
+
+10 December handoff and the common result are linked in the [current scientific result](../CURRENT_RESULT.md). Prior reviews below retain their original scope.
+
 ## 2026-11-22 — GPT Pro 9ecab5b4 tasks verified
 
 - [x] Confirmed real-data six-panel diagnostic style. Rebuilt 765 views and retained the original evidence and 163 units. New anonymous page count 2,296. Verified full-page, privacy, ZIP and archival gates.

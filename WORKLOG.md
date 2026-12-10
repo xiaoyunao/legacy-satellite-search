@@ -1,5 +1,17 @@
 # Work log
 
+## 2026-12-10 — Link registered seeds to reviewed physical objects
+
+- Read the 10 December handoff, fetched the frozen baseline and verified all 666 private archive checksums. Enumerated the exact nine nodes for each unattempted seed. Verified the five historical fitter hashes covering all 2,514 against Git blobs with `scripts/v16_lattice.py`.
+- Implemented cache-only field-level fits and common candidate profiles in `scripts/v16_*.py`. Pilots 62945384 and 62945393 ran on CPU shared resources. The profile batch 62945411 reused ten previous fits and completed 57 additional dual-background profiles. Job 62945584 completed the finite 201-seed grid and the 67-object parameter/colour follow-up.
+
+- Validated 2,313 unreachable seeds, measured all other 201, recovered 892 legacy membership hashes and tested 1,988 saved or new modes. Two centres lacked a valid native gr pixel after checking adjoining bricks. No discovery rerun.
+- Reconciled 414 branches into 213 positions, one already represented. Preserved 195 assessments. Private master contains 407 positions, 152 primary figures and 218 characterized modes. The review anchor selects 48 new positions. Registry, source-cut and parameter definitions are in [the current result](CURRENT_RESULT.md).
+- Checked Slurm parent and step accounting, original receipts, 409 HTML anchors and 152 PNGs. Private CFS archive verified 10,349 files including a bundle of 51,260 individually verified native stamps. HOME holds the master and pointers. Cost estimate 0.05797 billed node-hours out of 2.
+- Corrected a missing branch input key after job 62945584 and an undefined rank correlation on a constant observable after 62945895. Checkpointed science completed before the reporting failures. Packaging job 62946474 ended COMPLETED with exit 0. The macOS transfer launcher restarted after successful verification; removed its launchd registration and verified its final local outputs again.
+- Final checks: `PYTHONPATH=src:. .venv/bin/python -m unittest discover -s tests -q` ran 68 tests, two skipped, no failures. Local member-free reader and scientific tables occupy about 26 MiB after removing this run’s temporary inputs and duplicate profile figures.
+- Next action is photometric assessment of the 48 new positions and targeted independent follow-up. Two centres remain unassessable in the available native gr data.
+
 ## 2026-12-09 — Evidence release verification
 
 Rebuilt the 195-row intake from original bytes and checked rowwise equality. Confirmed all ten private PNGs, numerical interval ordering, member retrieval, tagged production hashes and local report links. Verified the 666-file private NERSC HOME archive, including spectra-model metadata, membership products, grids and stamps. Fourteen Slurm allocations have terminal accounting. The four pre-existing untracked density scripts were excluded.

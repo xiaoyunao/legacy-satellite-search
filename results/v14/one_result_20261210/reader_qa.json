@@ -1,0 +1,11 @@
+{
+  "private_master_rows": 407,
+  "all_reader_anchors_verified": 409,
+  "all_png_decoded": 152,
+  "archived_grade_counts": {
+    "retain": 115,
+    "reject": 80
+  },
+  "master_sha256": "40167accd7b83945a1213d110ff612e3d0e46f1bfd1f0cc8950d8195bb6c50b7",
+  "reader_sha256": "6157cab25cde5fd33f421508ac287ee88a3af967705fc7e4d360791870dc17a2"
+}
