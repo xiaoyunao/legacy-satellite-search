@@ -1,0 +1,16 @@
+job,scope,qos,state,exit,elapsed_s,billing_tres,mem,step_cpu_seconds,step_cpu_efficiency,max_step_rss_gib,estimated_node_hours
+62945384,ls16-pilot,shared_interactive,COMPLETED,0:0,45,6,8G,34.61,0.4221,2.807,0.00029296875
+62945393,ls16-profile-pilot,shared_interactive,COMPLETED,0:0,43,6,8G,16.619,0.2246,2.464,0.0002799479166666667
+62945405,ls16-finite,shared,CANCELLED,0:0,0,0,,0,,0.0,0.0
+62945411,ls16-profiles,shared_interactive,COMPLETED,0:0,176,10,18G,307.189,0.2272,17.955,0.0019097222222222222
+62945452,ls16-old-evidence,shared,CANCELLED,0:0,0,0,,0,,0.0,0.0
+62945508,ls16-finite-cache,shared,CANCELLED,0:0,0,0,,0,,0.0,0.0
+62945510,ls16-profiles-evidence,shared,CANCELLED,0:0,0,0,,0,,0.0,0.0
+62945581,ls16-branches,shared,CANCELLED,0:0,0,0,,0,,0.0,0.0
+62945584,ls16-closure,shared_interactive,FAILED,1:0,679,20,36G,2578.482,0.2753,35.955,0.014735243055555555
+62945895,ls16-branch-review,shared_interactive,FAILED,1:0,1746,20,36G,8177.0,0.293,35.948,0.037890625
+62946093,ls16-membership-backup,shared,CANCELLED,0:0,0,0,,0,,0.0,0.0
+62946474,ls16-release,shared_interactive,COMPLETED,0:0,660,4,6G,147.311,0.1119,5.953,0.002864583333333333
+62952900,ls17-assemble,shared_interactive,FAILED,1:0,116,4,4G,8.324,0.0385,0.4612,0.0005034722222222222
+62953116,ls17-seal,shared_interactive,COMPLETED,0:0,184,4,4G,14.352,0.0403,0.255,0.0007986111111111112
+62953440,ls17-qa,shared_interactive,COMPLETED,0:0,69,4,4G,5.727,0.0421,0.1982,0.00029947916666666664

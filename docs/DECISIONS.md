@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-10 · dr11-candidate-catalog-v1
+
+对每个原始准入模式联合检验星族尺度、数值条件、局部与双背景、原生图像、固定环境；在通过的模式中选展示解。细化距模及半径只供表征。后续人工标签按本版封存的对象编号导入。 [当前科学结果](../CURRENT_RESULT.md)。
+
 ## 2026-12-10
 
 Keep scientific eligibility, original human assessment, and follow-up priority in separate columns. A new branch can warrant reinspection of an earlier rejection. Bind the original 45-point null to its own optimizer. Compare parameters under both local backgrounds. [Scientific result](../CURRENT_RESULT.md).

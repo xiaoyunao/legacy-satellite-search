@@ -1,5 +1,9 @@
 # Plan
 
+## 2026-12-10 · dr11-candidate-catalog-v1
+
+交付固定的 48 项判读表。等待回填后保留原版选择 manifest，生成标签版本和保留样本，再检查 i/z 残差分母、成员权重与宿主解释。 [当前科学结果](CURRENT_RESULT.md)。
+
 ## 2026-12-10 · Final catalogue
 
 Seal per-mode eligibility and the exact blank selected IDs against the existing archive. Check the independent reader/CSV reconstruction before release. After the remaining grades arrive, ingest by stable ID and test the retained populations and competing host interpretations.

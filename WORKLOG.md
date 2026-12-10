@@ -1,5 +1,13 @@
 # Work log
 
+## 2026-12-10 — Release the finite DR11 catalogue
+
+- Sealed 10,356 discovery records including two native-coverage exclusions, 22,908 seeds, and 20,595 mode dispositions. The two new numerical passes carry their actual local and background outcomes.
+- Shared job 62953116 checked 414 branch associations on original entry measurements. The exact 48 blank selected IDs match the previous set. All 48 have a historical mode outside the earlier binding/fallback scope, 40 also have recovered membership provenance. All 195 original grade/note/confidence triplets matched the original inputs. Two retained controls are identifiable.
+- Job 62953440 independently rebuilt the reader navigation, checked 713 contributor ID occurrences and verified 1,138 native gr cutouts from the archive. Local `scripts/v17_verify.py` reproduced membership and validated every delivered hash. NERSC private CFS transfer checksums and the HOME pointer resolve the sealed manifest. 152 unchanged PNGs use APFS copy-on-write clones locally.
+- Updated CURRENT_RESULT, PLAN, project memory, status, decisions and cumulative Slurm ledger. The three finalization allocations, including the initial legacy-card failure, used an estimated 0.00160 billed CPU node-hours. All 407 catalogue records and 19 boundary-limited new modes are retained. Human response and independent confirmation are outstanding.
+- After grades arrive, import exactly the sealed ID set as a separate label snapshot. Compare the extra-band models and host alternatives on retained IDs.
+
 ## 2026-12-10 — Final catalogue admission and label integrity
 
 - Implemented per-mode joint admission before representative selection in `scripts/v17_catalog.py` and a separate release/grade verifier in `scripts/v17_verify.py`. The original assessment, notes and confidence are checked against the three source files.

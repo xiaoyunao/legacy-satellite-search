@@ -1,0 +1,47 @@
+{
+  "release": "dr11-candidate-catalog-v1",
+  "selection_code_commit": "ba72909f4d0c4e11e3f662c828edc3890c3c0f73",
+  "upstream": "037974998fb2089783e22329e0df6240dc6a9ad6",
+  "registered_records": 10356,
+  "usable_records": 10354,
+  "coverage_exclusions": 2,
+  "technical_pending": 0,
+  "seeds": 22908,
+  "modes": 20595,
+  "mode_dispositions": {
+    "historical_numeric_exclusion": 18025,
+    "matched_sky_supported": 151,
+    "control_or_background_limited": 263,
+    "exact_existing_binding": 202,
+    "existing_supported_physical_branch": 40,
+    "local_tests_failed": 1572,
+    "known_central_distance_response": 137,
+    "excluded_native_gr_coverage": 2,
+    "archived_alternative": 4,
+    "failed_tests": 199
+  },
+  "old_assessments": 195,
+  "retained": 115,
+  "rejected": 80,
+  "known_controls": 2,
+  "objects": 407,
+  "branch_associations": 414,
+  "physical_associations": 213,
+  "characterized_modes": 218,
+  "new_boundary_limited_modes": 19,
+  "review_count": 48,
+  "added": 0,
+  "removed": 0,
+  "omission_counts": {
+    "historical_mode_outside_prior_binding_and_fallback": 48,
+    "recoverable_membership_hash_absent": 40
+  },
+  "object_dispositions": {
+    "previously_assessed": 195,
+    "remaining_assessment": 48,
+    "host_environment_unresolved": 161,
+    "control_or_background_limited": 3
+  },
+  "private_manifest_sha256": "ae2cbde8049932e73dedd291ecb969a3d6d469572b5d510be926f84460a6dfa5",
+  "assessment_ids_sha256": "8a000cf63944a5ee459499d47a4ab2e5409b085796fabbce87def45baa2e5945"
+}
