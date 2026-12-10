@@ -1,0 +1,18 @@
+job,name,qos,state,exit,elapsed_s,billing_cpu,memory,charged_cpu_node_hours,step_cpu_s,step_maxrss
+62960788,ls18-objects-pilot,shared_interactive,COMPLETED,0:0,40,6,10G,0.00026041666666666666,51.989,3227616K
+62960827,ls18-objects,shared,CANCELLED by 106645,0:0,0,0,,0.0,0,
+62960852,ls18-replay-pilot,shared_interactive,FAILED,1:0,23,8,12G,0.0001996527777777778,3.395,0
+62960881,ls18-replay-verify,shared_interactive,COMPLETED,0:0,216,10,16G,0.00234375,520.31,1691188K
+62960921,ls18-objects-shared,shared_interactive,COMPLETED,0:0,489,10,16G,0.0053059895833333336,1106.673,16729924K
+62961023,ls18-replay-full,shared_interactive,COMPLETED,0:0,1641,10,16G,0.017805989583333334,3320.025,5005672K
+62961213,ls18-historical-fields,shared_interactive,COMPLETED,0:0,1790,18,32G,0.0349609375,10011.0,8557948K
+62961286,ls18-external,shared,CANCELLED by 106645,0:0,0,0,,0.0,0,
+62961287,ls18-bands,shared,CANCELLED by 106645,0:0,0,0,,0.0,0,
+62961816,ls18-cross-survey,shared_interactive,COMPLETED,0:0,231,6,10G,0.00150390625,35.559,561604K
+62961884,ls18-astrometry,shared_interactive,FAILED,1:0,7,4,7G,3.0381944444444444e-05,2.473,0
+62961906,ls18-validated-gaia,shared_interactive,COMPLETED,0:0,100,4,7G,0.00043402777777777775,21.245,252372K
+62962027,ls18-assembly-check,shared_interactive,FAILED,1:0,13,4,7G,5.642361111111111e-05,1.894,0
+62962042,ls18-final-analysis,shared_interactive,COMPLETED,0:0,43,6,8G,0.0002799479166666667,19.543,978008K
+62962049,ls18-storage-audit,shared_interactive,COMPLETED,0:0,110,2,3G,0.00023871527777777777,58.973,3095832K
+62962081,ls18-final-report,shared_interactive,COMPLETED,0:0,25,4,6G,0.00010850694444444444,9.855,0
+62962099,ls18-publish-pdf,shared_interactive,COMPLETED,0:0,13,4,4G,5.642361111111111e-05,3.83,0

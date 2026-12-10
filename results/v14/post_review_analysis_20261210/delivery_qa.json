@@ -1,0 +1,13 @@
+{
+  "manual_review_complete": true,
+  "master_rows": 407,
+  "previous_labels_preserved": 195,
+  "additional_labels_bound": 48,
+  "scientific_rows": 161,
+  "analysis_pdf_pages": 5,
+  "visual_pages_verified": 5,
+  "master_sha256": "c4f9dea8e332c1da75ea500eb21655177e6707067c5ca1fad92a8f7ef9849fc1",
+  "pdf_sha256": "8db306c07137318e4ca08a09f9c3186034ac33c0405f9048b7466f4a12791fb2",
+  "release_manifest_unchanged": "ae2cbde8049932e73dedd291ecb969a3d6d469572b5d510be926f84460a6dfa5",
+  "approved_review_pdf_sha256": "9768180421b8466f825a36336e82462d197fc3417a3be4f343601e9d2de48ecf"
+}

@@ -1,0 +1,115 @@
+{
+  "trials": 144,
+  "paired_spatial_to_available_postselection": {
+    "entered": 39,
+    "admitted": 28,
+    "lost": 11,
+    "outside_spatial_endpoint": 0
+  },
+  "local_replays": 144,
+  "stage_counts": {
+    "spatial": {
+      "detected": 39,
+      "N": 144,
+      "crossed_bootstrap_interval": [
+        0.14583333333333334,
+        0.4027777777777778
+      ]
+    },
+    "A_joint": {
+      "detected": 35,
+      "N": 144,
+      "crossed_bootstrap_interval": [
+        0.125,
+        0.36822916666666733
+      ]
+    },
+    "C_fit": {
+      "detected": 39,
+      "N": 144,
+      "crossed_bootstrap_interval": [
+        0.14583333333333334,
+        0.4097222222222222
+      ]
+    },
+    "C_in_domain": {
+      "detected": 39,
+      "N": 144,
+      "crossed_bootstrap_interval": [
+        0.14583333333333334,
+        0.4027777777777778
+      ]
+    },
+    "C_joint_DM": {
+      "detected": 38,
+      "N": 144,
+      "crossed_bootstrap_interval": [
+        0.14583333333333334,
+        0.3958333333333333
+      ]
+    },
+    "numerical": {
+      "detected": 28,
+      "N": 144,
+      "crossed_bootstrap_interval": [
+        0.08333333333333333,
+        0.3194444444444444
+      ]
+    },
+    "two_background": {
+      "detected": 28,
+      "N": 144,
+      "crossed_bootstrap_interval": [
+        0.08333333333333333,
+        0.3194444444444444
+      ]
+    },
+    "image": {
+      "detected": 28,
+      "N": 144,
+      "crossed_bootstrap_interval": [
+        0.08333333333333333,
+        0.3194444444444444
+      ]
+    },
+    "matched_background": {
+      "detected": 28,
+      "N": 144,
+      "crossed_bootstrap_interval": [
+        0.0763888888888889,
+        0.3263888888888889
+      ]
+    },
+    "available_postselection": {
+      "detected": 28,
+      "N": 144,
+      "crossed_bootstrap_interval": [
+        0.08333333333333333,
+        0.3194444444444444
+      ]
+    }
+  },
+  "blank": [
+    {
+      "site": "v14_south_response_1",
+      "blank_A_qualifying_groups": 0,
+      "blank_C_local_modes": 0,
+      "passing_available_postselection": 0
+    },
+    {
+      "site": "v14_south_response_2",
+      "blank_A_qualifying_groups": 0,
+      "blank_C_local_modes": 0,
+      "passing_available_postselection": 0
+    },
+    {
+      "site": "v14_south_response_3",
+      "blank_A_qualifying_groups": 0,
+      "blank_C_local_modes": 0,
+      "passing_available_postselection": 0
+    }
+  ],
+  "injected_nonmatching_C_modes": 1,
+  "local_mode_errors": 0,
+  "scope": "Native saved CCD cases in three South PS1 backgrounds at 100 kpc. Local numerical and image criteria on saved blind groups within the native stamp; not a global environment or visual-selection model. Crossed intervals resample shared population IDs and selected fields; descriptive at only three skies."
+}

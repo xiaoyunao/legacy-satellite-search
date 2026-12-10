@@ -31,7 +31,7 @@ def checks(m):
     )
 
 
-def measure(row):
+def measure(row, *, source=local_data):
     n = row["number"]
     path = OUT / "local" / (n + ".json")
     if path.exists():
@@ -39,7 +39,7 @@ def measure(row):
     m = read(OLD / "measurements" / (n + ".json"))
     r = m["rh"]
     mu = m["dm"]
-    f, area, raw, s, valid, mags, model, cfg, ids = local_data(row, max(18, 7 * r) + 0.5)
+    f, area, raw, s, valid, mags, model, cfg, ids = source(row, max(18, 7 * r) + 0.5)
     x, y = f.xy(m["ra"], m["dec"])
     xx, yy = f.xy(raw["RA"], raw["DEC"])
     xx -= x

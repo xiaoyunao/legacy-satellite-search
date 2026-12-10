@@ -1,5 +1,14 @@
 # Work log
 
+## 2026-12-10 — Measure the reviewed DR11 sample and saved injection selection
+
+- Ran `v18_objects` and `v18_restore_objects` on shared Perlmutter CPUs. All 163 retained rows, including the two controls, have common conditional measurements. Twelve rows required historical-cache restoration; compared original provenance, masks and cutflow. Five-object pilot and production quadrature checks passed.
+- Bound the fixed photometric contributors to Gaia DR3 and DESI DR1 MWS and published compact-system spectroscopy. Corrected heterogeneous published FITS columns and used sky coordinates for the Gaia archive's HEALPix checks. PS1 and SDSS returned 112 and 92 usable science-position CMD measurements. Recomputed southern i/z at the adopted modes.
+- Grouped 161 science rows into 139 statistical sky units. The two literature-compatible units are Muñoz 1 and UNIONS 2. After the common-criteria and literature flags, 57 statistical units remain for conditional follow-up. The named 67-object benchmark and the native-injection selection both have explicit denominators.
+- Replayed all 144 accepted native trials and three matched blank controls. The missing pre-existing field caches were reconstructed from their registered inputs. 39 positional recoveries and 28 passing all available numerical, native-image and matched-background checks. All 11 upstream losses in the recovered subset arose at the common numerical stage.
+- Verified the 407-row master and unchanged review PDF and selection hashes. Inspected all five pages of the single English science report and archived the executed scripts, per-object evidence and replay receipts on CFS. Repo tests passed (68 run, two skipped). Shared allocations used an estimated 0.06359 billed node-hours, including failed attempts and storage checks.
+- Compared and cleared the sealed-release scratch stage and 51,260 duplicate old cutouts after verifying the durable archive. Removed the temporary replay field caches. Original source masks, native injection images, label history and previous PDFs remain in established archives.
+
 ## 2026-12-10 — Close manual assessment of the frozen DR11 catalogue
 
 - Ran `scripts.v18_labels` against the original private manifest and CSV. Verified 48 new retains and 195 preserved judgments, 407 unchanged stable IDs, 243 completed assessments, zero pending, and 161 retained non-controls. Archived the exact chat statement in the private label snapshot on local disk and CFS.

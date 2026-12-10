@@ -1,0 +1,10 @@
+{
+  "sealed_stage_duplicate_files_removed": 160,
+  "sealed_stage_duplicate_bytes": 48330350,
+  "old_scratch_stamps_verified_in_cfs": 51260,
+  "old_scratch_stamps_removed": 51260,
+  "old_scratch_stamp_allocated_bytes_released": 419635200,
+  "temporary_replay_cache_allocated_bytes_released": 1022296064,
+  "verified_private_archive_files": 841,
+  "private_archive_manifest_sha256": "cd26b322ddf0f8ffd0ba28028742cce7cbc5716e742db5c524a5b22519ab5649"
+}
