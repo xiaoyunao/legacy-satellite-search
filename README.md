@@ -2,7 +2,7 @@
 
 ## 2026-12-10
 
-The [current scientific result](CURRENT_RESULT.md) follows the frozen search through human assessment, physical characterization and the limits measured on the same sky. The private reader opens the same object table by original review number.
+The fixed DR11 review uses **remaining_review.pdf** and **remaining_assessment.csv** in the private local folder `results/v14/human_review/final_private/dr11-candidate-catalog-v1/`. Read one portrait page per object and record one assessment against its printed ID. The 195 previous assessments have been carried forward. [Review guide](docs/FINAL_REVIEW_GUIDE.md) · [Search accounting](CURRENT_RESULT.md).
 
 ## Archived discovery and review releases
 

@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-10 · Presentation contract
+
+Use the v14-final-4 rendering and N-supplement composer for the sealed 48 IDs. Preserve historical selection fields and derive current review status from actual grades.
+
 ## 2026-12-10 · dr11-candidate-catalog-v1
 
 对每个原始准入模式联合检验星族尺度、数值条件、局部与双背景、原生图像、固定环境；在通过的模式中选展示解。细化距模及半径只供表征。后续人工标签按本版封存的对象编号导入。 [当前科学结果](../CURRENT_RESULT.md)。

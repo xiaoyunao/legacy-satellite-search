@@ -101,13 +101,33 @@ def ingest(root, public, returned, out):
     assert sorted(r["number"] for r in grades) == seal["ids"]
     assert all(r["assessment"] in {"0", "1"} for r in grades)
     by = {r["number"]: r for r in grades}
+    original_ids = {r["number"] for r in catalog}
+    previous = {r["number"]: dict(r) for r in catalog if r["assessment"]}
     result = []
     for r in catalog:
         if r["number"] in by:
             assert not r["assessment"]
             f = by[r["number"]]
             r.update(assessment=f["assessment"], human_notes=f.get("notes", ""))
+        # catalog_disposition and followup_priority describe the historical selection.
+        if r["assessment"]:
+            status = "assessed"
+        elif r["catalog_disposition"] == "remaining_assessment":
+            status = "needs_assessment"
+        else:
+            status = "not_selected_for_review"
+        r["current_review_status"] = status
         result.append(r)
+    final_ids = {r["number"] for r in result}
+    preserved = sum(
+        all(r[k] == value for k, value in previous[r["number"]].items())
+        for r in result
+        if r["number"] in previous
+    )
+    assigned = sum(r["current_review_status"] == "assessed" for r in result)
+    pending = sum(r["current_review_status"] == "needs_assessment" for r in result)
+    assert preserved == len(previous) == seal["old_assessments"]
+    assert assigned == preserved + len(by) and not pending and final_ids == original_ids
     out.mkdir(parents=True, exist_ok=False)
     with (out / "science_master.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=result[0].keys())
@@ -125,8 +145,18 @@ def ingest(root, public, returned, out):
         labelled_catalog=digest(out / "science_master.csv"),
         retained_science_positions=retained,
         retained_count=len(retained),
+        final_set_assessed=len(by),
+        earlier_assessments_preserved=preserved,
+        total_assessed=assigned,
+        eligible_with_blank_assessment=pending,
+        candidate_ids_added=len(final_ids - original_ids),
+        candidate_ids_removed=len(original_ids - final_ids),
+        manual_review_status="complete",
     )
     (out / "label_snapshot.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    print(
+        f"{len(by)} final assessments imported, {preserved} earlier preserved, {assigned} assessed, {pending} pending."
+    )
 
 
 if __name__ == "__main__":

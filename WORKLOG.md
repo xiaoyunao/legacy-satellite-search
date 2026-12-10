@@ -1,5 +1,13 @@
 # Work log
 
+## 2026-12-10 — Restore the approved review booklet for the sealed 48
+
+- The final catalog assembler exposed four-panel profile PNGs in its HTML reader and skipped the approved PDF assembler. Bound the original N-supplement rendering path to the selected qualifying mode and membership of each sealed ID in `scripts/v17_review_pdf.py`.
+- On Perlmutter, shared job 62956078 stopped on a missing field cache. Job 62956346 repacked three historical caches from the registered on-site DR11 sweep catalogs and WCS masks. Their input manifests and selection counts matched the original scans. Four pages used these caches. Temporary field arrays and panel PNGs were removed after PDF verification.
+- Ran the approved `make_pdf` and `verify_pdf`, then `scripts/v17_verify.py`, SHA-256 checks and local Poppler rendering. All 48 headers, bookmarks, CSV rows and original membership bindings agreed. All 96 embedded six-panel images matched their rendered pixels. Inspected all pages and compared with the archived N supplement. The private files on local disk and project storage have matching hashes.
+- Recorded both shared jobs in the resource ledger (0.017763 estimated billed node-hours). Public aggregate checks are in [presentation_qa.json](results/v14/catalog_final_20261210/presentation_qa.json). User-facing instructions point to the PDF and CSV.
+- Added current assessment status and preservation counts to `v17_verify.ingest`. Validated the import path with a disposable fixture. The actual release still has 195 assessments and 48 blanks. Import the returned CSV by stable ID and close this release after verifying 243 assessments and zero eligible blanks.
+
 ## 2026-12-10 — Release the finite DR11 catalogue
 
 - Sealed 10,356 discovery records including two native-coverage exclusions, 22,908 seeds, and 20,595 mode dispositions. The two new numerical passes carry their actual local and background outcomes.

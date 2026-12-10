@@ -14,3 +14,5 @@ job,scope,qos,state,exit,elapsed_s,billing_tres,mem,step_cpu_seconds,step_cpu_ef
 62952900,ls17-assemble,shared_interactive,FAILED,1:0,116,4,4G,8.324,0.0385,0.4612,0.0005034722222222222
 62953116,ls17-seal,shared_interactive,COMPLETED,0:0,184,4,4G,14.352,0.0403,0.255,0.0007986111111111112
 62953440,ls17-qa,shared_interactive,COMPLETED,0:0,69,4,4G,5.727,0.0421,0.1982,0.00029947916666666664
+62956078,ls17-review-pdf,shared_interactive,FAILED,1:0,100,6,10G,132.673,0.335,9.955,0.0006510416666666666
+62956346,ls17-restore-pdf,shared_interactive,COMPLETED,0:0,1577,10,16G,4147.0,0.4402,15.941,0.01711154513888889

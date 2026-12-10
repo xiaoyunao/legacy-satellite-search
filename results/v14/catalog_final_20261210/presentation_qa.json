@@ -1,0 +1,49 @@
+{
+  "release": "dr11-candidate-catalog-v1",
+  "selection_manifest_sha256": "ae2cbde8049932e73dedd291ecb969a3d6d469572b5d510be926f84460a6dfa5",
+  "ordered_ids_sha256": "8a000cf63944a5ee459499d47a4ab2e5409b085796fabbce87def45baa2e5945",
+  "csv_sha256": "7b988f464ce0ae0c8e0ed9bae8fde794ff0829e38da52f23d5923cc52c623e28",
+  "pdf": {
+    "pages": 48,
+    "images": 96,
+    "sha256": "9768180421b8466f825a36336e82462d197fc3417a3be4f343601e9d2de48ecf",
+    "full_pixel_roundtrip": true,
+    "anonymous_text_and_bookmarks": true
+  },
+  "page_size_points": [
+    960,
+    1360
+  ],
+  "styles": {
+    "wide": [
+      1.5,
+      1.62
+    ],
+    "core": [
+      0.5,
+      0.5
+    ]
+  },
+  "source_membership_verifications": 48,
+  "restored_field_caches": 3,
+  "pages_from_restored_fields": 4,
+  "private_presentation_receipt_sha256": "023c89d98386c89559e0e2391a815d0cc52bdb4f6a30f81ff8e492f249a4367d",
+  "renderer_files": {
+    "scripts/v17_review_pdf.py": "537cd8616d9169f693af34e2740d1debcb764cdad0b3068706762b6dee8bfdad",
+    "scripts/v14_post_pages.py": "1c6d6ae3b499ff36f710e7b70110180d39a917af42525e2b98b3e6d6ad396816",
+    "scripts/v14_double_review.py": "3e0c28bc1a91ac942c1ca648c083af20365f517746aaab6d3fdc9074141a42ab",
+    "scripts/v14_double_pdf.py": "c377329028ffe35786cd69797a69a7e9650af81f8a3bade5764f91770abae334",
+    "src/ls_satsearch/paper_diagnostic.py": "af7c8779bb666560f21c7d2cd5dbdc403a85247b1eeff2390e3ff75d44dfbae6",
+    "scripts/v14_post_photometry.py": "795d06b0951a83c8bc5fc3a962eb51fe28bb9c7e165fc4adcb57dbe9f48bfc72"
+  },
+  "original_assessments": 195,
+  "pending_assessments": 48,
+  "review_status": "awaiting_returned_csv",
+  "visual_qa_pages": 48,
+  "reference_layout": "v14-final-4 / N supplement",
+  "slurm_jobs": [
+    "62956078",
+    "62956346"
+  ],
+  "estimated_presentation_node_hours": 0.017762586805555557
+}

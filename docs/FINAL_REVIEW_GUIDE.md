@@ -1,6 +1,16 @@
 # 最终人工审核
 
-## 2026-12-09 新增入口
+## 当前审核 · dr11-candidate-catalog-v1
+
+打开私有目录 `results/v14/human_review/final_private/dr11-candidate-catalog-v1/remaining_review.pdf`。评分表是同目录的 `remaining_assessment.csv`。保留已有的工作副本；按页眉编号填写 assessment（1 保留、0 剔除），notes 可空。编号和行序已冻结，页码仅用于翻页。
+
+全册 48 页。每页上方是 1.5° 宽场（σ = 1.62′），下方是 0.5° 核心场（σ = 0.5′）。两组都使用同一保存的入选模式、中心、半径、距模和成员概率。每组六幅依次展示 CMD 筛选的点源、扩展源、局部超额、径向剖面、核心 CMD 与对照 Hess 图，以及按面积缩放的 Hess 差。灰色标记实际覆盖不足。
+
+原有 195 条判读已经封存。回收这 48 行后总判读数应为 243，符合准入条件且评分为空的对象应为 0。以前的主册、S/N 增补册和 HTML 目录存作历史记录。
+
+<details><summary>历史版本与当时的审阅说明（已归档）</summary>
+
+## 2026-12-09 增补册
 
 主册与 S 系列共 162 条人工 assessment 已封存。本次只需查看项目私有目录 `post_review_20261209/additional_review.pdf` 中的 33 个 N 编号，在同目录 `additional_review.csv` 的 assessment 栏填 1（保留）或 0（剔除）。N 编号沿用 157 个机器核查单元的固定顺序，间断是正常的。原两份表和图册保留用于追溯。下文记录原发布方式。[本轮科学报告](../results/v14/post_review_20261209/science_report.md)。
 
@@ -28,3 +38,5 @@
 ## 封存之后
 
 交回填写后的 CSV，系统按当前版本的发布哈希与编号核对并封存原判断。之后可关联确切坐标、全部 C 模式、环境、审计概率和源图像。最终候选全天图使用实际通过审核的跟进样本。详见 [双尺度图件的科学说明](SURVEY63_REVIEW.md)。
+
+</details>
