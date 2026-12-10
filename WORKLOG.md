@@ -1,5 +1,10 @@
 # Work log
 
+## 2026-12-10 — Close manual assessment of the frozen DR11 catalogue
+
+- Ran `scripts.v18_labels` against the original private manifest and CSV. Verified 48 new retains and 195 preserved judgments, 407 unchanged stable IDs, 243 completed assessments, zero pending, and 161 retained non-controls. Archived the exact chat statement in the private label snapshot on local disk and CFS.
+- Published the label receipt and the named known-system denominators. The fixed 67-object benchmark reproduces 49 spatial and 40 joint recoveries.
+
 ## 2026-12-10 — Restore the approved review booklet for the sealed 48
 
 - The final catalog assembler exposed four-panel profile PNGs in its HTML reader and skipped the approved PDF assembler. Bound the original N-supplement rendering path to the selected qualifying mode and membership of each sealed ID in `scripts/v17_review_pdf.py`.

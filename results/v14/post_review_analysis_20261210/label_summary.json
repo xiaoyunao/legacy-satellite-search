@@ -1,0 +1,19 @@
+{
+  "selection_release": "dr11-candidate-catalog-v1",
+  "selection_manifest": "ae2cbde8049932e73dedd291ecb969a3d6d469572b5d510be926f84460a6dfa5",
+  "final_set_assessed": 48,
+  "earlier_assessments_preserved": 195,
+  "total_assessed": 243,
+  "eligible_with_blank_assessment": 0,
+  "candidate_ids_added": 0,
+  "candidate_ids_removed": 0,
+  "manual_review_status": "complete",
+  "retained_count": 161,
+  "retained_with_local_support": 115,
+  "retained_with_limitations": 46,
+  "assessed_retain": 163,
+  "assessed_reject": 80,
+  "retained_known_controls": 2,
+  "private_snapshot_sha256": "8ebbfa61a82c966b7ac7631e39eecb3e13ba69ce091d196cd4f965f31f27de40",
+  "provenance": "explicit_user_chat"
+}

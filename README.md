@@ -2,7 +2,7 @@
 
 ## 2026-12-10
 
-The fixed DR11 review uses **remaining_review.pdf** and **remaining_assessment.csv** in the private local folder `results/v14/human_review/final_private/dr11-candidate-catalog-v1/`. Read one portrait page per object and record one assessment against its printed ID. The 195 previous assessments have been carried forward. [Review guide](docs/FINAL_REVIEW_GUIDE.md) · [Search accounting](CURRENT_RESULT.md).
+The frozen DR11 search and its manual review are complete. All 243 judgments are recorded against stable catalogue IDs. The approved PDF and original form are archived privately. [Current scientific result](CURRENT_RESULT.md) · [Review archive](docs/FINAL_REVIEW_GUIDE.md).
 
 ## Archived discovery and review releases
 

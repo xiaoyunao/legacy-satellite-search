@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-10 · 接收对话中的最终人工判断
+
+将用户明确确认的 48 条以 assessment=1 通过标准回填程序导入。标签快照记录对话原句和编号哈希，原选择版本继续作为入口依据。
+
 ## 2026-12-10 · Presentation contract
 
 Use the v14-final-4 rendering and N-supplement composer for the sealed 48 IDs. Preserve historical selection fields and derive current review status from actual grades.
