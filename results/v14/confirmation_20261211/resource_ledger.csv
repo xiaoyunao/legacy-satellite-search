@@ -1,0 +1,13 @@
+job,name,qos,state,exit_code,elapsed_s,billing_cpu,mem,estimated_charged_cpu_node_hours
+63012889,ls19-inventory,shared,CANCELLED by 106645,0:0,0,0,,0.0
+63012944,ls19-map,shared_interactive,FAILED,13:0,11,4,4G,4.7743e-05
+63013040,ls19-inventory,shared_interactive,COMPLETED,0:0,29,4,4G,0.000125868
+63013073,ls19-spectra,shared_interactive,COMPLETED,0:0,73,4,6G,0.00031684
+63013157,ls19-fit,shared_interactive,FAILED,1:0,4,8,14G,3.4722e-05
+63013217,ls19-fit,shared_interactive,COMPLETED,0:0,492,8,14G,0.004270833
+63013316,ls19-gates,shared_interactive,TIMEOUT,0:0,1440,6,9G,0.009375
+63013429,ls19-fit,shared,CANCELLED by 106645,0:0,0,0,,0.0
+63013507,ls19-fit,shared_interactive,COMPLETED,0:0,2723,20,34G,0.059092882
+63013893,ls19-gates,shared_interactive,COMPLETED,0:0,1357,6,9G,0.008834635
+63014546,ls19-finish,shared_interactive,COMPLETED,0:0,1468,14,24G,0.022300347
+63015004,ls19-seal,shared_interactive,COMPLETED,0:0,893,4,6G,0.003875868

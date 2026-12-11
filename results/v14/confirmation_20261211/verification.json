@@ -1,0 +1,36 @@
+{
+  "rows": 139,
+  "aliases": 161,
+  "frozen_assessments": 243,
+  "columns": 38,
+  "pages": 46,
+  "scientific_figures": 23,
+  "zip_members": 33,
+  "zip_sha256": "7699e87f9ec487d00b1e1f7190954007f95ba230ea47ab9e6accb309ccb7a2da",
+  "pdf_sha256": "0c3f61fee1ac7e356c7027658b0cc6b5340ea17b58142c35413201245d63dc20",
+  "csv_sha256": "fb80743ce2f199fce86ce413819455a1b4ad9fd1117bc2ee9630d562d072dc28",
+  "common_contributors_outside": 0,
+  "extended_grids": 14,
+  "private_archive_files": 5644,
+  "private_archive_manifest_sha256": "bf4a68979b1d995ceb08b274b7d10a6e6127ef274fa7aaa860139ed745f00e5b",
+  "duplicate_download_scratch_allocated_bytes": 3737972736,
+  "retired_replay_cache_allocated_bytes": 1022275584,
+  "prior_duplicate_logical_bytes": 6234441,
+  "relocated_closed_home_logs": 106,
+  "home_log_allocated_bytes": 46198784,
+  "estimated_cpu_node_hours": 0.108275,
+  "cost_basis": "Allocation elapsed seconds times Slurm billing TRES divided by 256 and 3600, including failed work. The final NERSC invoice is separate.",
+  "rebuild_from_zip_equal_text_pages": 46,
+  "rendered_reviewed_pages": 46,
+  "source_grid_remaining_boundary": {
+    "distance": 2,
+    "radius": 2
+  },
+  "local_working_duplicate_bytes_removed": 11127968,
+  "quota_snapshot_after_cleanup": {
+    "home_used_GiB": 39.75,
+    "home_quota_GiB": 40,
+    "pscratch_used_TiB": 19.3,
+    "pscratch_quota_TiB": 20
+  }
+}

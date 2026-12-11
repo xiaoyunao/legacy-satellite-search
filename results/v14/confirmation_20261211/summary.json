@@ -1,0 +1,61 @@
+{
+  "objects": 139,
+  "known": 2,
+  "eligible": 59,
+  "multimodal": 60,
+  "astro_used": 136,
+  "independent_controls": 59,
+  "independent_local_support": 10,
+  "spectra": 29,
+  "extragalactic": 17,
+  "injection_loss_trials": 11,
+  "overlapping_loss_counts": {
+    "extended_contrast": 10,
+    "drop3": 4
+  },
+  "discovery_release": "dr11-a-discovery-v1",
+  "candidate_release": "dr11-candidate-catalog-v1",
+  "manual_review_complete": true,
+  "confirmed_new_systems": 0,
+  "roster_unmatched": 137,
+  "roster_identities": [
+    "Muñoz 1",
+    "UNIONS 2"
+  ],
+  "benchmark": {
+    "covered": 67,
+    "spatial": 49,
+    "joint": 40,
+    "compact_under_15pc": [
+      17,
+      5,
+      3
+    ],
+    "15_to_30pc": [
+      13,
+      11,
+      9
+    ]
+  },
+  "native_injections": {
+    "n": 144,
+    "spatial": 39,
+    "postselection": 28,
+    "independent_stellar_realizations": 48,
+    "backgrounds": 3
+  },
+  "association": {
+    "singles": 124,
+    "pairs": 12,
+    "four_entries": 2,
+    "five_entries": 1,
+    "merged_member_links": 34
+  },
+  "object_evidence_outcomes": {
+    "Nonstellar or foreground contributors reduce the evidence": 80,
+    "Local sequence with competing distance solutions": 21,
+    "Resolved concentration with unverified common sequence": 26,
+    "Independent CMD and central excess support follow-up": 10,
+    "Published stellar system": 2
+  }
+}

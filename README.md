@@ -1,5 +1,9 @@
 # Legacy Satellite Search
 
+## Current scientific release
+
+The frozen discovery footprint and manual review are complete. The scientific analysis counts 139 distinct concentrations and preserves all 161 retained non-control review aliases. The private delivery pairs a one-row-per-object catalog with the manuscript and its rebuildable sources. [Current results and aggregate evidence](CURRENT_RESULT.md).
+
 ## 2026-12-10
 
 The frozen DR11 search and its manual review are complete. All 243 judgments are recorded against stable catalogue IDs. The approved PDF and original form are archived privately. [Current scientific result](CURRENT_RESULT.md) · [Review archive](docs/FINAL_REVIEW_GUIDE.md).

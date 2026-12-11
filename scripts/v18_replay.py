@@ -194,6 +194,10 @@ def assess(site, folder, peaks, cat=None):
                     measure(row, dest, source=source)
                     m = read(dest / "measurements/mode.json")
                     rec["common_numerical_pass"] = bool(candidate(m))
+                    if os.environ.get("LS_AUDIT_NUMERICAL"):
+                        from scripts.v19_gates import numerical
+                        rec["criteria"] = numerical(m)
+                        assert rec["common_numerical_pass"] == all(rec["criteria"].values())
                     if not rec["common_numerical_pass"]:
                         continue
                     v15_local.OUT = v15_local.OLD = dest

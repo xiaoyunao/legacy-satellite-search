@@ -1,5 +1,12 @@
 # Work log
 
+## 2026-12-11 · Validate the retained concentrations and compile the manuscript
+
+- Bound 161 visual aliases to 139 source-verified concentrations and five validation fields. Ran v19 inventory, native and external fits, control measurements, injection loss replay and final-grid checks in shared allocations.
+- Wrote and compiled the manuscript, checked all 46 PDF pages, reconciled all 243 labels, and validated the private ZIP and archive. Public deliverables are aggregate results, methods and checksums.
+- Tests: 66 passed, 2 skipped. Charge estimate including failures 0.1083 CPU node-hours. Archived 5644 verified files, then reclaimed duplicate scratch products and relocated 106 closed project logs.
+- Open science: matched external fields and deeper imaging for individual candidates, contamination estimates, and physical selection coverage beyond the three 100 kpc backgrounds.
+
 ## 2026-12-10 — Measure the reviewed DR11 sample and saved injection selection
 
 - Ran `v18_objects` and `v18_restore_objects` on shared Perlmutter CPUs. All 163 retained rows, including the two controls, have common conditional measurements. Twelve rows required historical-cache restoration; compared original provenance, masks and cutflow. Five-object pilot and production quadrature checks passed.

@@ -79,7 +79,7 @@ def likelihood(q, support, n, prior):
     return np.log1p(q[:, None] * n).sum(axis=0) - support * n + prior
 
 
-def process(row, binding, archive, migration, convergence=False):
+def process(row, binding, archive, migration, convergence=False, common_grid=None, expand_radius=False):
     scan = read(binding["scan"])
     f, valid, raw, stars, _, _, _, cfg, ids = local_data(binding, 52)
     ra0, dec0 = [float(binding["mode"][k]) for k in ("fit_ra_deg", "fit_dec_deg")]
@@ -124,10 +124,15 @@ def process(row, binding, archive, migration, convergence=False):
     weights = {}
     physical_min = max(pix / 2, radius * 0.24)
     upper = max(physical_min * 1.2, min(extent * 0.67, radius * 3.5))
-    rb = np.linspace(np.log(physical_min), np.log(upper), 9)
+    if expand_radius:
+        physical_min = max(pix / 4, physical_min * .45)
+        upper = min(extent, upper * 1.8)
+    rb = np.linspace(np.log(physical_min), np.log(upper), 13 if expand_radius else 9)
     radii = np.exp((rb[:-1] + rb[1:]) / 2)
     dm_step = 0.25
     dms = dm0 + np.arange(-6, 7) * dm_step
+    if common_grid is not None:
+        dms = np.asarray(common_grid, dtype=float)
     # Equal quadrature cells in DM, log radius and center. Backgrounds stay conditional.
     shifts = np.array([-1, 0, 1]) * min(radius * 0.60, extent / 5)
     spatial = []
@@ -303,6 +308,29 @@ def process(row, binding, archive, migration, convergence=False):
                 },
             )
         )
+        outputs[-1]["log_evidence_vs_field"] = float(z - np.log(len(grid)))
+        if common_grid is not None:
+            outputs[-1]["by_distance"] = []
+            conditional_p = []
+            for dm in dms:
+                choose = np.flatnonzero(dms_grid == dm)
+                local = tensor[choose]
+                mass = np.exp(local - logsumexp(local))
+                # Integrate over the same radius, center, population and richness priors.
+                sampled = rng.choice(mass.size, 96, p=mass.ravel())
+                prob = np.zeros(len(starlist))
+                for index in sampled:
+                    selected, ni = divmod(int(index), len(n))
+                    path, _, si, _ = grid[choose[selected]]
+                    nq = n[ni] * spatial[si][4] * weights[path, dm] / bg
+                    prob += nq / (1 + nq)
+                conditional_p.append(prob / len(sampled))
+                marginal = mass.sum(axis=1)
+                outputs[-1]["by_distance"].append(dict(
+                    dm=float(dm), rh_arcmin=interval(rh_grid[choose], marginal),
+                    richness=interval(n, mass.sum(axis=0)),
+                    log_evidence=float(logsumexp(local) - np.log(len(choose))),
+                ))
         if len(outputs) == 1:
             member_data = dict(
                 source_id=np.stack([srcids[k] for k in srcids.dtype.names], axis=1),
@@ -310,6 +338,10 @@ def process(row, binding, archive, migration, convergence=False):
                 gr=starlist[:, 2:4],
                 probability=p,
             )
+            if common_grid is not None:
+                member_data["membership_by_dm"] = np.asarray(conditional_p, dtype="f4")
+    if common_grid is not None:
+        member_data.update(errors_gr=starlist[:, 4:6], distance_nodes=dms)
     return (
         dict(
             status="measured",
