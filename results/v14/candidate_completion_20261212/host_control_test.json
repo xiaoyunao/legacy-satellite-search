@@ -1,0 +1,176 @@
+[
+  {
+    "positive_control": null,
+    "host": "NGC 288",
+    "host_elliptical_rh": 0.10432715769144844,
+    "host_dm": 14.768,
+    "core": 8331,
+    "host_sequence": 8145,
+    "candidate_only": 325,
+    "disjoint_apertures": 0,
+    "expected": null,
+    "profile": {
+      "status": "measured",
+      "off_core_cells": 76,
+      "host_radius_scale": [
+        0.75,
+        1,
+        1.25
+      ],
+      "predictions": {
+        "candidate": {
+          "observed": 8331,
+          "predicted": [
+            20746.353158549296,
+            11759.44150047464,
+            7507.069240748072
+          ]
+        },
+        "host": {
+          "observed": 8145,
+          "predicted": [
+            20610.027621250418,
+            11643.874514334622,
+            7422.295575652939
+          ]
+        },
+        "distinct": {
+          "observed": 325,
+          "predicted": [
+            234.58142568038105,
+            132.27927722373678,
+            84.87371690513164
+          ]
+        }
+      }
+    }
+  },
+  {
+    "positive_control": "DELVE 4",
+    "host": null,
+    "host_elliptical_rh": null,
+    "host_dm": null,
+    "core": 13,
+    "host_sequence": null,
+    "candidate_only": null,
+    "disjoint_apertures": 9,
+    "expected": 1.0,
+    "profile": null
+  },
+  {
+    "positive_control": null,
+    "host": null,
+    "host_elliptical_rh": null,
+    "host_dm": null,
+    "core": 6372,
+    "host_sequence": null,
+    "candidate_only": null,
+    "disjoint_apertures": 8,
+    "expected": 643.0996861555434,
+    "profile": null
+  },
+  {
+    "positive_control": "DELVE 5",
+    "host": null,
+    "host_elliptical_rh": null,
+    "host_dm": null,
+    "core": 35,
+    "host_sequence": null,
+    "candidate_only": null,
+    "disjoint_apertures": 8,
+    "expected": 10.004873294346979,
+    "profile": null
+  },
+  {
+    "positive_control": null,
+    "host": "Fornax",
+    "host_elliptical_rh": 0.5325835118024189,
+    "host_dm": 20.77,
+    "core": 12646,
+    "host_sequence": 11166,
+    "candidate_only": 2814,
+    "disjoint_apertures": 0,
+    "expected": null,
+    "profile": {
+      "status": "measured",
+      "off_core_cells": 81,
+      "host_radius_scale": [
+        0.75,
+        1,
+        1.25
+      ],
+      "predictions": {
+        "candidate": {
+          "observed": 12646,
+          "predicted": [
+            14067.022266564134,
+            9753.14865179912,
+            6282.271462912651
+          ]
+        },
+        "host": {
+          "observed": 11166,
+          "predicted": [
+            13792.397602166,
+            10329.296396695658,
+            6958.262940647042
+          ]
+        },
+        "distinct": {
+          "observed": 2814,
+          "predicted": [
+            1667.0125979502684,
+            918.1750885943379,
+            532.2947307665823
+          ]
+        }
+      }
+    }
+  },
+  {
+    "positive_control": null,
+    "host": "Sculptor",
+    "host_elliptical_rh": 0.12173588360251451,
+    "host_dm": 19.62,
+    "core": 4991,
+    "host_sequence": 4958,
+    "candidate_only": 85,
+    "disjoint_apertures": 0,
+    "expected": null,
+    "profile": {
+      "status": "measured",
+      "off_core_cells": 81,
+      "host_radius_scale": [
+        0.75,
+        1,
+        1.25
+      ],
+      "predictions": {
+        "candidate": {
+          "observed": 4991,
+          "predicted": [
+            8087.750083346359,
+            5292.061280099618,
+            3651.517927827724
+          ]
+        },
+        "host": {
+          "observed": 4958,
+          "predicted": [
+            8058.591005038098,
+            5274.108488541666,
+            3641.1385625441253
+          ]
+        },
+        "distinct": {
+          "observed": 85,
+          "predicted": [
+            104.20184852152843,
+            60.57271024954808,
+            37.04733108001486
+          ]
+        }
+      }
+    }
+  }
+]

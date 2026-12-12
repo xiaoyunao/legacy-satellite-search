@@ -1,5 +1,9 @@
 # GPT Pro review: requirements and acceptance
 
+## 2026-12-12 · 已审候选目录与物理测量
+
+已核对完整 139 组、冻结 136 个编号、修复等龄线及派生计数、两个弱对照、39 个已恢复注入、宿主比较、三类建议、双尺度图册与 CSV、已知恢复及光度分布。[本轮科学结果](../results/v14/candidate_completion_20261212/SCIENCE.md)
+
 ## 2026-12-10
 
 10 December handoff and the common result are linked in the [current scientific result](../CURRENT_RESULT.md). Prior reviews below retain their original scope.

@@ -56,13 +56,29 @@ def views(root,rows,draws,known):
                 k=(d['dm']>=m['range'][0])&(d['dm']<=m['range'][1])
                 if m['mass']<.1 or not k.any():continue
                 q=np.percentile(xx[k],[16,50,84]);v=np.percentile(yy[k],[16,50,84])
-                a.errorbar(q[1],v[1],xerr=[[q[1]-q[0]],[q[2]-q[1]]],yerr=[[v[1]-v[0]],[v[2]-v[1]]],color=BLUE,fmt='o',mfc=BLUE if j==0 else 'white',ms=2.5+2*m['mass'],lw=.55,alpha=.75)
-                points.append(dict(panel=i+1,name=r['name'],group='DR11',x=q[1],y=v[1],weight=m['mass']))
+                rec=r.get('recommendation','supported');status=r.get('size_status','consistent_with_refined_profile')
+                col={'supported':BLUE,'additional_data_needed':TEAL,'explained_by_environment_or_artifact':'.5'}[rec]
+                solid=j==0 and rec=='supported' and status=='consistent_with_refined_profile'
+                marker='v' if status=='radius_grid_edge' else 'o' if j==0 else 'D'
+                bound=r.get('radius_bound_type') if j==0 else None
+                arrows={}
+                if bound and 'rh_pc' in (ab,ord):
+                    length=r['radius_bound_pc'];upper=bound.endswith('upper')
+                    radius=np.array([length*.75,length,length*1.25])
+                    if ab=='rh_pc':
+                        q=radius;arrows['xuplims' if upper else 'xlolims']=True
+                    else:
+                        v=radius;arrows['uplims' if upper else 'lolims']=True
+                a.errorbar(q[1],v[1],**arrows,xerr=[[q[1]-q[0]],[q[2]-q[1]]],yerr=[[v[1]-v[0]],[v[2]-v[1]]],color=col,fmt=marker,mfc=col if solid else 'white',ms=2+1.7*m['mass'],lw=.45,alpha=.68 if rec=='supported' else .42)
+                points.append(dict(panel=i+1,name=r['name'],group='DR11 '+rec+' '+status,x=q[1],y=v[1],weight=m['mass']))
         if ab=='rh_pc':a.set_xscale('log')
         if ord!='muV':a.set_yscale('log')
         else:a.invert_yaxis()
         a.set(xlabel=xlabel,ylabel=ylabel);a.text(.025,.97,'abcd'[i],transform=a.transAxes,va='top',fontsize=10,fontweight='bold')
-        if i==0:a.legend(frameon=False,fontsize=6.6,ncol=2)
+        if i==0:a.legend(frameon=False,fontsize=8,ncol=2)
+        if i==1 and rows:
+            from matplotlib.lines import Line2D
+            a.legend(handles=[Line2D([],[],marker='o',linestyle='none',color=c,markerfacecolor=fc,label=lab,markersize=4) for c,fc,lab in [(BLUE,BLUE,'Supported'),(TEAL,'white','Needs data'),('.5','white','Environment')]],frameon=False,fontsize=8)
     save(root/'physical_context_values.csv',points);export(fig,root,'physical_context')
 def selection(root,rows,draws,stats,complete):
     fig,axes=plt.subplots(1,3 if complete else 2,figsize=(7.1,2.8),layout='constrained')

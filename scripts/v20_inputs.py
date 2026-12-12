@@ -82,6 +82,9 @@ def save_field(dest,b,scan,data):
         if lum is None: raise ValueError('missing aligned luminosity model')
         pack['model'+str(j)]=np.column_stack((native,imf,lum,mass,stage))
         pack['template'+str(j)]=path.name
+        from ls_satsearch.search import load_isochrone
+        pack['locus'+str(j)]=locus
+        pack['segments'+str(j)]=json.dumps(load_isochrone(path,return_segments=True)[3])
     np.savez_compressed(dest.with_suffix('.part.npz'),**pack)
     dest.with_suffix('.part.npz').replace(dest)
 

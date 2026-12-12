@@ -52,14 +52,6 @@ def local_counts(f,area,stars,ext,origin,dm,rh,model,lim,bad):
         out[name]=dict(on=n,off=m,excess=float(n-aon/aoff*m) if aoff>0 else None)
     return out
 
-def locus(model):
-    pieces=[]
-    for phase in np.unique(model[:,5]):
-        nodes=model[model[:,5]==phase,:2];length=np.r_[0,np.cumsum(np.linalg.norm(np.diff(nodes,axis=0),axis=1))]
-        xx=np.linspace(0,length[-1],max(1,int(np.ceil(length[-1]/.015))+1))
-        pieces.append(np.column_stack([np.interp(xx,length,n) for n in nodes.T]))
-    return np.vstack(pieces)
-
 def physical(rng,z,model,p,indices,retention):
     result=[]; forecasts=[];detected=[]
     for i,c in zip(indices,retention):
@@ -89,7 +81,9 @@ def physical(rng,z,model,p,indices,retention):
 def run(out,key,src):
     dest=out/'physical';dest.mkdir(exist_ok=True)
     fpath=dest/(key+'.json')
-    if fpath.exists() and read(fpath).get('physical_version')==3 and read(fpath).get('source_grid')==src.name:return 'cached'
+    from scripts.v21_loci import field_loci
+    loci,selection_hash=field_loci(out,key)
+    if fpath.exists() and read(fpath).get('count_hash')==selection_hash and read(fpath).get('physical_version')==4 and read(fpath).get('source_grid')==src.name:return 'cached'
     zpath=src/(key+'.npz')
     with np.load(zpath) as handle:z=dict(handle)
     with np.load(out/'fields'/(key+'.npz')) as h:
@@ -142,7 +136,7 @@ def run(out,key,src):
         rejected=set(map(tuple,read(specfile).get('excluded_ids',[])))
         if rejected:bad=np.array([tuple(k) in rejected for k in ids])
     center=z['origin']+z['delta'][j]; rh=z['rh'][j]
-    counts=local_counts(f,area,stars,ext,center,z['dm'][j],rh,locus(model[z['template'][j]]),z['limits'],bad)
+    counts=local_counts(f,area,stars,ext,center,z['dm'][j],rh,loci[z['template'][j]],z['limits'],bad)
     msum=mres.sum()
     # Machine scores use the native best basin, independent of external availability.
     basebest=max(basins(grid,z['dm_weight']),key=lambda b:z['dm_weight'][b].sum())
@@ -156,10 +150,10 @@ def run(out,key,src):
     ds,di=np.unique(z['delta'],axis=0,return_inverse=True)
     center0=z['origin']+ds[np.bincount(di,ww).argmax()]
     tt=np.bincount(z['template'],ww).argmax()
-    native_counts=local_counts(f,area,stars,ext,center0,dm0,rh0,locus(model[tt]),z['limits'],bad)
+    native_counts=local_counts(f,area,stars,ext,center0,dm0,rh0,loci[tt],z['limits'],bad)
     quality=dict(counts=native_counts,neff=float(native_prob.sum()**2/max(1e-30,native_prob@native_prob)),members=float(native_prob.sum()),after_top3=float(native_prob.sum()-np.sort(native_prob)[-3:].sum()))
     if controls and item.get('kind')=='rejected' and key not in {'control-28','control-50','control-N140'} or key.startswith('control-trial'):
-        write_json(fpath,dict(physical_version=3,source_grid=src.name,quality=quality,score=read(src/(key+'.json'))['score'],
+        write_json(fpath,dict(physical_version=4,count_hash=selection_hash,source_grid=src.name,quality=quality,score=read(src/(key+'.json'))['score'],
                              scope='native calibration endpoint',adopt_dm=float(dm0)))
         return 'calibrated'
     sample=rng.choice(len(w),size=512,replace=True,p=w)
@@ -230,7 +224,7 @@ def run(out,key,src):
             shape.update(status='resolved angular anisotropy',position_angle_deg=mid,offset_interval_deg=interval(offsets))
     fit=read(src/(key+'.json'))
     np.savez_compressed(dest/(key+'.npz'),draws=values,columns=cols,galactocentric=rgal,zgal=gz,stellar_g_edges=edges,stellar_lf=stellar_lf,indices=sample,p_mem=pmap,conditional_p=w@p,source_id=z['ids'],indices_native=z['idx'],dm=grid,dm_p=marginal,dm_native=z['dm_weight'],forecast=fore,latent_weight=w,pm=fields.get('pm',np.empty((0,2))))
-    write_json(fpath,dict(physical_version=3,source_grid=src.name,adopt_ra_dec=list(map(float,f.sky(*center))),properties=summary,sky=[float(l),float(b)],shape=shape,forecast=forecast,motion=pm_summary,modes=modeinfo,quality=quality,adopt=dict(x=float(center[0]),y=float(center[1]),dm=float(z['dm'][j]),rh_arcmin=float(rh),template=int(z['template'][j]),integral=float(z['integral'][j])),score=fit['score'],counts=counts,ancillary=info,
+    write_json(fpath,dict(physical_version=4,count_hash=selection_hash,source_grid=src.name,adopt_ra_dec=list(map(float,f.sky(*center))),properties=summary,sky=[float(l),float(b)],shape=shape,forecast=forecast,motion=pm_summary,modes=modeinfo,quality=quality,adopt=dict(x=float(center[0]),y=float(center[1]),dm=float(z['dm'][j]),rh_arcmin=float(rh),template=int(z['template'][j]),integral=float(z['integral'][j])),score=fit['score'],counts=counts,ancillary=info,
               posterior_ess=float(1/(w@w)),native_missing_mass=float(z['dm_weight'][den==0].sum()),fraction_edge=float(marginal[[0,-1]].sum()),draws=len(values)))
     return 'ok'
 def one(args):

@@ -160,7 +160,14 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
                 profile=bg+amplitude/(np.pi*rh**2)/(1+(r/rh)**2)**2
                 ax[1,0].plot(r,profile,color=blue,lw=1.4,label='Plummer + background')
     ax[1,0].set(xlabel='Radius (arcmin)',ylabel='Stars arcmin⁻²',title='Radial profile')
-    ax[1,0].legend(frameon=False,fontsize=8 if figure_size[0]>=10 else 5, handlelength=1.5 if figure_size[0]<10 else 2)
+    if figure_size[0]<10:
+        handles,labels=ax[1,0].get_legend_handles_labels()
+        short={'Annulus density':'Field','Plummer + background':'Model + field','CMD-selected counts':'Stars'}
+        ax[1,0].legend(handles,[short.get(label,'Model + field') for label in labels],loc='upper right',bbox_to_anchor=(1,.82),frameon=False,fontsize=8,handlelength=1,borderpad=.1,handletextpad=.3)
+        for panel,letter in zip(ax.ravel(),'abcdef'):
+            panel.text(.03,.97,letter,transform=panel.transAxes,va='top',fontsize=10,fontweight='bold',bbox=dict(facecolor='white',alpha=.7,edgecolor='none',pad=.5))
+    else:
+        ax[1,0].legend(frameon=False,fontsize=8,handlelength=2)
 
     c = sample[:,2]-sample[:,3]
     g = sample[:,2]

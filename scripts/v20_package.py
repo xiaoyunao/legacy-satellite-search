@@ -28,6 +28,9 @@ def validation_figures(root, package, figures):
 
 
 def main(root,mask):
+    if (root/"reconciliation.json").exists():
+        from scripts.v21_delivery import deliver
+        return deliver(root,mask)
     d=json.loads((root/'selection.json').read_text());tab=Path('results/v14/fixed_catalog_20261212')
     package=root/'delivery';package.mkdir(exist_ok=True);f=package/'figures';f.mkdir(exist_ok=True)
     for name in ['known_recovery.csv','benchmark_summary.json','compact_efficiency.csv','resolved_content.csv','compact_loss_mechanisms.csv','johnson_v_check.csv']:

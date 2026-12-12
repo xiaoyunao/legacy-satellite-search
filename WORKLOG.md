@@ -1,5 +1,14 @@
 # Work log
 
+## 2026-12-12 · Reconcile all reviewed positions and deliver the native photometric catalog
+
+- Rechecked native member IDs at revised centers. Froze 136 RA-ordered unpublished positions after accounting for three published systems. The failed global score no longer controls catalog or figure export.
+- Fixed the PARSEC RGB/HB counting locus and cache identities. Recomputed 221 object/control fields and 39 recovered injection fields. Foreground-cleaned checks now pass at 115 of 136 positions. Discovery and human labels remain frozen.
+- Ran v21_process, v21_structure, v21_environment, v21_hosts, v21_audit, v21_finish and v21_seal on shared NERSC CPU resources. One PDF launch lacked pypdf; the validated PDF environment completed the identical task. Code, inputs, corrected measurements and component hashes are durably archived.
+- Measured host and matched-sky alternatives for every candidate. Native evidence supports 79 photometric candidates. Fifty enter the conditional observed luminosity distribution; 55 require additional data and two are consistent with their host. True 3 pc sizes are inside the refined grid, but the median recovered radius is 6.6 pc at fixed distance (five cases).
+- Verified all 136 PDF bookmarks, 272 embedded images, the author CSV, every ZIP member and 1,492 durable archive files. Ran py_compile, 68 repository tests and git diff --check. This round used 0.013223 billing-equivalent CPU node-hours across 20 allocations, including the failed PDF launch.
+- Public results and provenance: results/v14/candidate_completion_20261212/. Next work is author interpretation and object-specific follow-up. Finite-purity and intrinsic-abundance calibration remain open.
+
 ## 2026-12-12 · Close the fixed worklist and test the publication criterion
 
 - Completed 139 native position measurements, 82 control positions and 39 cached injection characterizations. All 139 have secure-foreground residual records. Saved per-source probabilities and joint physical states privately.

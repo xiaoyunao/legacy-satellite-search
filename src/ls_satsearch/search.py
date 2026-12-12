@@ -14,7 +14,7 @@ from scipy.stats import binom
 from .hypotheses import BRANCHES, template_branch
 
 
-def load_isochrone(path, *, legacy_locus=False, bands=('g', 'r')):
+def load_isochrone(path, *, legacy_locus=False, bands=('g', 'r'), return_segments=False):
     with path.open() as handle:
         for line in handle:
             if line.startswith('#') and 'int_IMF' in line and 'M_ini' in line:
@@ -48,7 +48,12 @@ def load_isochrone(path, *, legacy_locus=False, bands=('g', 'r')):
         along = np.r_[0, np.cumsum(np.linalg.norm(np.diff(nodes, axis=0), axis=1))]
         fine = np.linspace(0, along[-1], int(np.ceil(along[-1] / .015)) + 1)
         fine_segments.append(np.column_stack([np.interp(fine, along, band) for band in nodes.T]))
-    return native, weights, np.concatenate(fine_segments)
+    result = native, weights, np.concatenate(fine_segments)
+    if return_segments:
+        return (*result, dict(native_starts=np.cumsum([0]+[len(s) for s in segments[:-1]]).tolist(),
+                              locus_starts=np.cumsum([0]+[len(s) for s in fine_segments[:-1]]).tolist(),
+                              rgb_hb_handoffs=list(map(int, handoff))))
+    return result
 
 
 class CMD:

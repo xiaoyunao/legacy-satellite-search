@@ -1,10 +1,11 @@
 """Check whether the native sequence excess survives secure foreground identifications."""
 import json
 from pathlib import Path
+from scripts.v21_loci import field_loci
 
 import numpy as np
 from scripts.v20_members import ext
-from scripts.v20_physical import basins, local_counts, locus
+from scripts.v20_physical import basins, local_counts
 from scripts.v20_inputs import OLD, read
 from ls_satsearch.data import Field
 
@@ -49,14 +50,14 @@ def residual(out, key, meta):
         rc=z['rh'];r=np.unique(rc);rh=r[np.searchsorted(np.cumsum([w[rc==i].sum() for i in r]),.5)]
         ds,di=np.unique(z['delta'],axis=0,return_inverse=True);center=z['origin']+ds[np.bincount(di,w).argmax()]
         tt=np.bincount(z['template'],w).argmax()
-        count=local_counts(f,area,stars,extcat,center,dm,rh,locus(model[tt]),z['limits'],np.array([tuple(k) in allbad for k in ids]))
+        count=local_counts(f,area,stars,extcat,center,dm,rh,field_loci(out,key)[0][tt],z['limits'],np.array([tuple(k) in allbad for k in ids]))
     return receipt,dict(counts=count,neff=float(prob.sum()**2/max(1e-30,prob@prob)),members=float(prob.sum()),after_top3=float(prob.sum()-np.sort(prob)[-3:].sum()))
 
 def checkpoint(task):
     from scripts.v20_inputs import write_json
     out,key=task; meta=read(out/'physical'/(key+'.json'));dest=out/'residual'/(key+'.json')
-    if dest.exists() and read(dest).get('source_grid')==meta['source_grid']:return
-    rec,q=residual(out,key,meta);rec.update(source_grid=meta['source_grid'],quality=q);write_json(dest,rec)
+    if dest.exists() and read(dest).get('count_hash')==meta['count_hash'] and read(dest).get('source_grid')==meta['source_grid']:return
+    rec,q=residual(out,key,meta);rec.update(source_grid=meta['source_grid'],count_hash=meta['count_hash'],quality=q);write_json(dest,rec)
 
 if __name__=='__main__':
     import sys

@@ -1,0 +1,15 @@
+{
+  "author_package_sha256": "159c7d9731b55f3281d9cf6d9a4d8822c99d1f6162fd47d59004cc75366ea81f",
+  "package_bytes": 142926257,
+  "package_files": 41,
+  "local_and_archived_manifest": "6a827e39f62948e0a9e53fc14f9933ab748f4788845a4a7a28917662a738e557",
+  "archive_files": 1492,
+  "archive_manifest_sha256": "04ee5985f5520b217cf00b99467b34c3d332fffa54f6c210b8cdb6faecd5709b",
+  "pdf_sha256": "6156dbc1e0f915b83bf452eba3f09be5ab5d269cb55a4cfe72bdb0bd76249cf9",
+  "csv_rows": 136,
+  "verified_bookmarks": 136,
+  "verified_embedded_images": 272,
+  "tests_passed": 68,
+  "charged_node_hours": 0.01322265,
+  "source_code_parent": "61009b7fd71fc5deae7d2b5253b144e6eb0863e0"
+}

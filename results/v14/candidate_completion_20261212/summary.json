@@ -1,0 +1,136 @@
+{
+  "candidate_positions": 136,
+  "native_passed_before": 114,
+  "native_passed_after": 115,
+  "changed_checks": 1,
+  "recommendations": {
+    "additional_data_needed": 55,
+    "supported": 79,
+    "explained_by_environment_or_artifact": 2
+  },
+  "size_status": {
+    "radius_grid_edge": 8,
+    "conditional_distance": 30,
+    "sensitive_to_grid_or_background": 16,
+    "consistent_with_refined_profile": 82
+  },
+  "light_status": {
+    "model_conditional": 86,
+    "conditionally_supported": 50
+  },
+  "host_neighbours": 3,
+  "galaxy_neighbours": 3,
+  "with_paired_stamps": 136,
+  "known_spatial": 54,
+  "known_distance_and_spatial": 44,
+  "known_eligible": 88,
+  "known_roster": 313,
+  "pdf_pages": 136,
+  "locus_count_changes": {
+    "candidate": {
+      "n": 136,
+      "on_change": 40,
+      "native_checks_changed": 1,
+      "net_changes": {
+        "stellar_on_delta": -228,
+        "stellar_off_delta": -1500,
+        "extended_on_delta": -141,
+        "extended_off_delta": -1548
+      }
+    },
+    "control_or_known": {
+      "n": 85,
+      "on_change": 51,
+      "native_checks_changed": 3,
+      "net_changes": {
+        "stellar_on_delta": -2663,
+        "stellar_off_delta": -11793,
+        "extended_on_delta": -635,
+        "extended_off_delta": -2291
+      }
+    },
+    "injection": {
+      "n": 39,
+      "on_change": 3,
+      "native_checks_changed": 1,
+      "net_changes": {
+        "stellar_on_delta": -3,
+        "stellar_off_delta": -88,
+        "extended_on_delta": -6,
+        "extended_off_delta": -18
+      }
+    }
+  },
+  "measured_ranges": {
+    "distance_kpc": [
+      14.330125702369628,
+      156.22480814652906
+    ],
+    "rh_pc": [
+      2.649457567712603,
+      62.39516975804416
+    ],
+    "MV": [
+      -3.200924333857734,
+      2.4935608274537344
+    ],
+    "muV": [
+      27.144488135519943,
+      30.999614043615637
+    ],
+    "living_mass_msun": [
+      24.999000000000002,
+      2486.3762500000003
+    ]
+  },
+  "injection_profiles": [
+    {
+      "fit": "fixed_dm_free_center",
+      "true_radius_pc": 3,
+      "n": 5,
+      "median_fitted_pc": 6.643791182346343,
+      "size_covered": 1,
+      "median_MV_minus_realized_proxy": 0.4722864275318819
+    },
+    {
+      "fit": "fixed_dm_free_center",
+      "true_radius_pc": 10,
+      "n": 22,
+      "median_fitted_pc": 12.013373157639027,
+      "size_covered": 15,
+      "median_MV_minus_realized_proxy": 0.027317499987380423
+    },
+    {
+      "fit": "fixed_dm_free_center",
+      "true_radius_pc": 30,
+      "n": 12,
+      "median_fitted_pc": 27.837479981737104,
+      "size_covered": 11,
+      "median_MV_minus_realized_proxy": 0.03756236350802822
+    },
+    {
+      "fit": "free_distance",
+      "true_radius_pc": 3,
+      "n": 5,
+      "median_fitted_pc": 4.58845323144007,
+      "size_covered": 0,
+      "median_MV_minus_realized_proxy": 0.8253573561961307
+    },
+    {
+      "fit": "free_distance",
+      "true_radius_pc": 10,
+      "n": 22,
+      "median_fitted_pc": 12.013373157639027,
+      "size_covered": 14,
+      "median_MV_minus_realized_proxy": 0.02161145041701662
+    },
+    {
+      "fit": "free_distance",
+      "true_radius_pc": 30,
+      "n": 12,
+      "median_fitted_pc": 27.42309963062224,
+      "size_covered": 11,
+      "median_MV_minus_realized_proxy": 0.03756236350802822
+    }
+  ]
+}

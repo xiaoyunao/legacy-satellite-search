@@ -2,7 +2,7 @@
 
 ## Current scientific release
 
-The frozen discovery footprint and manual review are complete. The scientific analysis counts 139 distinct concentrations and preserves all 161 retained non-control review aliases. The private delivery pairs a one-row-per-object catalog with the manuscript and its rebuildable sources. [Current results and aggregate evidence](CURRENT_RESULT.md).
+The frozen discovery footprint and manual review are complete. The private science catalog and matching 136-page atlas cover 136 reviewed, previously unpublished concentrations. Native photometry and site-specific field tests support 79 as paper candidates. [Current results and aggregate evidence](results/v14/candidate_completion_20261212/SCIENCE.md).
 
 ## 2026-12-10
 

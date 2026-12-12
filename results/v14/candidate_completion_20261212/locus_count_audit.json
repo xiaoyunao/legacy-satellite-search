@@ -1,0 +1,35 @@
+{
+  "candidate": {
+    "n": 136,
+    "on_change": 40,
+    "native_checks_changed": 1,
+    "net_changes": {
+      "stellar_on_delta": -228,
+      "stellar_off_delta": -1500,
+      "extended_on_delta": -141,
+      "extended_off_delta": -1548
+    }
+  },
+  "control_or_known": {
+    "n": 85,
+    "on_change": 51,
+    "native_checks_changed": 3,
+    "net_changes": {
+      "stellar_on_delta": -2663,
+      "stellar_off_delta": -11793,
+      "extended_on_delta": -635,
+      "extended_off_delta": -2291
+    }
+  },
+  "injection": {
+    "n": 39,
+    "on_change": 3,
+    "native_checks_changed": 1,
+    "net_changes": {
+      "stellar_on_delta": -3,
+      "stellar_off_delta": -88,
+      "extended_on_delta": -6,
+      "extended_off_delta": -18
+    }
+  }
+}

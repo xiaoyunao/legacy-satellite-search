@@ -17,6 +17,9 @@ def rate(k,n):
     return dict(k=k,n=n,fraction=k/n if n else None,interval=[float(beta.ppf(.025,k,n-k+1)) if k else 0,
                 float(beta.ppf(.975,k+1,n-k)) if k<n else 1] if n else [])
 def main(out):
+    if (out/'previous_selection.json').exists():
+        from scripts.v21_catalog import reconcile
+        return reconcile(out)
     work=read(out/'inputs.json');identity=read(out/'identity_candidates.json')
     matches={k:x[0]['name'] for k,x in identity.items() if x and x[0]['name'] in ['UNIONS 2','Munoz 1','Draco III']}
     dr=read(out/'draco.json')['members'];assert sum(v.get('in_native_selected',False) and (v.get('max_archived_p') or 0)>.2 for v in dr)>=3
@@ -46,11 +49,11 @@ def main(out):
         for key,val in values.items():
             if work[key]['kind']!='object' and (val['score']<cutoff or not all(val['checks'].values())):continue
             meta=read(out/'physical'/(key+'.json'));path=directory/(key+'.json')
-            if path.exists() and read(path).get('source_grid')==meta['source_grid']:
+            if path.exists() and meta.get('count_hash') and read(path).get('count_hash')==meta['count_hash'] and read(path).get('source_grid')==meta['source_grid']:
                 rec=read(path)
             else:
                 rec,q=residual(out,key,meta)
-                rec.update(source_grid=meta['source_grid'],quality=q)
+                rec.update(source_grid=meta['source_grid'],count_hash=meta['count_hash'],quality=q)
                 write_json(path,rec)
             val['original_checks']=val['checks'];val['secure_foreground_count']=rec['secure_count']
             val['checks']=gate(meta,rec)
