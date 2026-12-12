@@ -1,5 +1,9 @@
 # Work log
 
+## 2026-12-12 · 固定样本的光度、恒星自引力与潮汐
+
+- Sealed 73-file private archive with scripts.v24_release after py_compile and PDF/CSV/ZIP QA. Input and unchanged parent hashes verified. Local rerun produced identical science CSV. Published aggregate results and updated main pointers. Total shared charge 0.000657552 node hours. No pending fits or assessments. Next use the conditional results for author interpretation.
+
 ## 2026-12-12 · Joint population and force calculations
 
 - Goal: test how much of the fixed sample can enter the galaxy census window and whether living stars can supply the present circular half-mass force. No catalog edits, new survey, review or injections.

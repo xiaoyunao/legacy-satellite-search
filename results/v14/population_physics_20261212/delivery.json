@@ -1,0 +1,41 @@
+{
+  "code": "6413509be5da41c7235225d97c787214fc1325b9",
+  "release_input": "e7086c0750bcb5b1dbbbfd2c6a02d646edbe68cd",
+  "measurement_input": "d9ec0c29a1cf8f864f28eca9bc5d191e92419fe8",
+  "archive_input_sha256": "cec7bd72d8d7827d858354f957d028491878460d1571926018091c0e7539a2e3",
+  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+  "packages": {
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "astropy": "8.0.2",
+    "matplotlib": "3.11.2",
+    "reportlab": "5.1.3",
+    "pypdf": "7.3.1",
+    "Pillow": "13.0.0"
+  },
+  "tex": "Tectonic 0.16.9 + aastex631",
+  "node_hours": 0.000657552,
+  "masks": "0887032db6d1dc80e6b45279c234f8de0b3f67b52d28eeaf6e2021d9b60dc804",
+  "validation": {
+    "parent": 136,
+    "selected": 110,
+    "precision": 22,
+    "compact": 42,
+    "joint_rows": 46272,
+    "basins": 241,
+    "ledger_unchanged": true,
+    "nine_columns_replayed": true,
+    "covered_centers": 110,
+    "comparison_galaxies": 52,
+    "figures": 7,
+    "width_mm": 178,
+    "dpi": 300,
+    "embedded_fonts": true,
+    "table_pages": 5,
+    "rendered_pages": 12
+  },
+  "archive": "DR11_population_physics_20261212.zip",
+  "bytes": 17337332,
+  "sha256": "c0e2c41c8daddd74b779403749a7b40b3d15d7ce16bea1b362878ade37e7b7d9",
+  "files": 73
+}

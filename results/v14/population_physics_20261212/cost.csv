@@ -1,0 +1,3 @@
+job_id,name,state,elapsed_seconds,qos,total_cpu,billing,allocated_cpus,peak_step_KiB,node_hours
+63080339,ls24-pilot,COMPLETED,73,shared_interactive,00:04.760,4,4,203480,0.00031684
+63080399,ls24-counts,COMPLETED,157,shared_interactive,01:44.923,2,2,1611348,0.000340712

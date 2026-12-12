@@ -1,5 +1,9 @@
 # Plan
 
+## 2026-12-12 · 固定样本的光度、恒星自引力与潮汐
+
+本轮已封存。私有作者包通过 CRC 和逐文件 SHA256 核对。以七图、附表和逐行科学量支持作者解释。盲扫、审核、母表及前版归档保持原状。无追加计算或标签任务。星系身份、轨道、残骸和完整选择函数仍限制推断。
+
 ## 2026-12-12 · DR11 population physics
 
 The current objective is one author handoff for the fixed 110 candidates. Replay, reference coverage, luminosity, gravity, compact experiment, seven figures and Table A1 passed source and rendering checks. Verify ZIP CRC, file hashes, input checksums, Slurm accounting and public/private separation before sealing. Preserve all prior release files. Further interpretation is conditional on classification, orbital assumptions and selection.
