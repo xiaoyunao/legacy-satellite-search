@@ -1,5 +1,9 @@
 # 当前科学主线
 
+## 2026-12-12 · 固定样本物理结果
+
+现从 physical_results_20261212 的主表及 paper_inclusion 视图读取结果。110 个测光候选，24 处未决，2 处由环境或成像解释。31 处近远歧义，23 处跨 15 pc，22 处参数较精确。配对试验的 PSF 和 CMD 数量在 24 对中全部下降。 [科学记录与限制](../results/v14/physical_results_20261212/SCIENCE.md)
+
 ## 2026-12-12 · 固定样本测光判定收尾
 
 从 ac44a57 的 136 行继续，旧的“需补数据”已逐例处理。109 处推荐、24 处未决、3 处解释。只用 paper_inclusion 筛论文视图，parameter_subset 的 22 处用于敏感性比较。私有目录 fixed_sample_closeout_20261212，NERSC 归档 closeout_20261212。无需再次盲搜或目检。 [结果与判据](../results/v14/fixed_sample_closeout_20261212/SCIENCE.md)

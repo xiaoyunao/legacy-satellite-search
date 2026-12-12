@@ -1,0 +1,28 @@
+{
+  "revision": "d9ec0c29a1cf8f864f28eca9bc5d191e92419fe8",
+  "parent": "1823858a04117c905e6b732fbe6041156fbf7b7f",
+  "input": "b760f7a098b099ec9fa1176edbcde1f92e7125c86b8e1455e0b6bb2034c48dc4",
+  "files": 868,
+  "products": {
+    "DR11_candidates.csv": {
+      "bytes": 273737,
+      "sha256": "f3c64041f297159c7d3aad779a30b32db8ee2d45471144e171e61b1131c35e93"
+    },
+    "DR11_candidates.pdf": {
+      "bytes": 252499710,
+      "sha256": "8bcbf7678443d1614127d3193b95c6833f480f2e664bff2c9cecffddabffad8b"
+    },
+    "DR11_physical_results_20261212.zip": {
+      "bytes": 275563665,
+      "sha256": "cec7bd72d8d7827d858354f957d028491878460d1571926018091c0e7539a2e3"
+    },
+    "DR11_transfer_subset.zip": {
+      "bytes": 108280645,
+      "sha256": "5545f863eb0e166630c565dee3d92b76feb933558b665c758bca7ef8b1ae50c1"
+    },
+    "checksums.json": {
+      "bytes": 88716,
+      "sha256": "a7de3062fc64281da3119f82c5dd53ad57b7364478fc03f7ebb1361a678af213"
+    }
+  }
+}

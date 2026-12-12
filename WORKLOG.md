@@ -1,5 +1,10 @@
 # Work log
 
+## 2026-12-12 · Seal physical results
+
+- Code d9ec0c2. Ran v23_archive verify/pack and ZIP CRC plus SHA256 validation of 868 packaged entries. Private author delivery physical_results_20261212 contains one CSV, 172-page atlas, inclusion view, five PDF/PNG groups and plotted arrays. A reduced ZIP carries the same table, notes and appendix.
+- Updated CURRENT_RESULT, README, PLAN, docs and the public SCIENCE and delivery records. The old archive and raw data remain unchanged. Total shared charge estimate 0.003053385 CPU node-hours. No failed jobs. The scientific endpoint is reached for these data. No further manual assessments requested.
+
 ## 2026-12-12 · Fixed-position measurements and compact response
 
 - Tested whether the sequence survives removing foreground stars and whether the off-core field absorbs each local peak. Reused 1823858 and the checked private archive. No new searches, labels or injection runs.

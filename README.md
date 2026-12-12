@@ -2,7 +2,7 @@
 
 ## Current scientific release
 
-The frozen discovery search and manual review are complete. The private DR11 master retains all 136 positions. Native photometry supports 109 candidate concentrations, 24 remain unresolved and 3 have an environmental or image explanation. The author atlas has 136 matched pages and 36 diagnostic pages. [Evidence, limitations and reproduction](results/v14/fixed_sample_closeout_20261212/SCIENCE.md).
+The frozen discovery search and manual review are complete. The private DR11 master retains all 136 positions. Native photometry supports 110 candidate concentrations, 24 remain unresolved and 2 have an environmental or image explanation. The author atlas has 136 matched pages and 36 diagnostic pages. [Physical measurements and reproduction](results/v14/physical_results_20261212/SCIENCE.md) · [Compact response](results/v14/physical_results_20261212/fig3_compact.pdf).
 
 ## 2026-12-10
 
