@@ -1,5 +1,13 @@
 # Work log
 
+## 2026-12-12 · Reconcile published systems and the native compact experiment
+
+- Read the revised fixed-catalog prompt and froze the native evidence/holdout rule before the pilot. Reused the discovery release and original assessments.
+- Pinned the Local Volume Database snapshot and Smith et al. Table 5. The Draco III sightline matched 21/21 published Gaia IDs to selected native sources; four have archived peak membership above 0.2. The position offset is 1.08 arcmin.
+- Recomputed named recovery from the accepted WCS polygons and blind peaks. The historical 67 still yield 40 at the published 0.25 mag distance tolerance. The named union yields 44/88 (54/88 position only), including 6/28 for 3 ≤ r_h < 15 pc.
+- Joined the 144 production trials to native image stages. Spatial recovery is 39/144 and the saved automatic endpoint is 28/144. Crossed resampling of 48 latent populations and three backgrounds gives 95% intervals of 0.153–0.410 and 0.083–0.326, respectively. These intervals refer to the measured experiment.
+- Commands: scripts.v20_literature on a shared allocation, scripts.v20_benchmark and scripts.v20_selection locally. Verified the cropped native-mask reconstruction against 1,937,664 accepted pixels and 15,585 selected rows. Continue with held-out native controls, posterior sampling and conditional figure release.
+
 ## 2026-12-11 · Validate the retained concentrations and compile the manuscript
 
 - Bound 161 visual aliases to 139 source-verified concentrations and five validation fields. Ran v19 inventory, native and external fits, control measurements, injection loss replay and final-grid checks in shared allocations.

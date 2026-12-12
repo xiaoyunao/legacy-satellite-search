@@ -1,0 +1,42 @@
+{
+  "all": {
+    "matched": 44,
+    "eligible": 88,
+    "fraction": 0.5,
+    "interval_95": [
+      0.3914594055022501,
+      0.6085405944977498
+    ],
+    "position_matches": 54
+  },
+  "3_to_under_15_pc": {
+    "matched": 6,
+    "eligible": 28,
+    "fraction": 0.21428571428571427,
+    "interval_95": [
+      0.0829606123876385,
+      0.4095310265058281
+    ],
+    "position_matches": 8
+  },
+  "15_to_under_30_pc": {
+    "matched": 9,
+    "eligible": 21,
+    "fraction": 0.42857142857142855,
+    "interval_95": [
+      0.2181968568851302,
+      0.6597936907197254
+    ],
+    "position_matches": 12
+  },
+  "3_to_30_pc": {
+    "matched": 15,
+    "eligible": 49,
+    "fraction": 0.30612244897959184,
+    "interval_95": [
+      0.18251944764587363,
+      0.4541524365052458
+    ],
+    "position_matches": 20
+  }
+}

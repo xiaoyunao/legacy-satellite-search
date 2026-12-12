@@ -1,0 +1,29 @@
+{
+  "spatial": 39,
+  "A_joint": 35,
+  "C_joint_DM": 38,
+  "numerical": 28,
+  "available_postselection": 28,
+  "crossed_interval": {
+    "trials": 144,
+    "latent_populations": 48,
+    "sky_backgrounds": 3,
+    "blind_count": 39,
+    "blind_fraction": 0.2708333333333333,
+    "blind_lo": 0.1527777777777778,
+    "blind_hi": 0.4097222222222222,
+    "postselection_count": 28,
+    "postselection_fraction": 0.19444444444444445,
+    "postselection_lo": 0.08333333333333333,
+    "postselection_hi": 0.3263888888888889
+  },
+  "stage_totals": {
+    "N_imf": 543918.0,
+    "N_rendered": 25842.0,
+    "N_exposed": 25825.0,
+    "N_final": 7356.0,
+    "N_psf": 5666.0,
+    "N_used": 1170.0,
+    "N_cmd_at_truth_dm": 1162.0
+  }
+}
