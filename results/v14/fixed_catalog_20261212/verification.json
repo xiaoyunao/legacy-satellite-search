@@ -1,0 +1,31 @@
+{
+  "computation_commit": "d6cd88c3ba03a1ddc109a5e281addbbb06f009ab",
+  "figure_commit": "a6bd91678fafad4656f6c11d169e76f7de8ff22a",
+  "discovery_tag": "dr11-a-discovery-v1",
+  "reviewed_release": "dr11-candidate-catalog-v1",
+  "registered_rule_sha256": "f9f669be86e0a6b546c3586d3ecaaedf0e1d1a894199eef37a6212f97140b0fe",
+  "worklist_sha256": "974fbcd037b8601f113b3e3499b51f58d46df2430057e5f275063cd1105d7413",
+  "decisions_sha256": "1f972a13b73a15f776d8373b52efcb076399446cff270354080ab00c27e562c8",
+  "input_prompt_sha256": "bb3776d4535598e825a2d958e96d4812600384ccaacc56abcb82064719476b67",
+  "private_measurements_sha256": "11d65deb0653789922f97df4d942aa344c491aadc6616c3c6cb6b5cdb11ea049",
+  "private_manifest_sha256": "f256180e9b082e3e502dd2418c6260061ff2431f08b7d2bfee98b68baed320a9",
+  "private_archive_verified_bytes": 6864099787,
+  "private_archive_verified_files": 1980,
+  "discarded_reproducible_bytes": 8366931662,
+  "discarded_reproducible_files": 348,
+  "charged_node_hour_estimate": 0.08581814236111111,
+  "ceiling": 2,
+  "allocations": 46,
+  "cost_basis": "Slurm allocation wall seconds times billing TRES / 256 / 3600. Includes failed and cancelled jobs. NERSC invoice may differ.",
+  "validation": {
+    "unittests": 68,
+    "rendered_pdf_pages": 8,
+    "weak_control_atlas_pages": 2,
+    "weak_control_atlas_pixels_checked": true,
+    "formal_footprint_deg2": 26886.647579,
+    "terminal_positions": 139,
+    "measured_controls": 82,
+    "complete_trial_replays": 39,
+    "formal_new_sample_count": null
+  }
+}

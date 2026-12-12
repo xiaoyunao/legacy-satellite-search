@@ -1,0 +1,5 @@
+cohort,within_host_aperture,n,median_score,at_or_above_registered_score
+calibration,True,9,755.9068836099187,3
+calibration,False,24,4.687461001920923,1
+validation,True,5,725.8894625234162,1
+validation,False,27,5.0763214287145075,0

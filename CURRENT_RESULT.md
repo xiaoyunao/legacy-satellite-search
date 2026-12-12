@@ -6,6 +6,8 @@
 
 在 88 个符合资格的已知系统中，44 个恢复位置与距离，3–15 pc（不含 15 pc）为 6/28。100 kpc 真实图像试验的冻结空间和自动终点分别为 39/144 和 28/144。[本轮结果和图件索引](results/v14/fixed_catalog_20261212/ANALYSIS.md) · [具名恢复表](results/v14/fixed_catalog_20261212/known_recovery.csv)。
 
+作者本地交付为 `results/v14/human_review/final_private/fixed_catalog_20261212/DR11_fixed_catalog_analysis_20261212.zip`。[文件校验](results/v14/fixed_catalog_20261212/delivery.json) · [核时和归档记录](results/v14/fixed_catalog_20261212/verification.json)。
+
 ## 2026-12-11 · 对象级目录与科学论文初稿
 
 163 条保留判断含 2 个指定对照。其余 161 条由逐星身份和角距核验，合并为 139 个集中区。已发表的 Muñoz 1 和 UNIONS 2 各计一次，137 处在比对名录中尚无相容身份。59 处通过共同自动条件。59 处有可用的独立星表匹配天区对照，10 处未匹配对象的最强独立空间超额与 DR11 距离相容。60 处仍有竞争距离。当前达到预登记新系统标准的数量为零。

@@ -5,6 +5,7 @@
 - Completed 139 native position measurements, 82 control positions and 39 cached injection characterizations. All 139 have secure-foreground residual records. Saved per-source probabilities and joint physical states privately.
 - Calibration on 33 fields, held-out test on 32. Neither weak positive clears the registered cutoff. Three of four extreme calibration scores occur close to published systems. A public new-object count remains undetermined.
 - Generated the named recovery CSV, conditional selection measurements, literature comparison, qualified footprint and dual-scale weak-control PDF. Verified page size, ordering and embedded image bytes; inspected all eight rendered pages.
+- Final shared-CPU accounting totals 0.08582 estimated billed node-hours. Verified 1,980 private files and freed 8.367 GB of reproducible scratch grids after checksum validation. The 12.49 MB author ZIP has a per-file SHA-256 manifest.
 - Ran scripts.v20_decide, scripts.v20_evidence, scripts.v20_archive on shared CPUs and scripts.v20_package locally. See results/v14/fixed_catalog_20261212 for exact results, resource use and checksums. Next measurement is a host-matched field calibration on existing positions.
 
 ## 2026-12-12 · Validate the fixed-position inference on native catalogs
