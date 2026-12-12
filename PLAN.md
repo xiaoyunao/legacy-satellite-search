@@ -1,5 +1,9 @@
 # Plan
 
+## 2026-12-12 · DR11 population physics
+
+The current objective is one author handoff for the fixed 110 candidates. Replay, reference coverage, luminosity, gravity, compact experiment, seven figures and Table A1 passed source and rendering checks. Verify ZIP CRC, file hashes, input checksums, Slurm accounting and public/private separation before sealing. Preserve all prior release files. Further interpretation is conditional on classification, orbital assumptions and selection.
+
 ## 2026-12-12 · 当前交付已封存
 
 以 physical_results_20261212 的同一主表、图册及五组科学图为准。已完成逐解核对、代码验证、私有包校验和资源核算。无待跑场次或人工标签。下一步为作者利用图注与测量说明进行论文解释，保留未决和条件测量的限制。历史计划仅供追溯。

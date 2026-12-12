@@ -1,5 +1,12 @@
 # Work log
 
+## 2026-12-12 · Joint population and force calculations
+
+- Goal: test how much of the fixed sample can enter the galaxy census window and whether living stars can supply the present circular half-mass force. No catalog edits, new survey, review or injections.
+- Added scripts/v24_{replay,gravity,population,figures,appendix,release}.py. Ran shared CPU replay (63080339, 63080399), qualified polygon queries, local py_compile, gravity checks, population, figures, Tectonic, Poppler and release.check.
+- 46,272 rows reproduced in all nine archived values. Matched 110 selected centers and 52 confirmed galaxies in the common window. Enclosed-force support 78.92 equivalents. Zero-event correction uses eight independent populations per size.
+- Default AASTeX 6.3.1 resolves missing 12-pt cache. Attach the output page to the PDF writer before merging. Checked all seven figures, 110 IDs and five continuation sheets. Next seal one private ZIP and publish aggregates. Conditional stellar model only.
+
 ## 2026-12-12 · Seal physical results
 
 - Code d9ec0c2. Ran v23_archive verify/pack and ZIP CRC plus SHA256 validation of 868 packaged entries. Private author delivery physical_results_20261212 contains one CSV, 172-page atlas, inclusion view, five PDF/PNG groups and plotted arrays. A reduced ZIP carries the same table, notes and appendix.
