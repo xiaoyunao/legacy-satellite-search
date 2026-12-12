@@ -52,3 +52,16 @@ def residual(out, key, meta):
         count=local_counts(f,area,stars,extcat,center,dm,rh,locus(model[tt]),z['limits'],np.array([tuple(k) in allbad for k in ids]))
     return receipt,dict(counts=count,neff=float(prob.sum()**2/max(1e-30,prob@prob)),members=float(prob.sum()),after_top3=float(prob.sum()-np.sort(prob)[-3:].sum()))
 
+def checkpoint(task):
+    from scripts.v20_inputs import write_json
+    out,key=task; meta=read(out/'physical'/(key+'.json'));dest=out/'residual'/(key+'.json')
+    if dest.exists() and read(dest).get('source_grid')==meta['source_grid']:return
+    rec,q=residual(out,key,meta);rec.update(source_grid=meta['source_grid'],quality=q);write_json(dest,rec)
+
+if __name__=='__main__':
+    import sys
+    from concurrent.futures import ProcessPoolExecutor
+    out=Path(sys.argv[1]);(out/'residual').mkdir(exist_ok=True)
+    tasks=[(out,f.stem) for f in sorted((out/'physical').glob('DR11*.json'))]
+    with ProcessPoolExecutor(int(sys.argv[2])) as pool:list(pool.map(checkpoint,tasks))
+    print('residual measurements',len(tasks))

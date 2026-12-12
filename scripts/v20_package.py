@@ -5,6 +5,28 @@ import numpy as np
 from scripts.v20_selection import save,read
 from scripts.v20_figures import base,sky,views,selection
 
+def validation_figures(root, package, figures):
+    from matplotlib.font_manager import findfont
+    from scripts.v14_double_pdf import make_pdf,verify_pdf
+    from scripts.v20_figures import controls
+    evidence=json.loads((root/'evidence_summary.json').read_text())
+    controls(figures,evidence,json.loads((root/'control_diagnostics.json').read_text()))
+    source=root/'package/validation'
+    pages=[]
+    for name,key in [('DELVE 4','control-119'),('DELVE 5','control-24')]:
+        fit=evidence['controls'][key]
+        lo,mid,hi=fit['properties']['rh_pc']
+        pages.append(dict(label=name,parameter_line=f'Native circularized radius {mid:.1f} pc (68% interval {lo:.1f} to {hi:.1f} pc)',
+                          images=[dict(path=str(source/'atlas'/f'{name}-{scale}.png')) for scale in ['wide','core']]))
+        for path in (source/'figures').glob(name+'*'):
+            shutil.copy2(path,figures/path.name)
+    pdf=package/'known_weak_controls.pdf'
+    make_pdf(pdf,pages,Path(findfont('DejaVu Sans')),subject='Published weak systems used for calibration')
+    verify_pdf(pdf,pages)
+    for path in (source/'atlas').glob('*-values.npz'):
+        shutil.copy2(path,figures/path.name)
+
+
 def main(root,mask):
     d=json.loads((root/'selection.json').read_text());tab=Path('results/v14/fixed_catalog_20261212')
     package=root/'delivery';package.mkdir(exist_ok=True);f=package/'figures';f.mkdir(exist_ok=True)
@@ -50,7 +72,9 @@ def main(root,mask):
         for v in (root/'package/figures').iterdir():
             if v.is_file():shutil.copy2(v,f/v.name)
         views(f,rows,data,read(Path('references/census_comparison/lvdb_20261212.csv')))
+    if not d['frozen']:
+        views(f,[],{},read(Path('references/census_comparison/lvdb_20261212.csv')))
     sky(f,mask,rows);selection(f,rows,data,tab,d['frozen'])
+    if (root/'evidence_summary.json').exists():validation_figures(root,package,f)
     print('frozen',d['frozen'],'catalog rows',len(rows),'package',package)
 if __name__=='__main__':main(*map(Path,sys.argv[1:]))
-

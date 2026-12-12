@@ -44,7 +44,7 @@ def main(out):
     if cutoff is not None:
         directory=out/'residual';directory.mkdir(exist_ok=True)
         for key,val in values.items():
-            if val['score']<cutoff or not all(val['checks'].values()):continue
+            if work[key]['kind']!='object' and (val['score']<cutoff or not all(val['checks'].values())):continue
             meta=read(out/'physical'/(key+'.json'));path=directory/(key+'.json')
             if path.exists() and read(path).get('source_grid')==meta['source_grid']:
                 rec=read(path)
@@ -73,7 +73,7 @@ def main(out):
         elif not pass_rule(k):state='below_calibrated_evidence'
         elif identity[k]:state='unresolved_environment'
         else:state='eligible_new'
-        decisions[k]=dict(disposition=state,published_name=matches.get(k),**values.get(k,{}))
+        decisions[k]=dict(disposition=state,published_name=matches.get(k),literature_neighbours=identity.get(k,[]),**values.get(k,{}))
     selected=sorted((k for k,v in decisions.items() if v['disposition']=='eligible_new'),key=lambda k:read(out/'physical'/(k+'.json'))['adopt_ra_dec'])
     # Use the original native-source association rule on revised centers and members.
     props={k:read(out/'physical'/(k+'.json')) for k in selected}
@@ -108,4 +108,3 @@ def main(out):
     write_json(dest,dict(frozen=frozen,mapping=mapping,calibration=calibrated,association_edges=edges,decisions=decisions,counts=dict(Counter(v['disposition'] for v in decisions.values()))))
     print('calibration',calibrated['cutoff'],valrate,'positive',calibrated['known_controls'],'structured',calibrated['structured'],'frozen',frozen,'measured',calibrated['measured_objects'],flush=True)
 if __name__=='__main__':main(Path(sys.argv[1]))
-

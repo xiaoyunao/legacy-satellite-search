@@ -33,8 +33,15 @@ def astrometry(rng, sky, matched, p, data, idx, centre):
     gi={int(s['SOURCE_ID']):i for i,s in enumerate(sky)}
     obs=sky[[gi[r['SOURCE_ID']] for r in valid]]
     y,c=dataset(obs); fy,fc=dataset(field)
-    mus=np.vstack(([0,0],y[:,1:]))
-    mats=[np.eye(2)*16,*[v[1:,1:] for v in c]]
+    # Bound the number of importance centers in unusually rich fields. All
+    # reliable matches still enter the likelihood at every systemic motion.
+    anchors=np.arange(ng)
+    if ng>96:
+        relevance=np.array([p[:,idx[tuple(r['contributor'])]].mean() for r in valid])
+        ranked=np.argsort(-relevance,kind='stable')
+        anchors=np.r_[ranked[:48],ranked[48:][np.linspace(0,len(ranked)-49,48,dtype=int)]]
+    mus=np.vstack(([0,0],y[anchors,1:]))
+    mats=[np.eye(2)*16,*[v[1:,1:] for v in c[anchors]]]
     # Gaussian importance proposals for a common systemic motion. The same
     # quadrature nodes and parallax-offset prior apply to all posterior states.
     pm=np.vstack([mu+rng.normal(size=(48,2))@np.linalg.cholesky(v).T for mu,v in zip(mus,mats)])
@@ -45,7 +52,7 @@ def astrometry(rng, sky, matched, p, data, idx, centre):
     ix=np.array([idx[tuple(r['contributor'])] for r in valid])
     probs=p[:,ix].astype(float)
     dm=data['dm'];unique=np.unique(dm)
-    ratios={d:[] for d in unique}
+    at_zero=[]; linear=[]; curvature=[]
     assoc=[]; old_assoc=[]; local_density=len(sky)/(np.pi*(.2*3600)**2)
     for j,(target,cov,star,mat) in enumerate(zip(y,c,obs,valid)):
         sep=mat['separation_arcsec']
@@ -67,20 +74,37 @@ def astrometry(rng, sky, matched, p, data, idx, centre):
         cv=fc[pool]+cov+np.diag(h*h);v=fy[pool]-target
         logf=-.5*(3*np.log(2*np.pi)+np.linalg.slogdet(cv)[1]+np.einsum('ni,nij,nj->n',v,np.linalg.inv(cv),v))
         logf=np.logaddexp(np.log(.98)+logsumexp(logf)-np.log(len(pool)),np.log(.02)+lnorm(target,np.diag([4,100,100])))
-        for d in unique:
-            resid=np.column_stack((target[0]-(10**((10-d)/5)-.017)-zp,target[1:]-pm))
-            ratios[d].append(np.exp(np.clip(lnorm(resid,cov)-logf,-80,50)))
-    a=np.array(assoc);a0=np.array(old_assoc);sens=[]
+        # Factor the Gaussian log likelihood into a quadratic in the model
+        # parallax. Distance bins can then be integrated one at a time.
+        delta=np.column_stack((target[0]+.017-zp,target[1:]-pm))
+        inv=np.linalg.inv(cov)
+        at_zero.append(lnorm(delta,cov)-logf)
+        linear.append(delta@inv[:,0]);curvature.append(inv[0,0])
+    a=np.asarray(assoc);a0=np.asarray(old_assoc);sens=[]
+    const=np.asarray(at_zero);slope=np.asarray(linear);curve=np.asarray(curvature)[:,None]
+    del at_zero,linear
     for d in unique:
-        k=np.flatnonzero(dm==d); rr=np.array(ratios[d]); pp=probs[k,:,None]
-        z=1+pp*a[None,:,None]*(rr-1)
-        logpost=lw+np.log(np.maximum(z,1e-100)).sum(1)
-        ll[k]=logsumexp(logpost,axis=1);ww=np.exp(logpost-ll[k,None])
-        p[np.ix_(k,ix)]=np.sum(ww[:,None,:]*pp*((1-a[:,None])+a[:,None]*rr)/np.maximum(z,1e-100),axis=2)
-        final[k]=pm[[rng.choice(len(pm),p=u) for u in ww]]
-        z0=1+pp*a0[None,:,None]*(rr-1)
-        sens.extend((ll[k]-logsumexp(lw+np.log(np.maximum(z0,1e-100)).sum(1),axis=1)).tolist())
-    receipt=dict(available=True,n_quality=ng,local_field=len(field),gaia_ids=[str(int(r['SOURCE_ID'])) for r in valid],indices=ix.tolist(),
+        idxdm=np.flatnonzero(dm==d);parallax=10**((10-d)/5)
+        rr=np.exp(np.clip(const+parallax*slope-.5*parallax**2*curve,-80,50))
+        # Bound each temporary tensor, independently of the number of matched
+        # stars or latent states in a distance bin.
+        for start in range(0,len(idxdm),8):
+            k=idxdm[start:start+8]; width=max(1,600000//(len(k)*len(pm)))
+            logpost=np.broadcast_to(lw,(len(k),len(pm))).copy();alt=logpost.copy()
+            for j in range(0,ng,width):
+                sl=slice(j,j+width)
+                pp=probs[k,sl,None]
+                logpost+=np.log(np.maximum(1+pp*a[sl,None]*(rr[sl]-1),1e-100)).sum(1)
+                alt+=np.log(np.maximum(1+pp*a0[sl,None]*(rr[sl]-1),1e-100)).sum(1)
+            ll[k]=logsumexp(logpost,axis=1);ww=np.exp(logpost-ll[k,None])
+            sens.extend((ll[k]-logsumexp(alt,axis=1)).tolist())
+            final[k]=pm[[rng.choice(len(pm),p=u) for u in ww]]
+            for j in range(0,ng,width):
+                sl=slice(j,j+width);pp=probs[k,sl,None]
+                mix=(1-a[sl,None])+a[sl,None]*rr[sl]
+                updated=pp*mix/np.maximum((1-pp)+pp*mix,1e-100)
+                p[np.ix_(k,ix[sl])]=np.sum(ww[:,None,:]*updated,axis=2)
+    receipt=dict(available=True,n_quality=ng,proposal_centers=len(anchors),local_field=len(field),gaia_ids=[str(int(r['SOURCE_ID'])) for r in valid],indices=ix.tolist(),
                  association=a.tolist(),old_association=a0.tolist(),alternative_association_max_delta=float(np.max(np.abs(sens))))
     return ll,p,dict(pm=final),receipt
 
@@ -124,4 +148,3 @@ def apply(key, data, field, aliases, spec,rng):
     a,p,draws,info=astrometry(rng,sky,matches,p,data,idx,ctr)
     v,p,vr=velocity(spec,aliases,idx,p)
     return ll+a+v,p,draws,dict(n_colour=ncol,astrometry=info,velocity=vr)
-

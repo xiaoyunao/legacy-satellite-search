@@ -39,5 +39,8 @@ def main(out,workers,first=0,last=999):
     print('ready',len(tasks),flush=True)
     with ProcessPoolExecutor(workers) as pool:
         for item in pool.map(worker,tasks):print(*item,flush=True)
-if __name__=='__main__':main(Path(sys.argv[1]),int(sys.argv[2]),*map(int,sys.argv[3:]))
-
+if __name__=='__main__':
+    if sys.argv[2]=='--one':
+        key,result=worker((Path(sys.argv[1]),sys.argv[3],False))
+        print(key,result);sys.exit(result!='ok')
+    main(Path(sys.argv[1]),int(sys.argv[2]),*map(int,sys.argv[3:]))

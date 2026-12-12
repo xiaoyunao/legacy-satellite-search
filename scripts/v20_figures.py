@@ -84,3 +84,27 @@ def selection(root,rows,draws,stats,complete):
     a.legend(frameon=False);[ax.text(.48,.97,'abc'[i],ha='center',va='top',transform=ax.transAxes,fontsize=10) for i,ax in enumerate(axes)]
     export(fig,root,'luminosity_selection' if complete else 'measured_selection')
 
+def controls(root, evidence, control_rows):
+    """Show test performance and the scale calibration with named weak systems."""
+    fig,axes=plt.subplots(1,2,figsize=(7.1,3.25),layout='constrained')
+    a,b=axes
+    data=[];size=[]
+    for group,style,col in [('calibration','-','.28'),('validation','--','.58')]:
+        v=np.sort([r['score'] for r in control_rows if r['cohort']==group])
+        y=np.arange(1,len(v)+1)/len(v)
+        a.step(v,y,where='post',color=col,linestyle=style,label=f'{group.capitalize()} ({len(v)})')
+        data.extend(dict(cohort=group,score=x,empirical_fraction=h) for x,h in zip(v,y))
+    a.axvline(evidence['control_score'],color='k',ls=':',lw=1.1,label='Registered threshold')
+    for name,key,lit,mark,lev in [('DELVE 4','control-119',4.7716,'o',.14),('DELVE 5','control-24',4.7018,'s',.24)]:
+        v=evidence['controls'][key];x=v['score'];lo,med,hi=v['properties']['rh_pc']
+        a.plot(x,lev,mark,color=TEAL,ms=4);a.annotate(name,(x,lev),xytext=(3,-6),textcoords='offset points',fontsize=7)
+        j=len(size);b.errorbar(med,j,xerr=[[med-lo],[hi-med]],fmt=mark,ms=5,color=TEAL,lw=1.2,label='Native fit, 68%' if j==0 else None)
+        b.plot(lit,j,'x',color='k',ms=6,label='Published size' if j==0 else None)
+        size.append(dict(name=name,score=x,published_rh_pc=lit,rh_pc=med,lo=lo,hi=hi))
+    a.set(xscale='symlog',xlabel='Native log evidence ratio',ylabel='Fraction of selected control peaks',ylim=(-.02,1.04))
+    a.legend(fontsize=6.5,frameon=False,loc='lower right')
+    b.set(xlabel=r'Circularized $r_h$ (pc)',yticks=[0,1],yticklabels=['DELVE 4','DELVE 5'],ylim=(-.65,1.75))
+    b.legend(fontsize=7,frameon=False,loc='upper right')
+    for label,ax in zip('ab',axes):ax.text(.97,.04,label,transform=ax.transAxes,ha='right',fontsize=10,fontweight='bold')
+    save(root/'control_score_values.csv',data);save(root/'weak_control_values.csv',size)
+    export(fig,root,'weak_control_calibration')
