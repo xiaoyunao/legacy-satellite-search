@@ -46,6 +46,9 @@ def lnorm(delta, cv):
     )
 
 
+from ls_satsearch.counterparts import member_after_association
+
+
 def calibrate(obs, field, pmem, dms, seed, trials=48):
     rng = np.random.default_rng(seed)
     oy, oc = dataset(obs)
@@ -136,7 +139,7 @@ def calibrate(obs, field, pmem, dms, seed, trials=48):
 
 def run(out, cid, g, spec):
     p = out / "motion" / (cid + ".json")
-    if p.exists() and read(p).get("calibration_version") == 2:
+    if p.exists() and read(p).get("calibration_version") == 3:
         return
     f = out / "stars" / (cid + ".npz")
     if not f.exists():
@@ -189,7 +192,7 @@ def run(out, cid, g, spec):
     gi = {int(s["SOURCE_ID"]): j for j, s in enumerate(sky)}
     use = [r for r in matches if r["quality"] and tuple(r["contributor"]) not in bad]
     result = dict(
-        calibration_version=2,
+        calibration_version=3,
         nodes=list(dms),
         colour_log_factor=band_factor.tolist(),
         colour=band_info,
@@ -213,7 +216,9 @@ def run(out, cid, g, spec):
         result.update(
             used_ids=[r["contributor"] for r in use],
             astrometric_log_factor=val.tolist(),
-            posterior=post.tolist(),
+            posterior=member_after_association(probs[:, ix], assoc, post).tolist(),
+            association_weight=assoc.tolist(),
+            counterpart_member_posterior=post.tolist(),
             prior=ls.tolist(),
             mean_pm=mu.tolist(),
             pm_covariance=m_cov.tolist(),
@@ -250,7 +255,7 @@ def main(out):
         if (out / "fits" / (cid + ".json")).is_file()
         and (
             not (out / "motion" / (cid + ".json")).exists()
-            or read(out / "motion" / (cid + ".json")).get("calibration_version") != 2
+            or read(out / "motion" / (cid + ".json")).get("calibration_version") != 3
         )
     ]
     with ProcessPoolExecutor(4) as pool:

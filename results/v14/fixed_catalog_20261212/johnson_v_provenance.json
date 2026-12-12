@@ -1,0 +1,38 @@
+[
+  {
+    "field": "Draco III",
+    "n": 500,
+    "query": "SELECT TOP 500 source_id,c_star,g_sdss_mag,r_sdss_mag,v_jkc_mag,v_jkc_flag,g_sdss_flag,r_sdss_flag FROM gaiadr3.synthetic_photometry_gspc WHERE source_id BETWEEN 2268125362334466048 AND 2268688312287887359 AND g_sdss_mag BETWEEN 13 AND 17 AND r_sdss_mag BETWEEN 12 AND 17 AND v_jkc_mag BETWEEN 12 AND 17 AND abs(c_star)<0.03 ORDER BY source_id",
+    "sha256": "bb142384893ec83048e3e97fee2283afdb7911d5228dbc4c46bfcb00e98cba51"
+  },
+  {
+    "field": "Hercules",
+    "n": 500,
+    "query": "SELECT TOP 500 source_id,c_star,g_sdss_mag,r_sdss_mag,v_jkc_mag,v_jkc_flag,g_sdss_flag,r_sdss_flag FROM gaiadr3.synthetic_photometry_gspc WHERE source_id BETWEEN 4460252480957054976 AND 4460815430910476287 AND g_sdss_mag BETWEEN 13 AND 17 AND r_sdss_mag BETWEEN 12 AND 17 AND v_jkc_mag BETWEEN 12 AND 17 AND abs(c_star)<0.03 ORDER BY source_id",
+    "sha256": "c0f056285ecf2e5c6f3e545df1d3c5d6041868bbe36fabbe26830c55cb12826a"
+  },
+  {
+    "field": "Sculptor",
+    "n": 500,
+    "query": "SELECT TOP 500 source_id,c_star,g_sdss_mag,r_sdss_mag,v_jkc_mag,v_jkc_flag,g_sdss_flag,r_sdss_flag FROM gaiadr3.synthetic_photometry_gspc WHERE source_id BETWEEN 5027143084052316160 AND 5027706034005737471 AND g_sdss_mag BETWEEN 13 AND 17 AND r_sdss_mag BETWEEN 12 AND 17 AND v_jkc_mag BETWEEN 12 AND 17 AND abs(c_star)<0.03 ORDER BY source_id",
+    "sha256": "94f67f97c10bf4e018f1250492de1beea720ae412a6e2adf5d177574042f1c2b"
+  },
+  {
+    "field": "Segue 1",
+    "n": 500,
+    "query": "SELECT TOP 500 source_id,c_star,g_sdss_mag,r_sdss_mag,v_jkc_mag,v_jkc_flag,g_sdss_flag,r_sdss_flag FROM gaiadr3.synthetic_photometry_gspc WHERE source_id BETWEEN 621496748577128448 AND 622059698530549759 AND g_sdss_mag BETWEEN 13 AND 17 AND r_sdss_mag BETWEEN 12 AND 17 AND v_jkc_mag BETWEEN 12 AND 17 AND abs(c_star)<0.03 ORDER BY source_id",
+    "sha256": "b2beb045f1afd6dc9e8ea1c88b47b1355aa40442f3a7d1732d127ad9341ceb5e"
+  },
+  {
+    "field": "NGC 2419",
+    "n": 500,
+    "query": "SELECT TOP 500 source_id,c_star,g_sdss_mag,r_sdss_mag,v_jkc_mag,v_jkc_flag,g_sdss_flag,r_sdss_flag FROM gaiadr3.synthetic_photometry_gspc WHERE source_id BETWEEN 899031075613835264 AND 899594025567256575 AND g_sdss_mag BETWEEN 13 AND 17 AND r_sdss_mag BETWEEN 12 AND 17 AND v_jkc_mag BETWEEN 12 AND 17 AND abs(c_star)<0.03 ORDER BY source_id",
+    "sha256": "36162278ac5c6b66d64f02cd30d546badf18c017ac21e1f9615dfc88d3228deb"
+  },
+  {
+    "field": "Palomar 5",
+    "n": 500,
+    "query": "SELECT TOP 500 source_id,c_star,g_sdss_mag,r_sdss_mag,v_jkc_mag,v_jkc_flag,g_sdss_flag,r_sdss_flag FROM gaiadr3.synthetic_photometry_gspc WHERE source_id BETWEEN 4418594184403877888 AND 4419157134357299199 AND g_sdss_mag BETWEEN 13 AND 17 AND r_sdss_mag BETWEEN 12 AND 17 AND v_jkc_mag BETWEEN 12 AND 17 AND abs(c_star)<0.03 ORDER BY source_id",
+    "sha256": "9c84383f06600aa16b29cb73b669b664273b4712dc270a7745dccaf5a768cb87"
+  }
+]

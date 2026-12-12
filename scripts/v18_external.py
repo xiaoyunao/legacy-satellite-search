@@ -131,7 +131,7 @@ def rec(t):
     }
 
 
-def gaia_check(row, members):
+def gaia_check(row, members, *, matches_only=False):
     ra, dec = [float(row[k]) for k in ("ra_deg", "dec_deg")]
     stars, tiles = cone(ra, dec, 0.20)
     center = SkyCoord(ra, dec, unit="deg")
@@ -198,6 +198,8 @@ def gaia_check(row, members):
             and g["RV_NB_TRANSITS"] >= 5
         ):
             gaia_rv.append(matches[-1])
+    if matches_only:
+        return result, matches
     arr = stars[observed]
     arr = arr[quality(arr)]
     result.update(

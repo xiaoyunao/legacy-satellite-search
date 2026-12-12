@@ -107,7 +107,7 @@ def analyze(out, cid, g, rows, bind, criteria, page, spec):
     prior = st["membership_by_dm"].astype(float)
     sid = {tuple(k): i for i, k in enumerate(st["source_id"])}
     raw = np.array([[b["log_evidence"] for b in m["by_distance"]] for m in bg])
-    w0 = np.exp(raw - logsumexp(raw, axis=1)[:, None]).mean(axis=0)
+    w0 = np.exp(logsumexp(raw, axis=0) - logsumexp(raw))
     motion = maybe(out / "motion" / (cid + ".json"))
     factors = sum(
         (
@@ -130,7 +130,14 @@ def analyze(out, cid, g, rows, bind, criteria, page, spec):
         for k in motion["excluded_ids"]:
             prob[:, sid[tuple(k)]] = 0
         for j, k in enumerate(motion.get("used_ids", [])):
-            prob[:, sid[tuple(k)]] = np.asarray(motion["posterior"])[:, j]
+            i = sid[tuple(k)]
+            post = np.asarray(motion["posterior"])[:, j]
+            if motion.get("calibration_version", 2) < 3:
+                from ls_satsearch.counterparts import member_after_association
+                pa = np.asarray(motion["prior"])[:, j]
+                association = np.divide(pa, prob[:, i], out=np.zeros_like(pa), where=prob[:, i] > 0)
+                post = member_after_association(prob[:, i], np.clip(association, 0, 1), post)
+            prob[:, i] = post
     matches = [t for t in spec if any(s["alias"] in g["aliases"] for s in t["matches"])]
     rvfactor, rvtests = velocity_update(matches, prob, dm, sid)
     factors += rvfactor

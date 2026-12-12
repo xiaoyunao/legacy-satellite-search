@@ -95,20 +95,20 @@ def plan(root):
     return pages,index
 
 
-def make_pdf(path,pages,font):
+def make_pdf(path,pages,font,*,subject='Legacy Surveys DR11 anonymous review'):
     width,height=SIZE if any(len(p['images'])==2 for p in pages) else (SIZE[0],755)
     pdfmetrics.registerFont(TTFont('ReviewSans',str(font)))
     doc=canvas.Canvas(str(path),pagesize=(width,height),pageCompression=1)
     doc.setAuthor('')
     doc.setTitle(path.stem.replace('_',' '))
-    doc.setSubject('Legacy Surveys DR11 anonymous review')
+    doc.setSubject(subject)
     for i,p in enumerate(pages,1):
         doc.bookmarkPage(p['label'])
         doc.addOutlineEntry(p['label'],p['label'])
         doc.setFont('ReviewSans',24)
         doc.drawString(27,height-38,p['label'])
         doc.setFont('ReviewSans',13)
-        title=f"Anonymous ID {p['alias']}   |   μ = {p['dm']:.2f} mag   |   rₕ = {p['rh']:.2f}′   |   Fixed C TS = {p['ts']:.2f}"
+        title=p['parameter_line'] if 'parameter_line' in p else f"Anonymous ID {p['alias']}   |   μ = {p['dm']:.2f} mag   |   rₕ = {p['rh']:.2f}′   |   Fixed C TS = {p['ts']:.2f}"
         doc.drawString(29,height-60,title)
         if p.get('note'):
             doc.setFont('ReviewSans',11)
@@ -155,7 +155,7 @@ def verify_pdf(path,pages):
                 if original.size!=embedded.size or sha256(original.tobytes()).digest()!=sha256(embedded.tobytes()).digest():
                     raise ValueError(f'Embedded image bytes differ on page {i}')
         output=page.extract_text()
-        title=f"Anonymous ID {expected['alias']}   |   μ = {expected['dm']:.2f} mag   |   rₕ = {expected['rh']:.2f}′   |   Fixed C TS = {expected['ts']:.2f}"
+        title=expected['parameter_line'] if 'parameter_line' in expected else f"Anonymous ID {expected['alias']}   |   μ = {expected['dm']:.2f} mag   |   rₕ = {expected['rh']:.2f}′   |   Fixed C TS = {expected['ts']:.2f}"
         text=[line.strip() for line in output.splitlines() if line.strip()]
         lines=[expected['label'],title]
         if expected.get('note'):

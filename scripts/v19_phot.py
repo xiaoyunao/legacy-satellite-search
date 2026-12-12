@@ -70,14 +70,18 @@ def sdlocal(fs, ra, dec):
             continue
         a = fitsio.read(
             str(p),
-            columns="RA DEC RESOLVE_STATUS TYPE PSFFLUX PSFFLUX_IVAR EXTINCTION".split(),
+            columns="RA DEC RESOLVE_STATUS OBJC_TYPE FLAGS FLAGS2 PSFFLUX PSFFLUX_IVAR EXTINCTION".split(),
         )
         ok = (
-            (a["TYPE"] == 6)
+            (a["OBJC_TYPE"] == 6)
             & ((a["RESOLVE_STATUS"] & 256) > 0)
             & (a["PSFFLUX"][:, 1:3] > 0).all(1)
             & (a["PSFFLUX_IVAR"][:, 1:3] > 0).all(1)
         )
+        from ls_satsearch.counterparts import sdss_stellar_clean
+        with np.errstate(invalid="ignore", divide="ignore"):
+            error = 1.085736 / (a["PSFFLUX"][:, 1:3] * np.sqrt(a["PSFFLUX_IVAR"][:, 1:3]))
+        ok &= sdss_stellar_clean(a["FLAGS"][:, 1:3], a["FLAGS2"][:, 1:3], error).all(1)
         a = a[ok]
         mag = 22.5 - 2.5 * np.log10(a["PSFFLUX"][:, 1:3]) - a["EXTINCTION"][:, 1:3]
         err = 1.08574 / (a["PSFFLUX"][:, 1:3] * np.sqrt(a["PSFFLUX_IVAR"][:, 1:3]))

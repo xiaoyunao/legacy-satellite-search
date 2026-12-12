@@ -84,7 +84,8 @@ def display_members(indices, prob, limit):
 
 def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
          peak, fit, members, prob, width=1.5, sigma=1.62, *,
-         selection=None, formats=('png','pdf','svg'), dpi=210, review_display=False):
+         selection=None, formats=('png','pdf','svg'), dpi=210, review_display=False, membership_label='C membership',
+         fit_label=None, figure_size=(13.7,9), plotted_data=None):
     x,y,dm,rh = (peak[k] for k in ('x','y','dm','rh_arcmin'))
     half,step = width*30,.25
     pad = np.ceil((half+max(6*rh,4*sigma))/step)*step
@@ -103,7 +104,7 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
     maps.append(local_z(star_image,geom,rh,step))
     i = np.flatnonzero(abs((edges[1:]+edges[:-1])/2)<half)
     where = np.ix_(i,i)
-    fig,ax = plt.subplots(2,3,figsize=(13.7,9),layout='constrained')
+    fig,ax = plt.subplots(2,3,figsize=figure_size,layout='constrained')
     blue = '#26658f'
     map_shown=map_total=0
     for j,(a,arr,title) in enumerate(zip(ax[0],maps,
@@ -159,7 +160,7 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
                 profile=bg+amplitude/(np.pi*rh**2)/(1+(r/rh)**2)**2
                 ax[1,0].plot(r,profile,color=blue,lw=1.4,label='Plummer + background')
     ax[1,0].set(xlabel='Radius (arcmin)',ylabel='Stars arcmin⁻²',title='Radial profile')
-    ax[1,0].legend(frameon=False,fontsize=8)
+    ax[1,0].legend(frameon=False,fontsize=8 if figure_size[0]>=10 else 5, handlelength=1.5 if figure_size[0]<10 else 2)
 
     c = sample[:,2]-sample[:,3]
     g = sample[:,2]
@@ -184,7 +185,7 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
         m=members[use]
         picture=ax[1,1].scatter(c[m],g[m],c=prob[use],s=13 if cmd_total>cmd_shown else 23,cmap='viridis',vmin=0,vmax=1,
                                 zorder=4,linewidths=.25,edgecolors='k')
-        fig.colorbar(picture,ax=ax[1,1],shrink=.76,label='C membership')
+        fig.colorbar(picture,ax=ax[1,1],shrink=.76,label=membership_label)
     hz = conditional_z(h1,h2,np.full_like(h1,a_on),np.full_like(h2,a_off)) if a_on and a_off else np.full_like(h1,np.nan)
     picture=ax[1,2].imshow(hz,origin='lower',extent=extent,aspect='auto',vmin=-3,vmax=3,
                           cmap='RdBu_r',rasterized=True)
@@ -196,9 +197,18 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
         a.scatter(mg-mr,mg+dm,s=1.5,color='#00737d',linewidths=0,alpha=.7)
         a.set(xlabel='(g − r)₀ (mag)',ylabel='g₀ (mag)',xlim=extent[:2],ylim=extent[2:][::-1])
     fig.suptitle(f"{target}   |   μ {dm:.2f}   ·   rₕ {rh:.2f}′   |   {width:g}°   ·   Gaussian σ {sigma:g}′",
-                 fontsize=16,fontweight='medium')
+                 fontsize=16 if figure_size[0]>=10 else 9,fontweight='medium')
     fit_text = f"Fixed C TS {fit['ts']:.2f}" if fit else 'Fixed C unavailable'
+    if fit_label is not None:
+        fit_text=fit_label
     fig.supxlabel(f"LS DR11 {cfg['region']}   ·   g₀ ≤ {cfg['g_max']}   ·   r₀ ≤ {cfg['r_max']}   ·   {fit_text}")
+    if plotted_data is not None:
+        np.savez_compressed(plotted_data,xy_stars=delta[star],xy_extended=gxy,xy_members=delta[members],
+                            p_mem=prob,sky_edges_arcmin=edges,display_pixels=i,stars_density=maps[0][where],
+                            extended_density=maps[1][where],nominal_z=maps[2][where],radial_edges_arcmin=rr,
+                            radial_count=n,radial_area=av,core_hess=h1,comparison_hess=h2,hess_excess=hz,
+                            colour_edges=c_edges,g0_edges=g_edges,gr=sample[members,2:4],
+                            comparison_area=a_off,core_area=a_on)
     for suffix in formats:
         output = stem.with_name(stem.name+'.'+suffix)
         fig.savefig(output,dpi=dpi)

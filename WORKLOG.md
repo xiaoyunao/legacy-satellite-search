@@ -1,5 +1,13 @@
 # Work log
 
+## 2026-12-12 · Validate the fixed-position inference on native catalogs
+
+- Reconstructed all 221 native field windows for the fixed positions and controls. Bound member probabilities to native source IDs and retained full joint latent states, the native marginal, secure spectral exclusions and per-arm ancillary evidence.
+- Tested two weak known controls on a halved and, where needed, quartered distance grid. Both have positive native evidence. Their fitted half-light radii exceed the literature values, particularly for DELVE 5. Keep the structural calibration limitation explicit.
+- Compared synthetic SDSS-like g/r and Johnson V for 3,000 Gaia XP standards in six cells. Archived the queries, file hashes, and color-binned residuals. The check covers the bright calibrators.
+- Rendered the approved wide and core six-panel diagnostics on both controls. Verified native source IDs and mask provenance. Replayed saved injected catalogs after converting archived string coordinates to degrees.
+- Commands: shared Slurm runs of v20_joint_run, v20_image_replay and v20_atlas. Local Python syntax validation and 68 unittest cases. Next: close all per-position checkpoints, evaluate the registered rule against the withheld controls and package its measured outcome.
+
 ## 2026-12-12 · Reconcile published systems and the native compact experiment
 
 - Read the revised fixed-catalog prompt and froze the native evidence/holdout rule before the pilot. Reused the discovery release and original assessments.
