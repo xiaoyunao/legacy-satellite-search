@@ -16,11 +16,11 @@ def table(p,x):
         w=csv.DictWriter(f,fieldnames=x[0],lineterminator='\n')
         w.writeheader();w.writerows(x)
 
-def accounting(p):
+def accounting(p, prefix='ls22-'):
     tasks=list(csv.reader(p.open(),delimiter='|'))
     jobs=[]
     for job,name,elapsed,tres,state,cpu,ram,limit,allocated,qos in tasks:
-        if not (job.isnumeric() and name.startswith('ls22-')):continue
+        if not (job.isnumeric() and name.startswith(prefix)):continue
         billing=int(dict(k.split('=') for k in tres.split(',') if '=' in k).get('billing',0))
         rss=[int(r[6][:-1]) for r in tasks if r[0].startswith(job+'.') and r[6].endswith('K')]
         assert state not in ['PENDING','RUNNING'] and (billing or elapsed=='0')

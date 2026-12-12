@@ -1,5 +1,13 @@
 # Work log
 
+## 2026-12-12 · Fixed-position measurements and compact response
+
+- Tested whether the sequence survives removing foreground stars and whether the off-core field absorbs each local peak. Reused 1823858 and the checked private archive. No new searches, labels or injection runs.
+- Updated v20_native (saved background), v22 catalog/author/plates/atlas/radial and scripts/v23_*. Four shared NERSC allocations recovered 136 sets of pre-exclusion weights, checked WCS orientation, re-rendered one object and matched CMD stages in 144 placements. Ran v23_modes, trials, catalog, atlas, physics, figures and archive verify locally.
+- Found two changes from considering secondary modes. Counts are 110 supported, 24 unresolved, 2 environmental. Reproduced 31 near/far and 23 size ambiguities. Paired PSF ratio 0.421, CMD ratio 0.458.
+- py_compile and unittest discover -s tests -q passed (75). v14_production redirected to temporary storage reproduced the record/manifest hashes. Historical funnel and eligibility summaries predate final input refresh, left untouched. All 310 hypotheses, 9,768 contributor rows and 172 atlas pages verified.
+- Remaining work at this checkpoint is author notes, private packaging, checksums and release pointers. No author relabeling.
+
 ## 2026-12-12 · Audit the 136 fixed positions against the released decisions
 
 - Verified ac44a57 against origin/main, the private archive SHA256 and the reconciliation map. Ran scripts.v22_audit via shared CPU. Replayed every decision from field values and saved the branch intersections in private prior.json. The 55 fallback rows split into 27 sparse comparisons, 9 low contrast, 11 native evidence, 7 morphology and 1 coverage. Of these, 32 have <4 controls and 13 have none. The two legacy on-counts differ for 111/136.

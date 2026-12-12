@@ -41,13 +41,13 @@ def log_likelihood_grid(q,integral,richness,prior):
         result.append(h@table-s*richness+prior)
     return np.array(result)
 
-def fit(out,key,step=.125,bright=0.,draws=768,*,extended=False):
+def fit(out,key,step=.125,bright=0.,draws=768,*,extended=False,cached_field=None):
     suffix=f'{step:g}-{bright:g}'
     if extended:suffix='extended-'+suffix
     target=out/'inference'/suffix
-    target.mkdir(parents=True,exist_ok=True)
+    if cached_field is None:target.mkdir(parents=True,exist_ok=True)
     dest=target/(key+'.json')
-    if dest.exists() and read(dest).get('version')==2:return 'cached'
+    if cached_field is None and dest.exists() and read(dest).get('version')==2:return 'cached'
     with np.load(out/'fields'/(key+'.npz')) as fp:
         cfg=json.loads(str(fp['config'])); field=Field(**json.loads(str(fp['field'])))
         area=np.unpackbits(fp['area'])[:np.prod(fp['shape'])].reshape(fp['shape']).astype(bool)
@@ -99,9 +99,13 @@ def fit(out,key,step=.125,bright=0.,draws=768,*,extended=False):
     def loss(b):
         t=bg_basis@b
         return len(fieldpos)*(logsumexp(t)-np.log(len(t)))-data_basis.sum(0)@b+.5*(b@b)
-    coef=minimize(loss,np.zeros(3),method='L-BFGS-B',bounds=[(-2,2),(-2,2),(0,3)]).x
+    coef=np.asarray(cached_field["field_coefficients"]) if cached_field is not None else minimize(loss,np.zeros(3),method='L-BFGS-B',bounds=[(-2,2),(-2,2),(0,3)]).x
     norm=logsumexp(bg_basis@coef)-np.log(len(bg_basis))
     backgrounds=np.stack([np.full(len(pos),flat),flat*np.exp((basis(pos)-basis_mean)@coef-norm)])
+    if cached_field is not None:
+        # Reconstruct only the cached field intensity. No parameter search or new evidence integration.
+        assert len(cat)==cached_field['on'] and off.sum()==cached_field['off']
+        return ids[on], backgrounds
     radii=np.geomspace(max(.12,min(.28,seed*.25)),min(R, max(3,3.8*seed)),12 if step>=.125 else 15)
     centres=layout(min(1.3,max(.22,.55*seed)))
     if extended:

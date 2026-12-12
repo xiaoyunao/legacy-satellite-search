@@ -1,0 +1,17 @@
+{
+  "positions": 136,
+  "n_paper": 110,
+  "modes": 310,
+  "contributors": 9768,
+  "segments": 2594,
+  "max_locus_step": 0.014998401647901517,
+  "wcs_offsets": 136,
+  "prior_labels": 195,
+  "final_keep": 48,
+  "literature_associations": 3,
+  "comparisons": 5,
+  "paper_pdf": 5,
+  "atlas_pages": 172,
+  "baseline": "dr11-a-discovery-v1",
+  "tag_area": 26886.64757928536
+}

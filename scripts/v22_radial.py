@@ -10,7 +10,7 @@ from scripts.v20_selection import read,save
 
 from ls_satsearch.matched import joint_coverage
 from ls_satsearch.data import sample_pixels
-def run(root):
+def run(root, *, with_cmd=False):
     rows=read(Path('results/v14/repeat_full/statistics/all_trial_diagnostics.csv'))
     cfg=yaml.safe_load(Path('configs/v13/matched/south/search.yaml').read_text())
     plan=yaml.safe_load(Path('configs/v13/matched/south/matched.yaml').read_text())
@@ -40,6 +40,16 @@ def run(root):
             found=match_to(pos,sky[novel],.8,loc)
             link=np.where(found>=0,np.flatnonzero(novel)[np.maximum(found,0)],-1) if novel.any() else found
             psf,keep=photometry(s,link,f,area,cfg)
+            if with_cmd:
+                from scripts.v13_image_trials import template_paths
+                from ls_satsearch.search import CMD, load_isochrone
+                from ls_satsearch.data import select
+                locus=load_isochrone(template_paths(DATA,cfg)[0])[2]
+                chosen,_,_,_,index=select(s,f,area,cfg)
+                sequence=np.zeros(len(s),bool)
+                sequence[index]=CMD.top_hat(chosen[:,2:4],chosen[:,4:6],20.,locus)
+                in_cmd=(link>=0)&sequence[np.maximum(link,0)]
+                assert int(row['N_cmd_at_truth_dm'])==int((obs&in_cmd).sum()),(name,row['trial'],row['N_cmd_at_truth_dm'],int((obs&in_cmd).sum()))
             xy=np.stack(f.xy(*pos.T),axis=-1)-f.xy(float(row['truth_ra_deg']),float(row['truth_dec_deg']))
             rad=np.linalg.norm(xy,axis=1)/float(row['theta_h_arcmin'])
             assert [int(row[key]) for key in ('N_exposed','N_psf','N_used')]==[obs.sum(),(obs&psf).sum(),(obs&keep).sum()]
@@ -48,11 +58,16 @@ def run(root):
                     a=(rad>=lo)&(rad<hi)&g
                     records.append(dict(site=name,trial=row['trial'],population=row['latent_population_id'],radius=row['rh_pc'],brightness=row['expected_MV_proxy'],
                         recovered=row['spatial'],g=mag,r_over_rh_lo=lo,rendered=a.sum(),exposed=(a&obs).sum(),assigned=(a&obs&(link>=0)).sum(),psf=(a&obs&psf).sum(),selected=(a&obs&keep).sum()))
+                    if with_cmd:
+                        records[-1].update(cmd=int((a&obs&in_cmd).sum()),g_min=truth['g0'].min(),g_max=truth['g0'].max())
         print(name,len(records),flush=True)
     assert len(records)==144*8
     save(root/'radial.csv',records)
 if __name__=='__main__':
     from scripts.v22_response import responses
     root=Path(sys.argv[1])
+    if '--cmd' in sys.argv:
+        run(root,with_cmd=True)
+        sys.exit(0)
     if not (root/'radial.csv').exists():run(root)
     responses(root,root/'delivery/figures')

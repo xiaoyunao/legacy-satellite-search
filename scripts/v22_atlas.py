@@ -6,16 +6,19 @@ from ls_satsearch.paper_diagnostic import draw
 from scripts.v22_evidence import field_data,read,maskdata,sequence,save
 from scripts.v22_support import run
 
-def render(job):
-    root,k,name=job;folder=root/'atlas'
+def render(job, *, mode=0, folder=None):
+    root,k,name=job
+    if folder is None:
+        if mode:raise ValueError("Alternative basins require a separate destination")
+        folder=root/"atlas"
     if (folder/(name+'.json')).exists():return
     h=field_data(job)
     result=read(root/'evidence'/(name+'.json'))
-    st=result['state']['native'][0];c=st['center'];cfg=h['cfg'];lim=st['limits'];f=h['f']
+    st=result['state']['native'][mode];c=st['center'];cfg=h['cfg'];lim=st['limits'];f=h['f']
     with np.load(root.parent/'candidate_completion_20261212/loci'/(k+'.npz')) as z:
         locus=z['locus'+str(st['template'])]
     with np.load(root/'evidence'/(name+'.npz')) as z:
-        ix=z['membership_index'];prob=z['p0'];core=z['core0']
+        ix=z['membership_index'];prob=z[f'p{mode}'];core=z[f'core{mode}']
         assert np.array_equal(h['ids'][ix],z['ids'])
     bad=set(tuple(v[0]) for v in result['excluded'])
     s=h['stars'];e=h['ext'];clean=np.array([tuple(i) not in bad for i in h['ids']])

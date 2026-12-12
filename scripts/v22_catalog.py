@@ -3,11 +3,6 @@ from collections import Counter
 import json,sys,shutil
 from pathlib import Path
 import numpy as np
-from scripts.v22_audit import keys,save
-from scripts.v22_support import read
-from scripts.v20_selection import read as table,save as csv
-from scripts.v22_stress import one as stress
-
 YES='photometric system supported'
 NO='environment/image explanation supported'
 MAY='unresolved with current DR11 evidence'
@@ -44,6 +39,7 @@ def decide(name,s,t,m,r):
     return YES,'Native CMD and resolved central excess persist against local backgrounds and image cuts.'
 
 def pair(root):
+    from scripts.v22_support import read
     a,b=[read(root/f'DR11-{n}-pair.json') for n in ('021','022')]
     maps=[{tuple(k):p for k,p in zip(d['id'],d['p'])} for d in (a,b)]
     shared=set(maps[0])&set(maps[1])
@@ -56,6 +52,10 @@ def pair(root):
         both_p_ge_01=sum(min(v[k] for v in maps)>=.1 for k in shared))
 
 def catalog(root):
+    from scripts.v22_audit import keys,save
+    from scripts.v22_support import read
+    from scripts.v20_selection import read as table,save as csv
+    from scripts.v22_stress import one as stress
     out=root/'delivery';dest=out/'support';dest.mkdir(exist_ok=True,parents=True)
     prev=root.parent/'candidate_completion_20261212/delivery'
     prior=read(root/'prior.json');old={r['name']:r for r in table(prev/'DR11_candidates.csv')}

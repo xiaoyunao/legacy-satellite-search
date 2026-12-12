@@ -3,10 +3,6 @@ from pathlib import Path
 import sys,json
 import numpy as np
 from PIL import Image
-from scripts.v22_support import run,read
-from scripts.v20_selection import save
-from scripts.v22_audit import save as dump
-
 def plate(cube):
     # North up, east left. Render images and models with identical transfer.
     data,model,iv=cube
@@ -14,10 +10,19 @@ def plate(cube):
     noise=np.sqrt(np.maximum(iv,0))
     def encode(a):
         return np.where(ok,128-124*np.clip(np.arcsinh(a/2)/np.arcsinh(15),-1,1),0)
-    return np.concatenate([encode(data*noise),encode(model*noise),encode((data-model)*noise),
-                           np.where(ok,8+240*np.sqrt(iv/max(1.e-8,float(iv.max()))),0)],-1).astype('u1')[...,::-1,:].copy()
+    return orient(np.concatenate([encode(data*noise),encode(model*noise),encode((data-model)*noise),
+                           np.where(ok,8+240*np.sqrt(iv/max(1.e-8,float(iv.max()))),0)],-1).astype('u1'))
+
+
+def orient(raw):
+    # Transform each east-increasing tile independently, preserving panel order.
+    assert raw.shape[-1] == 4 * raw.shape[-2]
+    return np.concatenate([tile[...,::-1,::-1] for tile in np.split(raw,4,axis=-1)],axis=-1)
 
 def make(job):
+    from scripts.v20_selection import save
+    from scripts.v22_audit import save as dump
+    from scripts.v22_support import read
     root,k,name=job;dest=root/'delivery/evidence'/name;dest.mkdir(exist_ok=True,parents=True)
     if (dest/'qa.json').exists():return
     d=read(root/'evidence'/(name+'.json'))
@@ -60,4 +65,6 @@ def make(job):
     dump(dest/'qa.json',dict(n=len(rows),context_center=im_locus,half_arcmin=half,final_offset=center-im_locus,
         measured=len(core),missed=[m['unchecked'] for m in d['measurements']]))
     print(name,len(rows),flush=True)
-if __name__=='__main__':run(make,'plates')
+if __name__=='__main__':
+    from scripts.v22_support import run
+    run(make,'plates')

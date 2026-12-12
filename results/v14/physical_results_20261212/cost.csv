@@ -1,0 +1,5 @@
+job_id,name,state,elapsed_seconds,qos,total_cpu,billing,allocated_cpus,peak_step_KiB,node_hours
+63075362,ls23-radial,COMPLETED,88,shared_interactive,00:10.713,4,4,171572,0.000381944
+63075418,ls23-pilot,COMPLETED,111,shared_interactive,00:21.522,6,6,769628,0.000722656
+63075494,ls23-cache,COMPLETED,230,shared_interactive,01:11.335,6,6,2202088,0.001497396
+63075590,ls23-panels,COMPLETED,104,shared_interactive,00:11.449,4,4,417512,0.000451389

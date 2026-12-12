@@ -1,0 +1,26 @@
+{
+  "dispositions": {
+    "unresolved with current DR11 evidence": 24,
+    "photometric system supported": 110,
+    "environment/image explanation supported": 2
+  },
+  "precision_exclusions": {
+    "alternate distances": 74,
+    "radius shift": 11,
+    "broad light": 14,
+    "compact response": 42,
+    "broad size": 8,
+    "broad distance": 6,
+    "partial profile": 1
+  },
+  "precision": 22,
+  "compact": 42,
+  "near_far": 31,
+  "spans15": 23,
+  "flux_half": 13,
+  "mass_ge1": 1,
+  "primary_gaia": 30,
+  "any_gaia": 37,
+  "min_after": 0.26909130106476375,
+  "min_stress": 0.26909130106476375
+}
