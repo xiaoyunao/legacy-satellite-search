@@ -1,5 +1,14 @@
 # Work log
 
+## 2026-12-12 · Audit the 136 fixed positions against the released decisions
+
+- Verified ac44a57 against origin/main, the private archive SHA256 and the reconciliation map. Ran scripts.v22_audit via shared CPU. Replayed every decision from field values and saved the branch intersections in private prior.json. The 55 fallback rows split into 27 sparse comparisons, 9 low contrast, 11 native evidence, 7 morphology and 1 coverage. Of these, 32 have <4 controls and 13 have none. The two legacy on-counts differ for 111/136.
+- Traced the C deletion test to ranking by decreasing fitted membership in review.py. Aperture depth had been conditioned on the presence of three stars. The two native/joint basins could also differ. Added v22 support, controls, states, host, image and geometry measurements. Kept the historical fitter's default grid intact.
+- Pilot against coadd masks and depth maps. Fixed the special census code 0, checked cropped edge rows, corrected the provisional stress-field names against sky coordinates (47 Fornax, 48 Sculptor). Changed retired cache reads to primary Tractor bricks after sweep I/O stalled. Fixed the two-array luminosity return and reused the trial mask after the field cache was retired.
+- Ran v22_production, bind, assemble, stress, radial, catalog, paper, pdf and seal in shared Slurm jobs. Matched IDs and masked areas, extended 38 grids, checked 310 hypotheses and 9,768 contributor records. No unassigned excluded pixels or coverage mismatches. 109 photometric recommendations, 24 unresolved, 3 explained. Physical subset 22. Search and labels unchanged.
+- Ran v22_author locally, verified all 1,031 SHA256 entries, exact CSV subset, 136 bookmarks and 272 image round trips plus 36 appendix pages. Verified CFS manifest for 3,247 files. Cost including failures 0.09827 node h. Moved one historical panel origin into private comparison_origin.json for the public code. Verified the round trip to the executed values. Updated public results, README, project status and plan.
+- py_compile and unittest discover for test_v22_closeout.py and test_v14_tan_diagnostic.py passed. No further review or compute queue. Authors decide inclusion. Shared backgrounds, ambiguous distances and unresolved central blends limit population inference.
+
 ## 2026-12-12 · Reconcile all reviewed positions and deliver the native photometric catalog
 
 - Rechecked native member IDs at revised centers. Froze 136 RA-ordered unpublished positions after accounting for three published systems. The failed global score no longer controls catalog or figure export.

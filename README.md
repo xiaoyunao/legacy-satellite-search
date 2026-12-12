@@ -2,7 +2,7 @@
 
 ## Current scientific release
 
-The frozen discovery footprint and manual review are complete. The private science catalog and matching 136-page atlas cover 136 reviewed, previously unpublished concentrations. Native photometry and site-specific field tests support 79 as paper candidates. [Current results and aggregate evidence](results/v14/candidate_completion_20261212/SCIENCE.md).
+The frozen discovery search and manual review are complete. The private DR11 master retains all 136 positions. Native photometry supports 109 candidate concentrations, 24 remain unresolved and 3 have an environmental or image explanation. The author atlas has 136 matched pages and 36 diagnostic pages. [Evidence, limitations and reproduction](results/v14/fixed_sample_closeout_20261212/SCIENCE.md).
 
 ## 2026-12-10
 

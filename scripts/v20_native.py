@@ -41,8 +41,9 @@ def log_likelihood_grid(q,integral,richness,prior):
         result.append(h@table-s*richness+prior)
     return np.array(result)
 
-def fit(out,key,step=.125,bright=0.,draws=768):
+def fit(out,key,step=.125,bright=0.,draws=768,*,extended=False):
     suffix=f'{step:g}-{bright:g}'
+    if extended:suffix='extended-'+suffix
     target=out/'inference'/suffix
     target.mkdir(parents=True,exist_ok=True)
     dest=target/(key+'.json')
@@ -103,11 +104,26 @@ def fit(out,key,step=.125,bright=0.,draws=768):
     backgrounds=np.stack([np.full(len(pos),flat),flat*np.exp((basis(pos)-basis_mean)@coef-norm)])
     radii=np.geomspace(max(.12,min(.28,seed*.25)),min(R, max(3,3.8*seed)),12 if step>=.125 else 15)
     centres=layout(min(1.3,max(.22,.55*seed)))
+    if extended:
+        # Conditional rerun for prior-bound radii. Integrate even the smallest
+        # profiles on the mask by equal-mass Plummer quantiles below.
+        radii=np.geomspace(.035,max(6.,2*R),31)
+        ax=np.arange(-1,2)*min(.75,max(.12,.30*seed))
+        centres=np.stack(np.meshgrid(ax,ax),axis=-1).reshape(-1,2)
     offsets=np.repeat(centres,len(radii),axis=0); radii=np.tile(radii,len(centres))
     def pl(x,i):
         return 1/(np.pi*radii[i]**2*(1+np.sum((x-offsets[i])**2,axis=1)/radii[i]**2)**2)
     spat=np.array([pl(pos,i) for i in range(len(radii))])
-    integral=np.array([pl(inside,i).sum()*cell for i in range(len(radii))])
+    if extended:
+        u=(np.arange(96)+.5)/96; ang=2*np.pi*u
+        unit=(np.sqrt(u/(1-u))[:,None,None]*np.stack([np.cos(ang),np.sin(ang)],axis=-1)[None,:,:]).reshape(-1,2)
+        def masked(c,r):
+            v=c+r*unit
+            ij=np.floor((v+origin+field.limit)/pix).astype(int)
+            return ((np.sum(v*v,axis=1)<=R**2)&area[ij[:,1].clip(0,len(area)-1),ij[:,0].clip(0,len(area)-1)]).mean()
+        integral=np.array([masked(c,r) for c,r in zip(offsets,radii)])
+    else:
+        integral=np.array([pl(inside,i).sum()*cell for i in range(len(radii))])
     oldfile=OLD/'fits'/(key+'.json')
     dlo,dhi=14.,22.5
     if oldfile.exists():

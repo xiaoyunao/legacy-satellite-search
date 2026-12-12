@@ -1,0 +1,112 @@
+{
+  "total": 136,
+  "paper": 109,
+  "classes": {
+    "unresolved with current DR11 evidence": 24,
+    "photometric system supported": 109,
+    "environment/image explanation supported": 3
+  },
+  "transition": {
+    "additional_data_needed → unresolved with current DR11 evidence": 21,
+    "additional_data_needed → photometric system supported": 33,
+    "supported → photometric system supported": 76,
+    "additional_data_needed → environment/image explanation supported": 1,
+    "supported → unresolved with current DR11 evidence": 3,
+    "explained_by_environment_or_artifact → environment/image explanation supported": 2
+  },
+  "extended": 38,
+  "profile_issues": {
+    "central intervals": 22,
+    "alternate distances": 73,
+    "radius shift": 10,
+    "broad light": 14,
+    "compact response": 41,
+    "broad size": 8,
+    "broad distance": 6,
+    "partial profile": 1
+  },
+  "compact_theta": 0.3389917942181407,
+  "bright_shift": -0.8529678345247483,
+  "controls": {
+    "old": [
+      803,
+      38
+    ],
+    "replayed": [
+      798,
+      38
+    ],
+    "map_n": [
+      1231,
+      396
+    ],
+    "lost": [
+      513,
+      379
+    ],
+    "zero": [
+      344,
+      263
+    ],
+    "new_n": [
+      1538,
+      515
+    ],
+    "new_zero": [
+      659,
+      376
+    ],
+    "new_lost": [
+      914,
+      476
+    ]
+  },
+  "still_sparse": 4,
+  "few": 32,
+  "legacy": {
+    "contrast": 9,
+    "few": 27,
+    "survives_extended": 7,
+    "positive_evidence": 11,
+    "aperture_support": 1
+  },
+  "ref": 5,
+  "padding": 28,
+  "fit_extra": 0,
+  "changed": 37,
+  "controls_columns": [
+    "all",
+    "prior_fallback_fewer_than_four"
+  ],
+  "affected_background_rings": 5,
+  "paper_mode_count": 238,
+  "outside_discovery_dm": 34,
+  "validation": {
+    "objects": 136,
+    "contributors": 9768,
+    "hypotheses": 310,
+    "sha256": "0c078901e59ec6fedc21d46f97fe60097e9d0dc51c59f0844d620c1844ca02d9",
+    "files": 3247,
+    "bytes": 4268506050
+  },
+  "author_package": {
+    "sha256": "b760f7a098b099ec9fa1176edbcde1f92e7125c86b8e1455e0b6bb2034c48dc4",
+    "pdf": "57b21712da1049d27edf2818bbec0773298ba1262022e04c1932a12d9266aa1a",
+    "csv": "667bf1f890f2291c7420385ea521951ff65b17bbce5f698e3a6e5ed0de4f8c17",
+    "paper": "25ef5c81f9d2624e53e49adb618f5ebebefcfaf0690ab78dfa687aecc86b6d54",
+    "archive_bytes": 449926924,
+    "files": 1032,
+    "node_hours": 0.098272568
+  },
+  "atlas_check": {
+    "main": {
+      "pages": 136,
+      "images": 272,
+      "sha256": "d95109d875b0f131f704d82c50af5d9e11231ac4591778a317eeb28086274bef",
+      "full_pixel_roundtrip": true,
+      "anonymous_text_and_bookmarks": true
+    },
+    "pages": 172,
+    "sha256": "57b21712da1049d27edf2818bbec0773298ba1262022e04c1932a12d9266aa1a"
+  }
+}

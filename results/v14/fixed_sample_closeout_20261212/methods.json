@@ -1,0 +1,125 @@
+{
+  "version": "20261212 fixed-position assessment",
+  "parent": "ac44a57fc1206de8836f0ffd772d9dfd7f2d03dd",
+  "prior_author_zip_sha256": "159c7d9731b55f3281d9cf6d9a4d8822c99d1f6162fd47d59004cc75366ea81f",
+  "discovery": {
+    "tag": "dr11-a-discovery-v1",
+    "area_deg2": 26886.647579,
+    "dm": [
+      16.5,
+      20.75
+    ],
+    "cuts": "support/cuts.csv",
+    "statistic": "minus log10 of conditional binomial upper tail",
+    "sample": "136 permanent IDs after source association, previous assessments retained. Fixed-position distance refinement can extend beyond the blind range."
+  },
+  "photometry": {
+    "passbands": [
+      "BASS gr (North)",
+      "DECam gr (South)"
+    ],
+    "selection": "PSF, each NOBS>0, positive flux and inverse variance, S/N>=5, positive MW transmission. m0=22.5-2.5 log10(flux/transmission). Baseline maxima g0=23.5, r0=23.0. Assessment each 14 to min(maximum, archived local 5-sigma depth minus 0.5).",
+    "psf_depth": "coadd depth in inverse variance. 22.5-2.5 log10(5/sqrt(depth)) used for matched controls, not estimated from stars.",
+    "extended": [
+      "REX",
+      "EXP",
+      "DEV",
+      "SER"
+    ],
+    "CMD": "16 nearest gr locus samples within 0.52 mag. Sum of squared residuals divided by error²+0.045² <= 6.25 for at least one. Only contiguous PARSEC segments. Gaussian model uses its own 0.05 mag floor.",
+    "SSP_Gyr_Z": [
+      [
+        12,
+        0.0001
+      ],
+      [
+        10,
+        0.0001
+      ],
+      [
+        12,
+        0.0002
+      ]
+    ],
+    "templates": "First only in North, projected to survey bands. Native locus files and segment boundaries in each source directory. No observation from PS1 used to assign native membership.",
+    "IMF": "Tabulated PARSEC Chabrier cumulative int_IMF increments, initial mass matched to SDSS template. V=g_SDSS - 0.5784 (g-r)_SDSS - 0.0038."
+  },
+  "masks": {
+    "reference": "https://www.legacysurvey.org/dr11/bitmasks/",
+    "veto": [
+      1,
+      5,
+      6,
+      10,
+      19
+    ],
+    "pixel": "joint positive gr exposure, primary brick, no bit 0 or veto bits. Use the archived census, whole-brick depth and regional acceptance for science.",
+    "context": "Positive gr depth on native common support, including neighboring cohorts where available, restricted to same regional catalog. No gap filling.",
+    "reason_indices": [
+      "science",
+      "unowned",
+      "missing WCS",
+      "no gr",
+      "no g",
+      "no r",
+      "optical veto",
+      "regional cut",
+      "missing depth",
+      "brick depth",
+      "census",
+      "unexplained",
+      "loaded-catalog edge"
+    ],
+    "bits": {
+      "12": "GALAXY touches SGA",
+      "13": "CLUSTER globular cluster region. Detection may be suppressed and Gaia photometry forced.",
+      "17": "RESOLVED local dwarf",
+      "18": "MCLOUDS Magellanic Cloud"
+    },
+    "fitbit0": "FORCED_POINTSOURCE. Separate from mask membership."
+  },
+  "geometry": {
+    "area_cell_arcmin": 0.08333333333333333,
+    "loaded_half_width_arcmin": 58,
+    "display_pixel_arcmin": 0.25,
+    "density": "K*N/(K*A) if convolved coverage >= 0.50, sigma=1.62/0.50 arcmin. Raw boundaries retained. Local Z on/off coverage >=0.75/0.60.",
+    "core_rh": 1.5,
+    "off_rh": [
+      3.5,
+      6
+    ],
+    "controls": "same core radius. Same elliptical host radius where available, otherwise max(3 aperture radii,4 arcmin). At least 2.1 aperture radii separation, <=45 arcmin per coordinate. Coverage >=0.65, absolute mismatch <=0.12 and two band median depth within 0.45 mag. Keep zero counts. Within-field comparisons share the same catalog. No FAP interpretation."
+  },
+  "model": {
+    "native": "Circular projected Plummer with masked spatial integral, exponential richness scale 50 truncated at 1000, CMD mixture. Flat and off-core structured background with extended-source density. R=clip(5 seed radii,4,14) arcmin. Field ring R+1 to max(15,2.55R).",
+    "support": "Archived local dm nodes spanning at least 14 to 22.5. Extended 38 candidate grids only when original edge mass or finer profile intersects support limits. 31 radii from 0.035 arcmin to 2R, nine centers, step 0.0625 mag. Remaining original grid keys and edge masses per object.",
+    "posterior": "Reweight removing secure Gaia/spectral exclusions and SGA two-band fragments. Native primary basin and additional basins >=0.025 probability. Representative actual joint draw per basin. Keep 192 physical draws per basin for candidates. Quantiles at 5,16,50,84,95 percent, CSV reports central 68% of primary. Profile centers and posterior medians have different meanings.",
+    "host": "Off-core Poisson log density in position and relative depth. Elliptical host where relevant, SGA shape in 045/058 and two widths of the sky track at Pal 5. Exclude 1.5 rh. Allow same selected population when adding a Plummer term. Field uncertainty uses local curvature and plus model adds conditional amplitude variance. No trials correction.",
+    "track": "https://raw.githubusercontent.com/cmateu/galstreams/6a304c05bea7f774390a11082ea127719e99b70a/galstreams/tracks/track.st.Pal5.ibata2024.ecsv",
+    "track_sha256": "bdfba81702890bd697d7b8a76cad672d038b7870f7dfc3a17d9fb101bdcc817d",
+    "track_usage": "sky only, 4 and 12 arcmin widths as sensitivity choices. No distance or velocity inference from this track."
+  },
+  "images": {
+    "sample": "Union over material modes of p>=0.1 and 90% cumulative p and p-weighted g flux, expanded if exclusion changes contributors.",
+    "grid": "Nearest native pixels, 33x33 at 0.262 arcsec. Inspect core radius 4 pixels and 6–12 pixel wings.",
+    "stress": "Within both bands rms residual >2 noise units AND absolute residual fraction >0.5. Also test low valid-pixel count (<12), FITBITS 0 and combined FRACFLUX_G+R>1. Stress refits remove suspect sources on fixed masks. Baseline excludes secure foreground and fragments with two-band residuals inside SGA.",
+    "refits": "Historical C ranks by decreasing conditional member weights. Native fixed, stress and drop3 refits maximize Poisson amplitude at printed state. Residual sum_p alone never used as a surviving detection."
+  },
+  "light": {
+    "nominal": [
+      0.8,
+      0.9,
+      1
+    ],
+    "interpretation": "Equal weight sensitivity assumption inherited from v20_physical.physical. No empirical justification for transferring it to compact fields. IMF sampling includes stochastic missing stars and Bernoulli membership.",
+    "compact": "Flag when a material 16th percentile angular radius overlaps <=0.338992 arcmin, maximum fixed-distance recovered radius among five true 3 pc placements at 100 kpc. Stress: shift primary median by 2.5log10[(48/117)/0.9]. This scales expected light only as a scenario. Not a completeness correction or interval.",
+    "histogram": "4096 samples per object mixing retained basins in proportion to posterior mass, 0.5 mag bins, 16/84% count bands. Keep 29 no-light draws out of 446464 outside finite bins. No volume, purity or completeness correction.",
+    "parameter_subset": "Single retained basin, each boundary mass <0.05, 68% light span <=2 mag and dm span <=1 mag, radius ratio q84/q16<=3, representative-to-legacy angular radius ratio 0.5–2, ESS>=100, unrepresented mass <=0.05, complete fitted core and no compact flag."
+  },
+  "references": [
+    "https://arxiv.org/html/1503.02584v2",
+    "https://arxiv.org/html/1912.03302v2",
+    "https://arxiv.org/html/2510.11684v2",
+    "https://arxiv.org/html/2509.12313v2"
+  ]
+}

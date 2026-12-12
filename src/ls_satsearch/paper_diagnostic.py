@@ -20,10 +20,12 @@ from .run import field_cache, sha, write_json
 from .search import CMD, load_isochrone, point_fit
 
 
-def smooth_density(count, area, sigma, pixel_area):
+def smooth_density(count, area, sigma, pixel_area, *, kernel_only=False):
     blurred_area = gaussian_filter(area,sigma,mode='constant')
     blurred_count = gaussian_filter(count,sigma,mode='constant')
-    valid = (area>=.5*pixel_area)&(blurred_area>=.5*pixel_area)
+    valid = blurred_area>=.5*pixel_area
+    if not kernel_only:
+        valid &= area>=.5*pixel_area
     return np.divide(blurred_count,blurred_area,out=np.full_like(blurred_count,np.nan),where=valid)
 
 
@@ -85,7 +87,7 @@ def display_members(indices, prob, limit):
 def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
          peak, fit, members, prob, width=1.5, sigma=1.62, *,
          selection=None, formats=('png','pdf','svg'), dpi=210, review_display=False, membership_label='C membership',
-         fit_label=None, figure_size=(13.7,9), plotted_data=None):
+         fit_label=None, figure_size=(13.7,9), plotted_data=None, context=None):
     x,y,dm,rh = (peak[k] for k in ('x','y','dm','rh_arcmin'))
     half,step = width*30,.25
     pad = np.ceil((half+max(6*rh,4*sigma))/step)*step
@@ -99,8 +101,16 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
     else:
         star,gxy = selection
     star_image = histogram(delta[star],edges)
-    maps = [smooth_density(img,geom,sigma/step,step**2)
-            for img in (star_image,histogram(gxy,edges))]
+    if context is None:
+        base = geom
+        layers = (star_image,histogram(gxy,edges))
+    else:
+        # Density panels alone show adjacent native census regions. The
+        # on/off contrast, CMD and radial profile retain the fitted support.
+        base = histogram(context['pixels'],edges)*cell
+        layers = [histogram(context[key],edges) for key in ('stars','extended')]
+    maps = [smooth_density(img,base,sigma/step,step**2,kernel_only=context is not None)
+            for img in layers]
     maps.append(local_z(star_image,geom,rh,step))
     i = np.flatnonzero(abs((edges[1:]+edges[:-1])/2)<half)
     where = np.ix_(i,i)
@@ -116,6 +126,14 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
         picture = a.imshow(values,origin='lower',extent=[-half,half]*2,
                           cmap='RdBu_r' if j==2 else 'Greys',interpolation='nearest',
                           vmin=-4 if j==2 else 0,vmax=4 if j==2 else upper,rasterized=True)
+        if context is not None and j<2:
+            native = base[where]>=.5*step**2
+            footprint = geom[where]>=.5*step**2
+            coords = (edges[:-1]+step/2)[i]
+            if native.any() and not native.all():
+                a.contour(coords,coords,native.astype(float),levels=[.5],colors=['#918b83'],linewidths=.28)
+            if np.any(footprint!=native) and footprint.any() and not footprint.all():
+                a.contour(coords,coords,footprint.astype(float),levels=[.5],colors=[blue],linewidths=.4)
         a.add_patch(Circle((0,0),rh,color=blue,fill=False,lw=1.2))
         a.plot(0,0,marker='+',color=blue,ms=8)
         if j==2 and len(prob):
@@ -211,7 +229,7 @@ def draw(stem, target, field, area, sources, sample, valid, mags, model, cfg,
     fig.supxlabel(f"LS DR11 {cfg['region']}   ·   g₀ ≤ {cfg['g_max']}   ·   r₀ ≤ {cfg['r_max']}   ·   {fit_text}")
     if plotted_data is not None:
         np.savez_compressed(plotted_data,xy_stars=delta[star],xy_extended=gxy,xy_members=delta[members],
-                            p_mem=prob,sky_edges_arcmin=edges,display_pixels=i,stars_density=maps[0][where],
+                            p_mem=prob,context_area=base[where],science_area=geom[where],sky_edges_arcmin=edges,display_pixels=i,stars_density=maps[0][where],
                             extended_density=maps[1][where],nominal_z=maps[2][where],radial_edges_arcmin=rr,
                             radial_count=n,radial_area=av,core_hess=h1,comparison_hess=h2,hess_excess=hz,
                             colour_edges=c_edges,g0_edges=g_edges,gr=sample[members,2:4],

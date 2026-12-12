@@ -1,5 +1,9 @@
 # 当前科学主线
 
+## 2026-12-12 · 固定样本测光判定收尾
+
+从 ac44a57 的 136 行继续，旧的“需补数据”已逐例处理。109 处推荐、24 处未决、3 处解释。只用 paper_inclusion 筛论文视图，parameter_subset 的 22 处用于敏感性比较。私有目录 fixed_sample_closeout_20261212，NERSC 归档 closeout_20261212。无需再次盲搜或目检。 [结果与判据](../results/v14/fixed_sample_closeout_20261212/SCIENCE.md)
+
 ## 2026-12-12 · 已审候选目录与物理测量
 
 固定样本、逐源证据和数值验收已封存。以本轮 136 行候选总表为作者入口。按恢复实验的角尺度和实际亮度报告选择效应。3 pc 端虽纳入参数网格，已恢复样本的尺寸仍偏大。[本轮科学结果](../results/v14/candidate_completion_20261212/SCIENCE.md)
