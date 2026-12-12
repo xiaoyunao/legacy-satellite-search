@@ -102,7 +102,7 @@ def controls(root, evidence, control_rows):
         b.plot(lit,j,'x',color='k',ms=6,label='Published size' if j==0 else None)
         size.append(dict(name=name,score=x,published_rh_pc=lit,rh_pc=med,lo=lo,hi=hi))
     a.set(xscale='symlog',xlabel='Native log evidence ratio',ylabel='Fraction of selected control peaks',ylim=(-.02,1.04))
-    a.legend(fontsize=6.5,frameon=False,loc='lower right')
+    a.legend(fontsize=6.5,frameon=False,loc='upper left')
     b.set(xlabel=r'Circularized $r_h$ (pc)',yticks=[0,1],yticklabels=['DELVE 4','DELVE 5'],ylim=(-.65,1.75))
     b.legend(fontsize=7,frameon=False,loc='upper right')
     for label,ax in zip('ab',axes):ax.text(.97,.04,label,transform=ax.transAxes,ha='right',fontsize=10,fontweight='bold')

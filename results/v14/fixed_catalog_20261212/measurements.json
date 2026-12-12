@@ -1,0 +1,188 @@
+{
+  "release": "20261212",
+  "new_candidate_count": null,
+  "publication_rule_validated": false,
+  "diagnostic_dispositions": {
+    "calibration_limited": 114,
+    "residual_native_criteria_failed": 22,
+    "published_identity": 3
+  },
+  "independent_calibration_fields": 33,
+  "heldout": {
+    "k": 1,
+    "n": 32,
+    "fraction": 0.03125,
+    "interval": [
+      0.0007908685979525573,
+      0.16217099418151154
+    ]
+  },
+  "cutoff": 1196.7438578088304,
+  "upper_tail": {
+    "n": 4,
+    "within_three_host_radii": 3,
+    "extended_dominant": 0,
+    "score_range": [
+      1196.7438578088304,
+      1583.4112437296237,
+      2072.2396061192467,
+      10152.768892562568,
+      17547.160208379082
+    ],
+    "regions": {
+      "south": 46,
+      "north": 19
+    }
+  },
+  "grid_passing": 110,
+  "grid_total": 139,
+  "effective_sample_size_percentiles_0_16_50_84_100": [
+    1.1628307762365624,
+    27.209966760213817,
+    181.6541712711291,
+    624.1484044796753,
+    1258.6088332631819
+  ],
+  "material_mode_counts": {
+    "1": 87,
+    "2": 41,
+    "4": 2,
+    "3": 8,
+    "5": 1
+  },
+  "external_coverage": {
+    "sdss": {
+      "too_few_usable_sources": 2,
+      "no_returned_sources": 64,
+      "measured": 66,
+      "insufficient_joint_area": 7
+    },
+    "ps1": {
+      "measured": 78,
+      "no_returned_sources": 61
+    },
+    "delve": {
+      "incomplete_native_support": 127,
+      "no_returned_sources": 12
+    },
+    "cadc": {
+      "no_calibrated_native_pair": 112,
+      "measured": 19,
+      "insufficient_joint_area": 8
+    }
+  },
+  "native_ccd": {
+    "all": {
+      "total": 144,
+      "blind": 39,
+      "replayed": 39,
+      "dm_agreement": 35,
+      "fitted_rh_pc_at_true_distance": [
+        5.52857338612505,
+        9.015341850517952,
+        14.19564838920029,
+        28.35227547194665,
+        34.435414819024565
+      ],
+      "positive_residual": 25,
+      "native_numeric": 0,
+      "numeric_crossed_interval_95": [
+        0.0,
+        0.0
+      ],
+      "numeric_minus_spatial_interval_95": [
+        -0.4097222222222222,
+        -0.14583333333333334
+      ]
+    },
+    "3": {
+      "total": 48,
+      "blind": 5,
+      "replayed": 5,
+      "dm_agreement": 2,
+      "fitted_rh_pc_at_true_distance": [
+        5.52857338612505,
+        5.52857338612505,
+        7.184485655548793,
+        19.44738304544155,
+        22.352611418526195
+      ],
+      "positive_residual": 3,
+      "native_numeric": 0
+    },
+    "10": {
+      "total": 48,
+      "blind": 22,
+      "replayed": 22,
+      "dm_agreement": 21,
+      "fitted_rh_pc_at_true_distance": [
+        6.957703804984705,
+        9.015341850517952,
+        11.312763721495962,
+        16.121691520036272,
+        28.35227547194665
+      ],
+      "positive_residual": 10,
+      "native_numeric": 0
+    },
+    "30": {
+      "total": 48,
+      "blind": 12,
+      "replayed": 12,
+      "dm_agreement": 12,
+      "fitted_rh_pc_at_true_distance": [
+        22.352611418526195,
+        27.513888726350142,
+        28.35227547194665,
+        31.63030427794377,
+        34.435414819024565
+      ],
+      "positive_residual": 12,
+      "native_numeric": 0
+    }
+  },
+  "known_weak_controls": {
+    "DELVE 4": {
+      "log_evidence": 7.466767612682853,
+      "properties_16_50_84": {
+        "rh_pc": [
+          6.699278661493155,
+          9.400630192306542,
+          13.351886974735
+        ],
+        "MV": [
+          -1.4105106011690751,
+          -0.7108635915110036,
+          0.16410104583513893
+        ],
+        "dm": [
+          17.734375,
+          18.453125,
+          18.890625
+        ]
+      },
+      "passed": false
+    },
+    "DELVE 5": {
+      "log_evidence": 22.65476302225005,
+      "properties_16_50_84": {
+        "rh_pc": [
+          15.008852269091493,
+          19.462115019644024,
+          24.71892488521678
+        ],
+        "MV": [
+          -1.5122657795157544,
+          -1.017223937042771,
+          -0.4519550977200313
+        ],
+        "dm": [
+          17.625,
+          17.9375,
+          18.09375
+        ]
+      },
+      "passed": false
+    }
+  }
+}
