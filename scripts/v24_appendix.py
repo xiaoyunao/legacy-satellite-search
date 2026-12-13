@@ -96,14 +96,14 @@ def appendix(tmp):
     return pdf
 
 
-def combine(tmp,append):
+def combine(tmp,append,count=7):
     writer=PdfWriter()
     for bold in (False,True):
         path=findfont(FontProperties(family='DejaVu Sans',weight='bold' if bold else 'normal'))
         pdfmetrics.registerFont(TTFont('DVB' if bold else 'DV',path))
     caps=(OUT/'figures/CAPTIONS.md').read_text().strip().split('\n\n')
     plates=sorted((OUT/'figures').glob('*.pdf'))
-    assert len(caps)==len(plates)==7
+    assert len(caps)==len(plates)==count
     for j,(f,cap) in enumerate(zip(plates,caps),1):
         title,body=cap.split('\n',1)
         buf=BytesIO()
@@ -126,7 +126,7 @@ def combine(tmp,append):
         result.merge_transformed_page(page,Transformation().translate(x,bottom))
         writer.add_outline_item(title[3:],j-1)
     for page in append.pages:writer.add_page(page)
-    writer.add_outline_item('Table A1. DR11 candidates',7)
+    writer.add_outline_item('Table A1. DR11 candidates',count)
     writer.add_metadata({'/Title':'DR11 | Stellar populations and Galactic tides'})
     writer.write(OUT/'DR11_physics_figures.pdf')
 

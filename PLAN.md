@@ -1,5 +1,9 @@
 # Plan
 
+## 2026-12-13 · Retained remnants at fixed observed light
+
+The fixed 136/110 catalog, replay, two-seed pilot, mass comparisons, tensor checks and figures are complete. Verify the ZIP, individual hashes, remote commit and release pointers. Preserve conditional distance alternatives and living-only time scales. No open sky search, classification or injection tasks.
+
 ## 2026-12-12 · 固定样本的光度、恒星自引力与潮汐
 
 本轮已封存。私有作者包通过 CRC 和逐文件 SHA256 核对。以七图、附表和逐行科学量支持作者解释。盲扫、审核、母表及前版归档保持原状。无追加计算或标签任务。星系身份、轨道、残骸和完整选择函数仍限制推断。

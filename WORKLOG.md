@@ -1,5 +1,12 @@
 # Work log
 
+## 2026-12-13 · Conditional remnant masses and local tides
+
+- Added scripts/v25_{replay,tensor,budget,summary,plates,release}.py. Parameterized the earlier plot legend and appendix offset with original defaults.
+- Ran shared CPU replay 63098014 and 63098080, then py_compile, tensor, two pilot seeds, full budget, summary, plates, pdftoppm and release check locally. The 46,272 living rows and 186 prior columns agree. Verified individual template increments, returned mass and the low-Z SPISEA branch.
+- Circular support rises from 78.92 to 86.60 equivalents at full enclosure. The nine low-Q cases still have median deficits. The frame changes requirements more than flattening. Lifetime and galaxy class remain unknown.
+- Both jobs completed. Maximum support difference across pilot seeds 0.00912. All 13 pages and five reused appendix sheets checked. Next seal and verify the private package and publish aggregate results only.
+
 ## 2026-12-12 · 固定样本的光度、恒星自引力与潮汐
 
 - Sealed 73-file private archive with scripts.v24_release after py_compile and PDF/CSV/ZIP QA. Input and unchanged parent hashes verified. Local rerun produced identical science CSV. Published aggregate results and updated main pointers. Total shared charge 0.000657552 node hours. No pending fits or assessments. Next use the conditional results for author interpretation.

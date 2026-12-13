@@ -199,7 +199,7 @@ def sizes():
     export(fig,[],FIG,'03_sizes')
 
 
-def luminosity():
+def luminosity(reference='Published galaxies'):
     fig=sheet(149)
     gs=fig.add_gridspec(2,2,height_ratios=[1,.79])
     a,b,c=[fig.add_subplot(x) for x in (gs[0,0],gs[0,1],gs[1,:])]
@@ -216,7 +216,7 @@ def luminosity():
             b.step(x,numbers(sub,'cum'),where='post',color=color,label=label)
         if i==1:
             c.fill_between(x,numbers(sub,'known'),numbers(sub,'plus'),step='post',color=ALT,alpha=.25,label='Classification scenarios')
-            c.step(x,numbers(sub,'known'),where='post',color='.3',label='Published galaxies')
+            c.step(x,numbers(sub,'known'),where='post',color='.3',label=reference)
             c.step(x,numbers(sub,'plus'),where='post',color=ALT,label='Including all census candidates')
     for p in [a,b,c]:
         p.axvline(0,c='.65',lw=.7,ls='--')
