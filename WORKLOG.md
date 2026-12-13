@@ -1,5 +1,12 @@
 # Work log
 
+## 2026-12-13 · Restore the pilot plate layout
+
+- The desktop discussion package had independently rendered panels. Comparing only the earlier private repository missed the mismatch.
+- Updated private plates26, assemble26 and publish26. Ran py_compile, plates26, assemble26 --plates-only, publish26 and pdftoppm. Restored original panel sizes and linear radial axes, keeping a separate colorbar margin.
+- Matched every compiled page to its standalone rendering and compared the desktop ZIP with the extracted files. Verified the remote private Git tree and retrieved a sample through the connector. Original ZIP backed up privately. No measurement or paper-figure changes.
+- Use the updated desktop PDFs for discussion. No compute outstanding.
+
 ## 2026-12-13 · Private author figures
 
 - Kept science at 45652b0. Private renderer and display extracts live in the author repository. Public changes only update project logs.

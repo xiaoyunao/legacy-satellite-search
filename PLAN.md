@@ -1,5 +1,9 @@
 # Plan
 
+## 2026-12-13 · Meeting layout restored
+
+Use the pilot-layout PDFs in the author package. Keep standalone pages and both compiled atlases identical across private Git and desktop delivery. Provenance, page consistency and archive checks passed.
+
 ## 2026-12-13 · Author figure handoff complete
 
 Use the private figure index for discussion. All figures, page lists, source bindings and downloaded hashes passed validation. Science remains pinned at 45652b0. No further computation, assessment or manuscript task is open.
