@@ -1,0 +1,29 @@
+{
+  "code": "b5332380f96fd36ec6931a390235f5e3330c222f",
+  "release_input": "225962ba683d442d53915c7e2eb2ff0078dec7c7",
+  "archive_input_sha256": "c0e2c41c8daddd74b779403749a7b40b3d15d7ce16bea1b362878ade37e7b7d9",
+  "node_hours": 0.000429687,
+  "tests": {
+    "max_probability_change": 0.009114583333333315,
+    "tensor": {
+      "n": 3648,
+      "locations": 348,
+      "max_relative_trace": 1.686958064116874e-09,
+      "max_relative_step": 2.8285562780894224e-10,
+      "max_curl_over_lambda": 7.473881701422838e-10,
+      "min_lambda": 3.486054636997576e-07,
+      "median_geo": 0.9473634682385197,
+      "frame_ratio": 0.5113024621526872
+    },
+    "old_columns": 186,
+    "rows": 46272,
+    "retained": 110,
+    "figures": 8,
+    "appendix_pages": 5,
+    "rendered": 13
+  },
+  "archive": "DR11_stellar_mass_budget_20261213.zip",
+  "files": 203,
+  "bytes": 41014042,
+  "sha256": "30bc95d8fdc10c2bd65de565548bac4cb9498c2e9510cf29342dc082302f49f8"
+}

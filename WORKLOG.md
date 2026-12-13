@@ -1,5 +1,10 @@
 # Work log
 
+## 2026-12-13 · Sealed stellar mass budget
+
+- Ran scripts.v25_release after code commit b533238. The 203-entry private ZIP passed CRC and per-file hashes. All 13 pages rendered and all 110 appendix entries matched. Shared use 0.000429687 node hours.
+- Updated aggregate SCIENCE.md, delivery and release pointers. Further interpretation depends on remnant production, the low-mass escape history and distance ambiguity. No additional review is requested.
+
 ## 2026-12-13 · Conditional remnant masses and local tides
 
 - Added scripts/v25_{replay,tensor,budget,summary,plates,release}.py. Parameterized the earlier plot legend and appendix offset with original defaults.

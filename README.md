@@ -2,7 +2,7 @@
 
 ## Current scientific release
 
-The frozen discovery search and manual review are complete. The private DR11 master retains all 136 positions. Native photometry supports 110 candidate concentrations, 24 remain unresolved and 2 have an environmental or image explanation. [Current population results and reproduction](results/v14/population_physics_20261212/SCIENCE.md) cover the observed luminosity distribution, living-star self-gravity, relaxation, circular tides and compact-image response. The author handoff contains seven figures and the complete 110-row appendix.
+The frozen discovery search and manual review are complete. The private DR11 master retains all 136 positions. Native photometry supports 110 candidate concentrations, 24 remain unresolved and 2 have an environmental or image explanation. [Current population results and reproduction](results/v14/stellar_mass_budget_20261213/SCIENCE.md) cover the observed population, stellar remnants, local Galactic tides and compact-image response. The author handoff contains eight figures and the complete 110-row appendix.
 
 ## 2026-12-10
 
