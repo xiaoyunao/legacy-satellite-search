@@ -1,5 +1,9 @@
 # Plan
 
+## 2026-12-13 · Author figure handoff complete
+
+Use the private figure index for discussion. All figures, page lists, source bindings and downloaded hashes passed validation. Science remains pinned at 45652b0. No further computation, assessment or manuscript task is open.
+
 ## 2026-12-13 · 固定候选的恒星残骸预算
 
 本轮已完成。以 110 行同一目录、八张图和附表为准。作者可使用 RESULTS.md 和逐解证据讨论条件质量需求。现有观测不能确定初始星团质量、逃逸史、轨道或暗物质含量。无待提交计算任务。下列各节供追溯。

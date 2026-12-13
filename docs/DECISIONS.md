@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-13 · Author presentation
+
+Keep manuscript assets and source arrays in the private author repository. Use one shared renderer and the frozen mode and mask for each object. Precision flags describe measurement precision only. Preserve the original appendix and atlas pages.
+
 ## 2026-12-13 · 固定候选的恒星残骸预算
 
 固定光分布的比较半径，分别改变留存种类、包围质量比例和潮汐参照。沿用表列 Chabrier 2001 对数正态并外推至 100 太阳质量，按实际 SPISEA 版本定义类型。力学结果不参与距离加权或候选判定。未测量的低质量星逃逸史保持独立假设。

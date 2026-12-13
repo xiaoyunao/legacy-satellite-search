@@ -1,5 +1,12 @@
 # Work log
 
+## 2026-12-13 · Private author figures
+
+- Kept science at 45652b0. Private renderer and display extracts live in the author repository. Public changes only update project logs.
+- Ran py_compile, shared extraction, local plates26, paper26, assemble26 and audit26. The first pilot used pixel centers. Restoring the original aperture subpixel rule reproduced on/off areas. Shared jobs 63101143, 63101167 and 63101209 used about 0.000187 CPU node-hours including the failed pilot.
+- Checked all pages, font embedding, plot boundaries, membership hashes, oriented coadds, table and overlap. Fixed outer colorbar clipping and backend layout drift. Fresh private git fetch and publish26 check verified all 173 files. No pending compute or review.
+- Next use the private index for author discussion. No changes to the search, labels, measurements or paper.
+
 ## 2026-12-13 · Sealed stellar mass budget
 
 - Ran scripts.v25_release after code commit b533238. The 203-entry private ZIP passed CRC and per-file hashes. All 13 pages rendered and all 110 appendix entries matched. Shared use 0.000429687 node hours.
