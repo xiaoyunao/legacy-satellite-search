@@ -1,5 +1,11 @@
 # Work log
 
+## 2026-12-13 · Verify manuscript artwork at delivery
+
+- Compared the desktop discussion package with the private originals. All seven pages used different renders, especially the population and environment panels. The plate revision had preserved the canonical paper figures.
+- Ran py_compile, paper26, assemble26 --paper-only and publish26. PDF rasters and PNG pixels reproduced the frozen originals. Verified desktop PDFs, preview, ZIP, author transfer files and remote Git tree. No changes to the science tables or meeting plates.
+- Manuscript source was unavailable locally. Use the ordered vector PDFs and their checksums at typesetting.
+
 ## 2026-12-13 · Restore the pilot plate layout
 
 - The desktop discussion package had independently rendered panels. Comparing only the earlier private repository missed the mismatch.

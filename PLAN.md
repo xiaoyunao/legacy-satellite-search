@@ -1,5 +1,9 @@
 # Plan
 
+## 2026-12-13 · Paper artwork synchronized
+
+All seven manuscript figures were reproduced and verified against the fixed science release. Use the ordered PDF hashes to verify assets before embedding. No measurements or author decisions outstanding for this delivery.
+
 ## 2026-12-13 · Meeting layout restored
 
 Use the pilot-layout PDFs in the author package. Keep standalone pages and both compiled atlases identical across private Git and desktop delivery. Provenance, page consistency and archive checks passed.
